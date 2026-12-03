@@ -1,0 +1,103 @@
+# Capstone — Integrated Financial Analysis System
+
+**AI announcement:** Generative AI assisted with code and documentation. I verified the reported calculations and own the analysis and decision. **Education, not investment advice.**
+
+This folder is the capstone starter. It reuses the copied corporate
+finance evidence from `Lab_19_panel_workbook.md` and the investment-management
+engine in `Lab_15_portfolio.py`; it does not create a third finance system.
+
+## Decision and integration
+
+The system is designed for an investment committee deciding whether to approve
+a portfolio decision-support workflow. The corporate component reads a
+documented company-screen snapshot. A corporate `fail` changes the investment
+component's minimum BIL reserve floor from its base value to the heightened-risk
+floor. The investment engine then re-runs its constrained allocation search.
+
+The first committee recommendation is the portfolio action. The second is
+whether to approve, revise, defer, or reject this system for decision use.
+This starter defaults to **defer decision use** until the incomplete capstone
+evidence in `docs/validation-and-ai-use.md` is completed.
+
+## Run locally
+
+From this folder, using Python 3.11 or newer:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+streamlit run capstone_app.py
+```
+
+The financial calculations run without an API key. To use the optional AI explanation,
+create a key in Purdue GenAI Studio under Settings > Account > API Keys. In the same
+PowerShell window in which you start Streamlit, enter it without displaying it:
+
+```powershell
+$key = Read-Host 'Purdue GenAI Studio API key' -AsSecureString
+$env:GENAI_API_KEY = [System.Net.NetworkCredential]::new('', $key).Password
+$env:GENAI_MODEL = 'gpt-oss:120b'
+streamlit run capstone_app.py
+```
+
+Choose a different `GENAI_MODEL` if that model is unavailable to your account; see
+[Purdue's API instructions](https://docs.rcac.purdue.edu/services/genai/api/).
+Restart Streamlit from that same window if it was already running. The key lasts only
+for that shell session. Do not commit or share it. `.env.example` lists variable names;
+the app does not automatically load `.env` files. The prompt sends the displayed
+snapshot and computed decision to Purdue when you click Generate; review it first.
+The guard rejects numerical claims, links and markup, but cannot verify meaning or
+omissions. Independently review every response and retain a challenged case.
+
+## Repository map
+
+| Location | Purpose |
+| --- | --- |
+| `capstone_app.py` | Streamlit committee-facing app. |
+| `capstone_engine.py` | Cross-component rule and portfolio search. |
+| `ai_explanation.py` | Purdue API request, prompt, and limited output guard. |
+| `ai_evidence_review.py` | AI cross-component challenge and exact-quote/format guard. |
+| `Lab_15_portfolio.py`, `lab_14_portfolio.py`, `Lab_15_prices.csv` | Copied investment engine, its calculation dependency, and historical price sample. |
+| `Lab_19_panel_workbook.md` | Copied corporate screen evidence. |
+| `data/corporate_snapshot.json` | Preserved original Lab 19 snapshot. |
+| `data/corporate_snapshot_v2.json` | Active reconstructed snapshot using date-bounded tag audit. |
+| `screen_reconciliation.py`, `data/nvda_capex_tag_audit.json` | Reproducible Buffett reconstruction and SEC tag evidence. |
+| `data/locked-changed-input-record.md` | Fill in before the required AI-off run and commit. |
+| `tests/test_capstone_engine.py` | Cross-component and reproducibility tests. |
+| `docs/` | Required capstone evidence and video-planning files. |
+| `docs/course-requirements-and-inventory.md` | Course requirements, remaining work, and source-file inventory. |
+
+## Data and known limitations
+
+The original controlled NVDA snapshot records Buffett `watch`, Graham `pass`,
+Burry `fail`. The active reconstructed v2 changes Buffett to `pass` after the
+date-bounded SEC tag audit; the original historical run was not preserved and
+the reconstruction is not a fresh current screen. See
+`docs/step-2-evidence-and-interface.md`. The
+investment engine uses the repository's fixed monthly adjusted-price sample for
+BIL, IEF, LQD, and VT. Historical estimates are not forecasts.
+
+The student supplied a GenAI Studio prompt, displayed model and response;
+these and a preliminary challenge are preserved in `docs/validation-and-ai-use.md`.
+The record also includes the student's reported time and explanation; the
+protective effect of the reserve rule still needs independent validation.
+
+The **AI cross-component challenge** asks for a potential contradiction or
+missing assumption grounded in both components. Expand the prompt to see the
+data sent, then select **Review the evidence**. Its guard checks response format
+and exact quotations, not the truth of the concern. Verify and document the
+finding yourself. A student-reported live response and challenged claim are
+preserved in `docs/validation-and-ai-use.md`.
+
+If the API fails, the course brief permits a manual protocol: copy the exact
+displayed prompt into an available permitted AI tool, preserve the tool/model,
+date, exact prompt and pasted response, and independently validate its claims
+and source quotations. Record the failure, checks and your disposition in the
+validation record. The manual result remains unverified until reviewed.
+
+Before submission, complete every `TODO` in `docs/`, verify that the explanation
+meets the course's load-bearing requirement, document one challenged
+AI output, run the Locked Changed-Input Record, and update the manifest with
+actual video URLs and timestamps.

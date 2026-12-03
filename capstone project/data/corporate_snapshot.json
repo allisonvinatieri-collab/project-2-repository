@@ -1,0 +1,13 @@
+{
+  "company": "NVIDIA Corporation",
+  "ticker": "NVDA",
+  "as_of": "2026-11-30",
+  "source": "Lab_19_panel_workbook.md — recorded Lab 19 panel result",
+  "verdicts": {
+    "Buffett": "watch",
+    "Graham": "pass",
+    "Burry": "fail"
+  },
+  "integration_rule": "Any corporate fail triggers the heightened BIL reserve floor and a committee-review status.",
+  "limitation": "This is a controlled snapshot for offline capstone integration. Refresh and document the source before a decision-use recommendation."
+}

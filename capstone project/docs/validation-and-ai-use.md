@@ -1,0 +1,160 @@
+# Validation and AI Use Record — Integrated Financial Analysis System
+
+**AI announcement:** Generative AI assisted with code and documentation. I verified the reported calculations and own the analysis and decision. **Education, not investment advice.**
+
+## Reuse disclosure
+
+- Corporate component reused: `Lab_19_panel_workbook.md` and its SEC EDGAR panel evidence.
+- Investment component reused: `Lab_15_portfolio.py`, `Lab_15_prices.csv`, and the Project 2 constrained-search logic.
+- Integration: a corporate panel `fail` increases the BIL reserve constraint used by the investment search.
+
+## Required AI component
+
+`ai_explanation.py::generate_explanation` sends the decision facts and a prompt to Purdue GenAI Studio to draft a natural-language committee explanation. `build_prompt` exposes the request; `validate_explanation` rejects digit characters, selected number words, links, markup, empty or overly long outputs. This guard does not establish semantic accuracy, detect every number expressed in words, or ensure the model preserves the decision; a human must check all claims and omissions. The deterministic engine remains authoritative. A student-reported live response, its displayed model ID, and its prompt are preserved below. Evaluate whether an optional explanation is sufficiently load-bearing under the course brief.
+
+## Challenged AI output
+
+### Cross-component challenge feature — live response and check
+
+`ai_evidence_review.py::generate_review` requests a possible contradiction or missing assumption across corporate and portfolio evidence. The app displays the exact prompt before sending it. The output must be a four-field JSON object and include exact quotations from both evidence fields; `validate_review` rejects malformed responses and mismatched or short quotations. These checks do not prove a concern is true, establish causation, or detect every unsupported claim. A person must compare the concern to sources, perform a relevant independent check, and record the outcome. The review does not alter the portfolio or approve deployment. Whether this feature satisfies the course's load-bearing requirement remains to be assessed with the instructor.
+
+### API failure and fallback checks
+
+Automated tests use simulated responses to check missing-key handling without an outbound request, timeouts, an HTTP 401 without exposing the key or response body, null responses, malformed JSON and mismatched evidence quotes. These are simulations, not evidence of a live provider outage. The student previously reported the app's missing-key message, then successfully configured a live call. When the API fails, the README describes the brief's manual fallback: preserve the exact prompt, tool/model, pasted response, checks and student disposition. A manual fallback has not been performed or validated in this project. No fallback is automatically substituted into the app.
+
+On December 3, 2026, Codex ran the 16-test local unit suite successfully and used Streamlit's `AppTest` to load the app: no app exceptions were reported and both AI buttons appeared. This is not a clean-environment or classmate cold run, nor an independent student verification of the code.
+
+**Live record:** Student supplied the following prompt and response on December 3, 2026; exact call time was not supplied. Displayed model: `gpt-oss:120b`. The app reported that format and source-quote checks passed, and warned the concern was unverified.
+
+```text
+Review the corporate, portfolio and decision evidence for one potential cross-component contradiction or unsupported assumption. Do not claim that uncertainty is proven. Do not invent sources or recommend trades. Return ONLY a JSON object with exactly these keys: concern, corporate_quote, portfolio_quote, verification. The two quote fields must each be a short, exact substring copied from their named evidence field. The verification must describe a practical independent check.
+Evidence:
+{
+  "corporate": "Company: NVIDIA Corporation; as of: 2026-11-30; verdicts: {\"Buffett\": \"watch\", \"Burry\": \"fail\", \"Graham\": \"pass\"}; risk: heightened; limitation: This is a controlled snapshot for offline capstone integration. Refresh and document the source before a decision-use recommendation.",
+  "portfolio": "Base BIL floor: 0.1; effective BIL floor: 0.3; result: {\"gross_return\": 0.060699596709372854, \"net_return\": 0.060699596709372854, \"reserve_weight\": 0.7, \"return\": 0.060699596709372854, \"volatility\": 0.045418135325902644, \"weights\": {\"BIL\": 0.7, \"IEF\": 0.0, \"LQD\": 0.0, \"VT\": 0.3}}",
+  "decision": "Action: Hold any allocation at pilot status and resolve the corporate fail before capital deployment. System decision: defer"
+}
+```
+
+**Exact response:**
+
+```json
+{
+  "concern": "The portfolio assumes a stable 6% net return while the corporate evidence flags heightened risk and a \"fail\" verdict for NVIDIA, creating a mismatch between assumed performance and underlying company risk.",
+  "corporate_quote": "risk: heightened",
+  "portfolio_quote": "effective BIL floor: 0.3",
+  "verification": "Obtain the latest NVIDIA earnings, volatility metrics, and analyst risk ratings, then back‑test the portfolio's 6% return projection using those data and run a sensitivity analysis to see how the return changes under heightened risk scenarios."
+}
+```
+
+**Codex check and disposition:** Reject the assertion of a *stable* 6% return: the default is a 6% net historical-return objective, and the reported approximately 6.07% is an estimate from the historical price sample, not a promise or stable projection. The quoted floor is a constraint, not evidence of the claimed return mismatch. The suggestion to back-test a portfolio projection using NVIDIA earnings and analyst ratings alone does not establish an appropriate return series or causal relationship; a valid scenario would need a defined transmission mechanism and portfolio-level data. Retain the broader concern that linking an individual issuer's screen to a diversified portfolio reserve requires a financial rationale.
+
+As an exploratory check, Codex ran `allocation_search` on the same local prices with the 6% objective and zero annual cost, first with a 10% BIL floor and then with a 30% floor. Both returned 70% BIL and 30% VT, approximately 6.07% historical net return and 4.54% annualized volatility. Thus, for this input set, raising the floor does not change the selected allocation; it does change the stated constraint, and the corporate risk also changes the action rule. This is not a stress test or evidence of protection, and it is **not** the required Locked Changed-Input Record: no student-authored AI-off prediction and pre-run commit were made for this exploratory comparison.
+
+**Student disposition**, polished from the student's stated reasoning with their request to reword it: “I reject the AI’s concern that the portfolio assumes a stable 6% return. The app uses 6% as a historical-return objective, not a guaranteed return. Although the AI quoted the evidence accurately, its interpretation did not follow from those quotations. The current analysis also does not establish whether the higher reserve requirement protects the portfolio, so that effect remains unverified.” The calculation comparison was performed by Codex; the record does not claim the student independently reran it.
+
+### Live response and challenge
+
+- **Student-reported time:** December 3, 2026, 12:31 p.m. America/Indianapolis, when the student reported that the call worked. This is a reported time, not a captured API timestamp.
+- **Tool:** Purdue GenAI Studio through the app. The student reported the displayed model ID `gpt-oss:120b`; a more specific model version was not displayed in the supplied record.
+- **Prompt and inputs:** The student supplied the following displayed prompt together with the model line, guard outcome, and response below. The app constructs this prompt in `ai_explanation.py::build_prompt`.
+
+```text
+Write a short committee-facing explanation of the supplied decision, the connection between corporate risk and the reserve, and an uncertainty. Use only the facts provided. Do not make new investment recommendations, invent facts, or include any numbers, numeric words, or dates. Historical results are not forecasts.
+Facts:
+{
+  "company": "NVIDIA Corporation",
+  "as_of": "2026-11-30",
+  "verdicts": {
+    "Buffett": "watch",
+    "Graham": "pass",
+    "Burry": "fail"
+  },
+  "corporate_risk": "heightened",
+  "base_reserve_floor": 0.1,
+  "effective_reserve_floor": 0.3,
+  "portfolio_result": {
+    "weights": {
+      "BIL": 0.7,
+      "IEF": 0.0,
+      "LQD": 0.0,
+      "VT": 0.3
+    },
+    "return": 0.060699596709372854,
+    "volatility": 0.045418135325902644,
+    "reserve_weight": 0.7,
+    "gross_return": 0.060699596709372854,
+    "net_return": 0.060699596709372854
+  },
+  "action": "Hold any allocation at pilot status and resolve the corporate fail before capital deployment.",
+  "system_decision": "defer",
+  "data_limitation": "This is a controlled snapshot for offline capstone integration. Refresh and document the source before a decision-use recommendation."
+}
+```
+- **Reported guard outcome:** “Guard passed its limited checks. Independently verify every claim before use.” This is the student's reported app output, not an independent replay.
+- **Response:** copied from the student's message; Markdown heading preserved:
+
+> **Committee Explanation**
+>
+> The system decision is to defer further action. The recommended approach is to keep the current allocation at pilot status and to resolve the corporate failure before any capital is deployed.
+>
+> Corporate risk for NVIDIA Corporation is assessed as heightened. Because of this elevated risk, the reserve requirement has been moved from its base level to a higher effective level. The increased reserve acts as a buffer to protect the portfolio against the additional uncertainty associated with the company’s situation.
+>
+> An important uncertainty remains: the information used for this assessment is a controlled snapshot intended for offline integration. It must be refreshed and its source fully documented before it can be relied upon for any operational decision.
+
+- **Check and disposition:** In the conversation, Codex compared the response with the app's risk classification, reserve-floor rule, action and system recommendation, and identified the “buffer to protect the portfolio” claim as unsupported by that rule alone. A guard pass does not validate the claim. The student supplied this explanation, reproduced as written: “The increased reserve acts as a buffer to protect the portfolio against the additional uncertainity with the company's situation. The system applies a higher BIL reserve requirement when the coporate screen reports a failure. The effect of this rule still needs to be validated.” The student acknowledges that the rule's effect needs validation; the protective effect and its financial rationale remain unverified, so the claim should be treated as a hypothesis until tested. The conversation does not establish that the student independently performed a separate test.
+- **Other AI use:** OpenAI Codex assisted with app configuration, code, documentation and the above review during this project. Record the exposed model/version and interaction dates where available; the exact Codex model/version for prior interactions was not preserved. The student owns the final analysis and decision.
+
+## Cross-component test
+
+The active `data/corporate_snapshot_v2.json` changes Buffett watch to pass following the date-bounded SEC fallback-tag reconstruction in `screen_reconciliation.py`; the original snapshot is preserved. The full integrated result remains the same in the automated original/v2 comparison because Burry remains fail. This is AI-assisted work and not the required Locked Changed-Input Record. The student must independently review the sources, calculation and decision.
+
+The automated test `tests/test_capstone_engine.py::test_corporate_fail_changes_shared_investment_input` verifies the material linkage: a corporate `fail` changes the BIL floor from 10% to 30%. An interface review also identified that a missing verdict could previously be treated as normal. The new `test_missing_or_unknown_corporate_verdict_blocks_decision` tests the repair: incomplete or unknown panel data now stops the integrated decision. See `docs/step-2-evidence-and-interface.md` for source limitations, expected contract, failure consequence and remaining checks. This code test is not the Locked Changed-Input Record or proof that the corporate facts are correct.
+
+## Locked Changed-Input Record
+
+# Locked Changed-Input Record — in progress
+
+This record preserves the student's statements and reported outputs. **The pre-run commit remains unconfirmed.** The student reports that AI was off; the sequence has not been independently verified. Do not create a later commit and represent it as a pre-run commit. This record must ultimately be included in `docs/validation-and-ai-use.md`.
+
+## Student's prediction, as shared
+
+- **Name:** Allison Vinatieri
+- **Student-reported prediction time:** December 3, 2026, 3:16 p.m. America/Indianapolis.
+- **Input:** Base BIL reserve floor, `0.10` → `0.20` (10% → 20% of portfolio).
+- **Prediction, reproduced as shared:** “I expect a decrease in expected return because my portfolio is allocating more money to a lower return asset. I expect the committee action to stay the same because increasing the BIL to 0.20 would make my portfolio more conservative.”
+- **Student-reported pre-run chat evidence:** The student reports sharing the prediction in this chat at **3:16 p.m. on December 3, 2026**, before the test. Preserve the original chat and its timestamp for instructor review; this time is the student's report and has not been independently verified here.
+- **Pre-run Git commit identifier:** No pre-run commit has been verified. The chat timestamp is not a Git commit ID; the instructor must decide whether it is acceptable alternative evidence. Do not represent a later commit as pre-run evidence.
+- **AI-off sequence:** The student stated, “I had AI off.” The exact phases covered and sequence have not been independently verified.
+- **Execution date/time and command:** The student reported December 3, 2026, 3:20 p.m. America/Indianapolis, and changing the control in the Streamlit app. The documented launch command is `python -m streamlit run capstone_app.py`; whether this exact command launched the tested session was not confirmed. The reported time has not been independently verified.
+
+## Before and after — student-reported app output
+
+Both captures reported **Snapshot: original**, cutoff 2026-11-30; NVDA Buffett `watch`, Graham `pass`, Burry `fail`; heightened corporate risk. This differs from the reconstructed v2 snapshot later prepared in the project and must not be represented as a v2 run.
+
+| Displayed field | Before | After |
+| --- | --- | --- |
+| Base BIL reserve floor | 10% | 20% |
+| Effective BIL reserve floor | 30% | 30% |
+| Net historical return | 6.07% | 6.07% |
+| Annualized volatility | 4.54% | 4.54% |
+| BIL reserve weight | 70% | 70% |
+| Portfolio action | Review / hold | Review / hold |
+| System decision | DEFER | DEFER |
+| Action text | Hold any allocation at pilot status and resolve the corporate fail before capital deployment. | Hold any allocation at pilot status and resolve the corporate fail before capital deployment. |
+
+The student's captures did not include the complete allocation table, all mandate controls, or unrounded values. Do not infer or backfill them as observed evidence.
+
+### Additional observation reported by the student
+
+At a BIL floor of `0.75` (75%), the student reports that the app displayed: “No feasible allocation meets the active integrated constraints.” The exact other controls, full output, snapshot version and time for this additional observation were not supplied. It is a separate exploratory observation, not part of the original predicted `0.10` → `0.20` test, and does not establish the exact point at which feasibility changes.
+
+## Student's reconciliation — to complete with AI closed
+
+- **Student's explanation, as supplied after the test:** “I predicted that nothing would change and I am correct.”
+- **Student's subsequent correction:** “the committe action stayed the same but I was wrong that expected return did not decrease.”
+- **Student's explanation of the unchanged result:** “both stayed the same because increasing the bil reserve by 0.10 is not a significant enough change to affect the optimal portfolio.” This is the student's explanation; the captures show that the effective floor stayed at 30% despite the change in the base floor, and do not by themselves establish a general threshold for when a change is significant.
+- **Comparison with preserved prediction:** The original prediction above expected the committee action to stay the same **and expected return to decrease**. The displayed action stayed the same, while displayed return stayed at 6.07%; the explanation's “nothing would change” does not capture the earlier return prediction. The student should reconcile that difference and explain the result in their own words.
+- **Actual committee decision effect:** The student states that the committee action stayed the same and supplied the explanation above.
+- **Source/assumption/interface checked and any failure diagnosis:** The captures show a 30% effective floor in both runs. Student to review the distinction between the base and effective floor and add any further diagnosis in their own words.
+

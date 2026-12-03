@@ -1,0 +1,10 @@
+{
+  "company": "NVIDIA Corporation",
+  "ticker": "NVDA",
+  "as_of": "2026-11-30",
+  "version": "v2-reconstructed",
+  "source": "docs/step-2-evidence-and-interface.md; data/nvda_capex_tag_audit.json",
+  "verdicts": {"Buffett": "pass", "Graham": "pass", "Burry": "fail"},
+  "integration_rule": "Any corporate fail triggers the experimental heightened BIL reserve floor and a committee-review status.",
+  "limitation": "Reconstructed from annual filing facts available by the cutoff; not the original historical run or current screening. The reserve rule is experimental and remains unvalidated."
+}

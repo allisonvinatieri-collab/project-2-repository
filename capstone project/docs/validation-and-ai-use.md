@@ -24,6 +24,12 @@ Automated tests use simulated responses to check missing-key handling without an
 
 On December 3, 2026, Codex ran the 16-test local unit suite successfully and used Streamlit's `AppTest` to load the app: no app exceptions were reported and both AI buttons appeared. This is not a clean-environment or classmate cold run, nor an independent student verification of the code.
 
+### Classmate README cold run
+
+The student reports that on December 3, 2026, a classmate followed the README, installed dependencies in a clean environment, ran the tests, started the app, reached it and found the output. The classmate used Windows, VS Code and Python 3.14.7, and tested the AI feature with their own API key. The student reports that the local run took about two minutes to load and the PowerShell run took about 15 seconds. The precise timing boundaries were not supplied. The classmate used the README's local and PowerShell commands and needed no fixes; specific errors or confusing instructions were not discussed. This is the student's account of the review; no separate reviewer log was supplied. The current `docs/visible-output.md` is still a placeholder, so this report of finding app output does not by itself complete the requirement for a preserved visible-output artifact.
+
+**Student ownership confirmation:** Allison confirmed that she can explain the calculations, experimental reserve rule, AI guard's limitations and reason the system recommends deferral. This is her self-report; it does not constitute a separate recorded demonstration.
+
 **Live record:** Student supplied the following prompt and response on December 3, 2026; exact call time was not supplied. Displayed model: `gpt-oss:120b`. The app reported that format and source-quote checks passed, and warned the concern was unverified.
 
 ```text

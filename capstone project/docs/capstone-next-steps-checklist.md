@@ -28,10 +28,10 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 ## 4. Complete the AI evidence and usability work
 
 - [x] Configure Purdue GenAI Studio, run the explanation and cross-component challenge, preserve prompts, outputs, displayed model, guard outcomes and a challenged claim with the student's disposition in `docs/validation-and-ai-use.md`.
-- [ ] Independently verify material claims and code; document named AI tools, available model/version, dates, tasks, accepted/modified/rejected outputs, checks and decisions. Record limitations of the quote/format guard: it does not verify meaning.
+- [ ] Allison confirmed she can explain the calculations, reserve rule, AI guard and deferral; complete any remaining independent verification and named-tool disclosure details before submission.
 - [ ] Determine with the instructional team whether the evidence-review call meets the brief's load-bearing requirement. Revise and revalidate if needed. Identify its file/function and validation location in the manifest.
 - [x] Test simulated missing-key, timeout, HTTP error, null and malformed-output behavior; document the permitted manual fallback. A live fallback has not been performed; if needed, preserve its exact prompt, output and validation. Avoid private or sensitive data in requests.
-- [ ] Complete a README-only cold run with a reviewer; record environment, command, time, first failure, fix or limitation, and output location. Check application behavior, tests and dependency installation in a clean environment.
+- [x] The student reports a successful December 3 classmate README-only cold run on Windows in a clean environment, including testing AI with the classmate's own key; see `docs/validation-and-ai-use.md`. The separate visible-output artifact remains outstanding in Step 5.
 
 ## 5. Prepare written evidence and visible output
 
@@ -52,6 +52,7 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 ## 7. Final integrity and submission
 
 - [ ] **Reminder:** Before submission, revisit the Locked Changed-Input Record's missing pre-run Git commit. The student reported a 3:16 p.m. pre-run chat timestamp; ask the instructor whether it is acceptable alternative evidence and document the response. Do not backdate or recreate a pre-run commit.
+- [ ] **Reminder:** Ask the instructor next week whether the AI cross-component review meets the capstone's load-bearing requirement; record the response and revise if necessary before submission.
 - [ ] Complete the actual Brightspace manifest, including all required rows, launch-post link and AI file/function plus validation pointer. The current local 14-row draft is a planning aid; its row labels have not been verified against the actual template. Include repository URL, video links, timestamps, optional deployment and access confirmation.
 - [ ] Ensure README, output, memo, validation, videos and transcripts agree on recommendations, assumptions, material numbers and dates; every material number has a source/definition or is labeled an assumption. Give tables/figures textual explanations and avoid color-only meaning.
 - [ ] Check repository and video links logged out or with a second account, and give the instructional team access if private. Verify no secrets, `.env`, private data or credentials are committed; `.env.example` names variables without real credentials.

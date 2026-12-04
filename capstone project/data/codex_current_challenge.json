@@ -1,0 +1,6 @@
+{
+  "concern": "The corporate screen raises the reserve floor, but the supplied evidence does not establish that a 30% minimum protects the portfolio against NVIDIA-specific risk.",
+  "corporate_quote": "risk: heightened",
+  "portfolio_quote": "effective BIL floor: 0.3",
+  "verification": "Compare allocations under the 10% and 30% floors for the same mandate, then examine dated VT holdings and explicit portfolio stress scenarios; distinguish no observed allocation change from proof of protection."
+}

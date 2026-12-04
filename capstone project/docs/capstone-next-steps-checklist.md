@@ -35,10 +35,10 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 
 ## 5. Prepare written evidence and visible output
 
-- [ ] Replace `docs/visible-output.md` placeholder with actual executed output showing material inputs, as-of date, finance result and both decisions without requiring execution. Reproduce and reconcile it. Missing visible executed output triggers the architecture's stated 50% total-score cap.
-- [ ] Complete `docs/decision-memo.md`: action and system recommendation first, range, evidence/as-of, assumptions and sensitivities, limitations, risks, failure and monitoring triggers, committee ask and reference to AI-use record. The general checklist gives a two-page memo or eight-main-slide deck limit; confirm applicable Markdown format/length in Brightspace.
+- [x] `docs/visible-output.md` contains an executed default engine result with inputs, dates, allocation and decisions. On December 4, Streamlit AppTest reproduced the displayed default metrics; reconcile again against the final videos. Missing visible executed output triggers the architecture's stated 50% total-score cap.
+- [ ] Student review of `docs/decision-memo.md`: it contains both recommendations, evidence/as-of, sensitivities, risks, monitoring and committee ask. A defensible approved allocation range is not established; this is explicitly stated. Confirm length and Markdown format in Brightspace.
 - [ ] Complete `docs/validation-and-ai-use.md`, including source boundaries, tests, failures, results, AI disclosure, challenged output, locked record, cold run and failure budget; make it consistent with the final submission.
-- [ ] Write `docs/launch-post.md` as an approximately 800-word product story. Draft is required; publishing is optional and not graded.
+- [ ] Student review of `docs/launch-post.md`, an approximately 900-word product story. Draft is required; publishing is optional and not graded.
 - [ ] Start README, memo, each video and launch post with the specific AI-use announcement, student ownership of analysis and decision, and “education, not investment advice.” Remove any claim of verification that the student has not performed.
 
 ## 6. Record and submit the videos

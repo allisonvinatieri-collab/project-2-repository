@@ -1,21 +1,34 @@
 # Decision Memo — Integrated Financial Analysis System
 
-**AI announcement:** Generative AI assisted with code and documentation. I verified the reported calculations and own the analysis and decision. **Education, not investment advice.**
+**AI announcement:** OpenAI Codex assisted with code, research and documentation; Purdue GenAI Studio generated explanations and an evidence challenge. I am responsible for reviewing the analysis and owning the decision. **Education, not investment advice.**
 
-## Committee ask and recommendation
+**To:** Investment committee  
+**From:** Allison Vinatieri, lead analyst  
+**Date:** December 4, 2026  
+**Status:** Classroom decision-support prototype; decision use deferred.
 
-**Action recommendation:** TODO — state the action, conditions, and whether capital may be deployed.
+## Decision and committee ask
 
-**System recommendation:** TODO — approve, revise, defer, or reject the system for decision use.
+**Portfolio action:** Retain the candidate allocation for paper review only; do not deploy capital until the corporate screen and portfolio mandate are independently reviewed. **System decision:** defer approval for decision use. I ask the committee to authorize continued research and validation, not capital deployment.
 
-## Integrated evidence
+The default historical search produced **70% BIL and 30% VT**, with no IEF or LQD. It is a single candidate from a constrained historical search, not an approved allocation range or a forecast. Before a range can be recommended, the committee needs an explicit risk budget, relevant stress scenarios, refreshed data and a justified reserve rule.
 
-Document the corporate result, the investment result, the material input passed
-between them, the as-of date, and the resulting allocation/action here.
+## Evidence and integration
 
-## Assumptions, limitations, and reversal triggers
+The reconstructed NVIDIA panel has an information cutoff of **November 30, 2026**: Buffett pass, Graham pass and Burry fail. The Burry cash-flow rule requires operating cash flow at least equal to net income in every tested year. In fiscal 2026, NVIDIA reported $102.718 billion of operating cash flow and $120.067 billion of net income, so that particular rule fails. This is a rule-based finding, not proof of distress. The Buffett pass was reconstructed using a date-bounded SEC tag audit; the earlier snapshot's watch result and original-run uncertainty remain documented. [Source: NVIDIA annual report](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf); see `step-2-evidence-and-interface.md` for the calculations.
 
-TODO — include financial limitations, source limitations, cross-component
-failure conditions, and numeric review triggers.
+The corporate verdict enters the investment component through an experimental rule: any screen fail raises the default minimum BIL reserve from **10% to 30%**. With a 6% annualized historical-return objective and zero additional annual cost, the search returned the allocation above, an estimated **6.07% historical net return** and **4.54% annualized volatility**. The price file has date labels from November 1, 2021 through October 20, 2026, including a partial final month. These estimates are based on historical data and are not promised future returns; see `visible-output.md` and `price-data-card.md`.
 
-See `docs/validation-and-ai-use.md` for AI-use disclosure and validation evidence.
+## Sensitivity, risks and conditions
+
+The default search selected the same 70% BIL / 30% VT allocation with a 10% or 30% floor, so the higher floor was not binding in that case. Removing the partial final price observation also left the allocation unchanged, while the estimated return changed to 6.14% and volatility to 4.58%. Neither check establishes future stability or proves the reserve rule protects the portfolio.
+
+Vanguard's September 30, 2026 fact sheet lists NVIDIA as **4.6% of VT**. Applying that dated weight to the illustrative 30% VT sleeve implies roughly **1.38% indirect NVIDIA exposure**, before holdings change. A hypothetical 50% NVIDIA-only decline with all other holdings unchanged would imply about a 0.69% portfolio loss; this simplified scenario is not a forecast or a complete stress test. [Source: Vanguard VT fact sheet](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F3141.pdf)
+
+The 30% floor is a classroom design assumption, not a calibrated hedge. The saved price file lacks its original raw download record, and its adjustments have not been reconciled transaction by transaction. The corporate screen is a controlled annual-filing reconstruction, not a current assessment. A missing or unknown panel verdict now blocks the decision rather than silently passing the input.
+
+## Monitoring and reversal
+
+Keep the decision at **defer** if the source data cannot be reproduced, a panel input is missing, an approved mandate is infeasible, or the reserve rule lacks a defensible connection to the committee's risk budget. Reconsider after refreshing the filings and holdings, auditing the price source and partial-month treatment, defining the mandate and testing relevant portfolio-level stresses. Any change in company verdicts, material holdings exposure, objectives, costs or constraints triggers a rerun and documented committee review; it does not automatically authorize capital deployment.
+
+AI-tool disclosures, the challenged output, tests and the in-progress Locked Changed-Input Record are in `validation-and-ai-use.md`. The instructor's ruling on the AI component's load-bearing status and the pre-run commit evidence remain to be confirmed.

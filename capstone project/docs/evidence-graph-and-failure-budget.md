@@ -1,4 +1,4 @@
-# Evidence graph, interface and failure budget — draft
+# Evidence graph, interface and failure budget
 
 Prepared December 3, 2026. Analyst ownership and the final decision require the student's review. This is working evidence for a classroom system, not investment advice.
 

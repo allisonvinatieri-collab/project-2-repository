@@ -1,6 +1,6 @@
 # Validation and AI Use Record — Integrated Financial Analysis System
 
-**AI announcement:** Generative AI assisted with code and documentation. I verified the reported calculations and own the analysis and decision. **Education, not investment advice.**
+**AI announcement:** OpenAI Codex assisted with code, research and documentation; Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and decision. **Education, not investment advice.**
 
 ## Reuse disclosure
 
@@ -24,9 +24,11 @@ Automated tests use simulated responses to check missing-key handling without an
 
 On December 3, 2026, Codex ran the 16-test local unit suite successfully and used Streamlit's `AppTest` to load the app: no app exceptions were reported and both AI buttons appeared. This is not a clean-environment or classmate cold run, nor an independent student verification of the code.
 
+On December 4, 2026, Codex reran the 16 unit tests successfully and loaded the current app with Streamlit AppTest. It reported no app exceptions and displayed DEFER, 6.07% historical net return, 4.54% annualized volatility and 70% BIL, consistent with the visible-output record. This is a simulated app session, not a new live API call or a separate classmate review.
+
 ### Classmate README cold run
 
-The student reports that on December 3, 2026, a classmate followed the README, installed dependencies in a clean environment, ran the tests, started the app, reached it and found the output. The classmate used Windows, VS Code and Python 3.14.7, and tested the AI feature with their own API key. The student reports that the local run took about two minutes to load and the PowerShell run took about 15 seconds. The precise timing boundaries were not supplied. The classmate used the README's local and PowerShell commands and needed no fixes; specific errors or confusing instructions were not discussed. This is the student's account of the review; no separate reviewer log was supplied. The current `docs/visible-output.md` is still a placeholder, so this report of finding app output does not by itself complete the requirement for a preserved visible-output artifact.
+The student reports that on December 3, 2026, a classmate followed the README, installed dependencies in a clean environment, ran the tests, started the app, reached it and found the output. The classmate used Windows, VS Code and Python 3.14.7, and tested the AI feature with their own API key. The student reports that the local run took about two minutes to load and the PowerShell run took about 15 seconds. The precise timing boundaries were not supplied. The classmate used the README's local and PowerShell commands and needed no fixes; specific errors or confusing instructions were not discussed. This is the student's account of the review; no separate reviewer log was supplied. A separate executed engine result was later captured in `docs/visible-output.md`; this classmate review did not independently verify that later artifact.
 
 **Student ownership confirmation:** Allison confirmed that she can explain the calculations, experimental reserve rule, AI guard's limitations and reason the system recommends deferral. This is her self-report; it does not constitute a separate recorded demonstration.
 

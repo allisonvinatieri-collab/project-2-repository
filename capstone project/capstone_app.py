@@ -27,8 +27,8 @@ def allocation_table(result: dict | None) -> pd.DataFrame:
 def main() -> None:
     st.set_page_config(page_title="Capstone Integrated Financial Analysis", layout="wide")
     st.title("Capstone — Integrated Financial Analysis System")
-    st.caption("AI announcement: Generative AI assisted with code and documentation. I verified the reported calculations and own the analysis and decision. Education, not investment advice.")
-    st.warning("Starter status: this system is not yet approved for decision use. Complete the AI component, changed-input record, source refresh, and evidence files before submission.")
+    st.caption("AI announcement: OpenAI Codex assisted with code, research and documentation; Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and decision. Education, not investment advice.")
+    st.warning("Decision use deferred: the reserve rule and data require further validation before capital deployment.")
 
     snapshot = load_corporate_snapshot()
     with st.sidebar:

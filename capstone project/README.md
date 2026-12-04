@@ -1,8 +1,8 @@
 # Capstone — Integrated Financial Analysis System
 
-**AI announcement:** Generative AI assisted with code and documentation. I verified the reported calculations and own the analysis and decision. **Education, not investment advice.**
+**AI announcement:** OpenAI Codex assisted with code, research and documentation; Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and decision. **Education, not investment advice.**
 
-This folder is the capstone starter. It reuses the copied corporate
+This folder contains the capstone prototype. It reuses the copied corporate
 finance evidence from `Lab_19_panel_workbook.md` and the investment-management
 engine in `Lab_15_portfolio.py`; it does not create a third finance system.
 
@@ -16,7 +16,7 @@ floor. The investment engine then re-runs its constrained allocation search.
 
 The first committee recommendation is the portfolio action. The second is
 whether to approve, revise, defer, or reject this system for decision use.
-This starter defaults to **defer decision use** until the incomplete capstone
+The system defaults to **defer decision use** until the outstanding capstone
 evidence in `docs/validation-and-ai-use.md` is completed.
 
 ## Run locally
@@ -68,6 +68,7 @@ omissions. Independently review every response and retain a challenged case.
 | `tests/test_capstone_engine.py` | Cross-component and reproducibility tests. |
 | `docs/` | Required capstone evidence and video-planning files. |
 | `docs/course-requirements-and-inventory.md` | Course requirements, remaining work, and source-file inventory. |
+| `docs/video-recording-guide.md` | Recording outlines, demonstrations and post-recording checks. |
 
 ## Data and known limitations
 
@@ -97,7 +98,6 @@ date, exact prompt and pasted response, and independently validate its claims
 and source quotations. Record the failure, checks and your disposition in the
 validation record. The manual result remains unverified until reviewed.
 
-Before submission, complete every `TODO` in `docs/`, verify that the explanation
-meets the course's load-bearing requirement, document one challenged
-AI output, run the Locked Changed-Input Record, and update the manifest with
-actual video URLs and timestamps.
+Before submission, resolve the instructor questions in the final checklist,
+record and link the videos, replace transcript placeholders with corrected
+transcripts, and reconcile the final submission package.

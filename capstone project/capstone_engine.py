@@ -59,7 +59,7 @@ def allocation_search(prices_path: Path, objective: float, reserve_floor: float,
 
 def integrated_decision(
     snapshot: dict,
-    prices_path: Path = HERE / "Lab_15_prices.csv",
+    prices_path: Path = HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv",
     objective: float = DEFAULT_OBJECTIVE,
     base_reserve_floor: float = BASE_RESERVE_FLOOR,
     annual_cost: float = 0.0,

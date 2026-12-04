@@ -12,10 +12,10 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 
 - [ ] Define the intended user, the finance action, system-use decision, mandate and units. Explain the rationale for linking NVIDIA's screen to the BIL reserve in a diversified portfolio; qualify, revise or remove the link if unsupported.
 - [ ] Trace the corporate snapshot to original source facts, filing dates, as-of boundaries and screening calculations; check that the recorded verdicts are accurate and relevant. Refresh or explicitly qualify stale or controlled data.
-- [ ] Document the price data source, dates, adjusted/total-return basis, frequency, annualization, currency, versions and assumptions; check for missing or misaligned values and point-in-time issues.
+- [x] The refreshed Yahoo sample has raw provider responses, retrieval time, hashes, currency, 61 consecutive complete-month-period observations and automated source-value checks; `docs/price-data-card.md` documents annualization, labels and remaining point-in-time/adjustment limitations. The student should review the new data.
 - [ ] The student reports reviewing `docs/evidence-graph-and-failure-budget.md`; complete the remaining source, convention and test gaps and record independent verification.
 - [x] Document and test the missing/unknown verdict shared-input failure, its expected contract, decision consequence and repair in `docs/step-2-evidence-and-interface.md`. Student review and additional financial tests remain relevant.
-- [ ] Additional post-hoc objective, floor and cost sensitivities are documented in `docs/reserve-sensitivity.md`; at a 10% objective the 30% floor makes this grid search infeasible. The student should review and independently explain them; they do not calibrate the floor or prove protection.
+- [ ] Additional post-hoc objective, floor and cost sensitivities are documented in `docs/reserve-sensitivity.md`; on the refreshed sample, at a 9% objective the 30% floor makes this grid search infeasible. The student should review and independently explain them; they do not calibrate the floor or prove protection.
 - [ ] The student reports reviewing the three failure-budget priorities in `docs/evidence-graph-and-failure-budget.md`; complete their tests and define final monitoring and reversal triggers.
 
 ## 3. Complete the required Locked Changed-Input Record
@@ -28,10 +28,11 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 ## 4. Complete the AI evidence and usability work
 
 - [x] Configure Purdue GenAI Studio, run the explanation and cross-component challenge, preserve prompts, outputs, displayed model, guard outcomes and a challenged claim with the student's disposition in `docs/validation-and-ai-use.md`.
+- [ ] Generate or use the manual fallback for a challenge on the refreshed inputs, independently review it, record a disposition and evidence-based rationale, and preserve the downloaded review record; the old live challenge used the prior data.
 - [ ] Allison confirmed she can explain the calculations, reserve rule, AI guard and deferral; complete any remaining independent verification and named-tool disclosure details before submission.
 - [ ] Determine with the instructional team whether the evidence-review call meets the brief's load-bearing requirement. Revise and revalidate if needed. Identify its file/function and validation location in the manifest.
 - [x] Test simulated missing-key, timeout, HTTP error, null and malformed-output behavior; document the permitted manual fallback. A live fallback has not been performed; if needed, preserve its exact prompt, output and validation. Avoid private or sensitive data in requests.
-- [x] The student reports a successful December 3 classmate README-only cold run on Windows in a clean environment, including testing AI with the classmate's own key; see `docs/validation-and-ai-use.md`. The separate visible-output artifact remains outstanding in Step 5.
+- [ ] The student reports a successful December 3 classmate README-only cold run on Windows in a clean environment, including AI with the classmate's own key. Because prices and app workflow changed afterward, request a fresh cold run of the current version and record the results.
 
 ## 5. Prepare written evidence and visible output
 

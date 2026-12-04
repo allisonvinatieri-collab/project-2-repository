@@ -5,10 +5,10 @@ import json
 from ai_explanation import generate_explanation
 
 
-def evidence_for_review(snapshot, decision):
+def evidence_for_review(snapshot, decision, objective, annual_cost, prices_sha256):
     return {
-        "corporate": f"Company: {snapshot['company']}; as of: {snapshot['as_of']}; verdicts: {json.dumps(snapshot['verdicts'], sort_keys=True)}; risk: {decision['corporate_risk']}; limitation: {snapshot['limitation']}",
-        "portfolio": f"Base BIL floor: {decision['base_reserve_floor']}; effective BIL floor: {decision['effective_reserve_floor']}; result: {json.dumps(decision['portfolio_result'], sort_keys=True)}",
+        "corporate": f"Company: {snapshot['company']} ({snapshot['ticker']}); snapshot version: {snapshot.get('version', 'original')}; source: {snapshot.get('source', 'not stated')}; as of: {snapshot['as_of']}; verdicts: {json.dumps(snapshot['verdicts'], sort_keys=True)}; risk: {decision['corporate_risk']}; limitation: {snapshot['limitation']}",
+        "portfolio": f"Net objective: {objective}; additional annual cost: {annual_cost}; price file SHA-256: {prices_sha256}; base BIL floor: {decision['base_reserve_floor']}; effective BIL floor: {decision['effective_reserve_floor']}; result: {json.dumps(decision['portfolio_result'], sort_keys=True)}",
         "decision": f"Action: {decision['action_recommendation']} System decision: {decision['system_recommendation']}",
     }
 

@@ -7,7 +7,7 @@ from pathlib import Path
 from capstone_engine import allocation_search
 
 HERE = Path(__file__).resolve().parent
-PRICES = HERE / "Lab_15_prices.csv"
+PRICES = HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv"
 
 
 def run_sensitivity():
@@ -18,8 +18,8 @@ def run_sensitivity():
             cases.append({"objective_net": objective, "additional_annual_cost": cost, "minimum_bil": floor, "result": result})
     cases.append({"objective_net": 0.06, "additional_annual_cost": 0.0, "minimum_bil": 0.75,
                   "result": allocation_search(PRICES, 0.06, 0.75, 0.0)})
-    return {"price_file": PRICES.name, "sha256": hashlib.sha256(PRICES.read_bytes()).hexdigest(),
-            "price_labels": "2021-11-01 to 2026-10-20, final record partial-month per source note",
+    return {"price_file": str(PRICES.relative_to(HERE)).replace("\\", "/"), "sha256": hashlib.sha256(PRICES.read_bytes()).hexdigest(),
+            "price_labels": "2021-11 through 2026-11; calendar month-end labels, final UTC retrieval month excluded",
             "method": "long-only minimum-volatility allocation in 5 percentage point steps; historical monthly mean x 12 and sample standard deviation x sqrt(12)",
             "cases": cases}
 

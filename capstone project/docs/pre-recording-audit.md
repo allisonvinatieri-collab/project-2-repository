@@ -5,19 +5,19 @@ Scope: [capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ma
 | Course requirement | Evidence / status |
 | --- | --- |
 | Runnable Python web app and reuse | Streamlit app, README, dependencies and corporate/portfolio files. Classmate cold run reported successful on Windows, including AI with their own key. |
-| Material integration | Corporate fail changes the BIL floor; default case has a 30% effective floor. The floor is nonbinding in the default result but makes a hypothetical 10% objective infeasible on this model's grid; see `reserve-sensitivity.md`. It is an experimental assumption, not a validated hedge. |
-| Load-bearing generative AI, guard and challenge | `ai_evidence_review.py::generate_review`; live response, limited quote/structure guard and student's rejection are in the validation record. The function is optional to use, so whether it meets the load-bearing standard remains an instructor question. |
+| Material integration | Corporate fail changes the BIL floor; default case has a 30% effective floor. The floor is nonbinding in the default result but makes a hypothetical 9% objective infeasible on this model's grid; see `reserve-sensitivity.md`. It is an experimental assumption, not a validated hedge. |
+| Load-bearing generative AI, guard and challenge | `ai_evidence_review.py::generate_review` and `review_workflow.py`: a guarded AI challenge plus human disposition and check are required for the review-evidence record; raw calculations remain visible and decision use deferred. A live challenge and rejection exist for the old sample. A current-input review and instructor determination of load-bearing status remain needed. |
 | Locked Changed-Input Record | Student's prediction, reported results and explanation are preserved. The only located commit was at 3:50 p.m., after the reported 3:20 p.m. test; the course calls for a pre-run commit. Instructor review of the reported 3:16 p.m. chat evidence remains needed. No retroactive commit is claimed. |
 | Cross-component test | Missing or unknown verdict test blocks decision; expected interface and repair are recorded in `step-2-evidence-and-interface.md`. |
-| Two-part decision / evidence | Memo and visible output recommend review/hold and defer system decision use; both show default 70% BIL / 30% VT, 6.07% historical net return and 4.54% volatility. Sources, assumptions and trigger conditions are stated. The rule and financial range are not validated for deployment. |
+| Two-part decision / evidence | Memo and visible output recommend review/hold and defer system decision use; both show default 65% BIL / 35% VT, 6.10% historical net return and 5.28% volatility. Sources, assumptions and trigger conditions are stated. The rule and financial range are not validated for deployment. |
 | Recorded submission | Not yet recorded. Video 1 ≤6:00; Video 2 ≤10:00; Video 3 ≤8:00 and opens with the system running. Face-on-camera, three eligible links and corrected actual transcripts required. |
 | Written package | Memo, validation record, visible output and launch-post draft exist; student must review them. GitHub links and 14 actual Brightspace manifest rows need final checking. |
 
 ## Verification
 
-On December 4, the full 16-test unittest suite passed. Streamlit AppTest loaded `v2-reconstructed` without app exceptions and displayed the same return, volatility, BIL weight and system decision as the visible output. Simulated tests are not a live API or grader access check. The historical price file's original raw download and exact retrieval time are unavailable, and the original corporate run was not preserved.
+Before the December 4 refresh, the then-current 16-test suite passed and Streamlit AppTest loaded `v2-reconstructed` without app exceptions. Simulated tests are not a live API or grader access check. The prior price file's original raw download and exact retrieval time are unavailable, and the original corporate run was not preserved. The refreshed data have separately preserved raw responses and metadata.
 
-After the reserve sensitivity was added, the suite contained 17 passing tests and the saved sensitivity JSON matched a fresh run. The additional tests use the existing historical data and do not establish that the reserve is a validated hedge.
+The original-data sensitivity was subsequently replaced by a refreshed complete-month-period sample and expanded tests; the original data and results remain archived. The 22-test suite passed after the refresh, including provider-response reconciliation, shock arithmetic, rolling-return compounding and an interactive manual-review workflow test. The additional tests do not establish that the reserve is a validated hedge. The new current-input AI review still needs a real response and the student's independent disposition; the instructor must determine whether the design meets the load-bearing requirement.
 
 ## Before recording
 

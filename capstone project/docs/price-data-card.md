@@ -1,5 +1,15 @@
 # Price Data Card — Project 2
 
+## Active refreshed sample — December 4, 2026
+
+`data/price_refresh/monthly_adjusted_prices.csv` is the current app input. `refresh_prices.py` retrieved Yahoo Finance chart JSON for BIL, IEF, LQD and VT at **2026-12-04 19:44:20 UTC**; four raw responses, request URLs, exchange timezones, USD currency, and SHA-256 hashes are preserved in `data/price_refresh/metadata.json` and its referenced files. The output contains 61 consecutive common monthly observations from November 2021 through November 2026, yielding 60 monthly returns; the December UTC month containing retrieval was excluded. The dates written to the CSV are **calendar month-end labels**, not independently verified last traded quote dates. The script checks for duplicate months, missing or nonpositive values, matching lengths and expected currency.
+
+The saved field is Yahoo's `indicators.adjclose.adjclose`; Yahoo [describes its split and dividend adjustment method](https://help.yahoo.com/kb/SLN28256.html). This preserves the raw retrieval but does not independently reconcile every corporate action or establish the precise trading date underlying each monthly quote. The data were retrieved after November 30, so later vendor adjustments may be present; do not claim a strictly point-in-time dataset as of that date. Additional trading costs are a separate model assumption, and fund expenses are reflected in fund prices. See `visible-output.md` and `reserve-sensitivity.md` for the updated results.
+
+`tests/test_price_refresh.py` verifies the stored SHA-256 digests, 61 consecutive selected months, exclusion of the retrieval month, and the saved values against the preserved provider JSON to eight-decimal CSV precision. `.gitattributes` preserves those files' bytes across Git checkouts so line-ending conversion does not invalidate the hashes. This establishes reproducibility from the captured provider responses, not the independent correctness of Yahoo's underlying prices or adjustment methodology.
+
+## Prior Project 2 sample — retained baseline
+
 | Field | Record |
 | --- | --- |
 | File | `Lab_15_prices.csv` |

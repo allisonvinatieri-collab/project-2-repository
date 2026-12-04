@@ -1,0 +1,40 @@
+{
+  "retrieved_utc": "2026-12-04T19:44:20.857782+00:00",
+  "excluded_current_utc_month": "2026-12",
+  "start_month": "2021-11",
+  "end_month": "2026-11",
+  "observations": 61,
+  "date_label": "calendar month-end period label; actual exchange close date not independently verified",
+  "field": "Yahoo chart indicators.adjclose.adjclose",
+  "raw": {
+    "BIL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BIL?range=6y&interval=1mo&events=history",
+      "currency": "USD",
+      "exchange_timezone": "America/New_York",
+      "raw_file": "data/price_refresh/BIL.json",
+      "sha256": "d71aa543c37f68e53a1304f3b567fe0d808c74f45248e673ab7e14cf801fb82f"
+    },
+    "IEF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?range=6y&interval=1mo&events=history",
+      "currency": "USD",
+      "exchange_timezone": "America/New_York",
+      "raw_file": "data/price_refresh/IEF.json",
+      "sha256": "0cf596d01836678f13e40990efce6bf95fa26e0f983f4a5b7a74b79231f31ee2"
+    },
+    "LQD": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LQD?range=6y&interval=1mo&events=history",
+      "currency": "USD",
+      "exchange_timezone": "America/New_York",
+      "raw_file": "data/price_refresh/LQD.json",
+      "sha256": "b743968d9d1d940a20037ee16d708f9e29d23474d35583c47fe3693eac8cea40"
+    },
+    "VT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VT?range=6y&interval=1mo&events=history",
+      "currency": "USD",
+      "exchange_timezone": "America/New_York",
+      "raw_file": "data/price_refresh/VT.json",
+      "sha256": "f06630d6d88fd9d888df37e963c4650e37fec953cbbed24430c23610407884d7"
+    }
+  },
+  "price_sha256": "5b7b7047ff57435dd3b66e4d9f6111acbc7bf1bc1055888f181e17b768c2ae77"
+}

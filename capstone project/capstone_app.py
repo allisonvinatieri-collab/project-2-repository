@@ -1,11 +1,16 @@
 """Streamlit entry point for the integrated capstone decision system."""
 
 from pathlib import Path
+import json
+import hashlib
 
 import pandas as pd
 import streamlit as st
 from ai_explanation import build_prompt, generate_explanation
 from ai_evidence_review import evidence_for_review, build_review_prompt, generate_review
+from portfolio_stress import SCENARIOS, stress_portfolio
+from historical_stress import rolling_12_months
+from review_workflow import evidence_fingerprint, make_review_record
 
 from capstone_engine import (
     BASE_RESERVE_FLOOR,
@@ -55,6 +60,8 @@ def main() -> None:
     st.caption(snapshot["limitation"])
 
     st.subheader("Integrated allocation result")
+    price_metadata = json.loads((HERE / "data" / "price_refresh" / "metadata.json").read_text(encoding="utf-8"))
+    st.caption(f"Price sample: {price_metadata['start_month']} through {price_metadata['end_month']}; retrieved {price_metadata['retrieved_utc']}. Month-end labels identify periods, not verified trading dates.")
     result = decision["portfolio_result"]
     if result is None:
         st.error("No feasible allocation meets the active integrated constraints.")
@@ -64,14 +71,28 @@ def main() -> None:
         a.metric("Net historical return", f"{result['net_return']:.2%}")
         b.metric("Annualized volatility", f"{result['volatility']:.2%}")
         c.metric("BIL reserve weight", f"{result['reserve_weight']:.0%}")
+        st.subheader("Illustrative portfolio stress")
+        st.caption("Hypothetical sleeve shocks, not predictions or backtests. Weights held constant; no trading costs or rebalancing.")
+        stress = stress_portfolio(result["weights"])
+        rows = [{"Scenario": name, **{ticker: f"{value:.0%}" for ticker, value in shocks.items()}, "Portfolio impact": f"{stress[name]:.2%}"} for name, shocks in SCENARIOS.items()]
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        hist = rolling_12_months(pd.read_csv(HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv"), result["weights"])
+        st.write(f"In-sample worst rolling 12-month return: **{hist['worst_12_month_return']:.2%}** ({hist['start_period_label']} to {hist['end_period_label']} period labels).")
+        st.caption("Weights were chosen using the full sample and then applied retrospectively with monthly rebalancing and no costs; this is not an out-of-sample backtest.")
 
     st.subheader("Decision-use conditions and reversal triggers")
     st.markdown("- Refresh and verify the corporate source as of the decision date.\n- Complete the guarded generative-AI component and a documented challenged output.\n- Complete and commit the Locked Changed-Input Record before its AI-off execution.\n- Defer/revise if the corporate fail remains, an approved stress is infeasible, or the integration changes the recommendation without an approved rule.")
 
     st.subheader("AI cross-component challenge")
     st.caption("Request a possible contradiction or missing assumption for human review. The guard checks quoted evidence and format, not whether the concern is true. This review cannot approve capital deployment.")
-    evidence = evidence_for_review(snapshot, decision)
+    price_hash = hashlib.sha256((HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv").read_bytes()).hexdigest()
+    evidence = evidence_for_review(snapshot, decision, objective, annual_cost, price_hash)
     review_prompt = build_review_prompt(evidence)
+    fingerprint = evidence_fingerprint(evidence)
+    if st.session_state.get("review_fingerprint") != fingerprint:
+        for key in ("review_raw", "review_model", "review_source", "review_record", "manual_response", "manual_model", "review_reason"):
+            st.session_state.pop(key, None)
+        st.session_state["review_fingerprint"] = fingerprint
     with st.expander("View exact challenge prompt and evidence"):
         st.code(review_prompt)
     if st.button("Review the evidence"):
@@ -84,14 +105,48 @@ def main() -> None:
                 with st.expander("Inspect rejected response"):
                     st.text(raw)
             else:
-                st.warning("Format and source-quote checks passed; the concern and suggested check are unverified.")
-                st.write("Potential concern:", review["concern"])
-                st.text("Corporate evidence: " + review["corporate_quote"])
-                st.text("Portfolio evidence: " + review["portfolio_quote"])
-                st.write("Suggested independent check:", review["verification"])
-                st.text_area("Exact response for your validation record", raw, height=180)
+                st.session_state.update(review_raw=raw, review_model=model, review_source="api")
+                st.session_state.pop("review_record", None)
         except (ValueError, RuntimeError) as exc:
             st.error(str(exc))
+
+    with st.expander("Manual fallback if the API fails"):
+        st.caption("Use the exact prompt above in an available permitted AI tool, paste its exact JSON response, and identify the model. The same guard applies.")
+        manual_model = st.text_input("Manual tool and model", key="manual_model")
+        manual_raw = st.text_area("Paste exact manual AI response", key="manual_response")
+        if st.button("Use manual response"):
+            from ai_evidence_review import validate_review
+            checked, issues = validate_review(manual_raw, evidence)
+            if issues or not manual_model.strip():
+                st.error(" ".join(issues) if issues else "Enter the tool and model.")
+            else:
+                st.session_state.update(review_raw=manual_raw, review_model=manual_model, review_source="manual")
+                st.session_state.pop("review_record", None)
+
+    if st.session_state.get("review_raw"):
+        from ai_evidence_review import validate_review
+        checked, issues = validate_review(st.session_state["review_raw"], evidence)
+        if checked:
+            st.warning("Format and exact-quote checks passed. The concern and suggested check are unverified.")
+            st.write("Potential concern:", checked["concern"])
+            st.text("Corporate evidence: " + checked["corporate_quote"])
+            st.text("Portfolio evidence: " + checked["portfolio_quote"])
+            st.write("Suggested independent check:", checked["verification"])
+            with st.form("human_review"):
+                disposition = st.selectbox("Your disposition", ["Select", "accept", "qualify", "reject"])
+                reasoning = st.text_area("Your independent check and reasoning", key="review_reason")
+                submitted = st.form_submit_button("Complete human review")
+            if submitted:
+                try:
+                    record = make_review_record(evidence, review_prompt, st.session_state["review_raw"], st.session_state["review_model"], disposition, reasoning, st.session_state["review_source"])
+                    st.session_state["review_record"] = record
+                except ValueError as exc:
+                    st.error(str(exc))
+    if st.session_state.get("review_record"):
+        st.success("Human review recorded for the current inputs. The financial system remains deferred.")
+        st.download_button("Download review evidence", json.dumps(st.session_state["review_record"], indent=2, ensure_ascii=False), file_name="ai-review-evidence.json", mime="application/json")
+    else:
+        st.info("Committee review evidence is incomplete until an AI challenge passes its guard and you record your disposition and independent check. The calculation remains visible; decision use remains deferred.")
 
     st.subheader("AI-assisted committee explanation")
     st.caption("Optional: sends the displayed decision inputs to Purdue GenAI Studio. Review the meaning and every claim yourself; the guard cannot establish factual accuracy. No private client data should be sent.")

@@ -20,21 +20,21 @@ The connection between the two is deliberately visible. If the corporate panel c
 
 The reconstructed NVIDIA snapshot, with an information cutoff of November 30, 2026, reports Buffett pass, Graham pass and Burry fail. One reason for the Burry-rule failure is that NVIDIA's fiscal 2026 operating cash flow was below net income. That is a finding about the screen's specified condition, not proof that the company is in financial distress.
 
-The default portfolio search produced 70% BIL and 30% VT. Its estimated historical net return was 6.07%, with annualized volatility of 4.54%. These are classroom outputs from a sample whose final observation represents a partial month. They are not a forecast, a guarantee or a recommendation to invest.
+The default portfolio search now produces 65% BIL and 35% VT. Its estimated historical net return is 6.10%, with annualized volatility of 5.28%. The refreshed sample covers complete monthly periods through November 2026, but was retrieved in December and may reflect later vendor adjustments. These are classroom outputs, not a forecast, a guarantee or a recommendation to invest.
 
 The source work also changed how I interpret the corporate screen. The original saved snapshot said Buffett was on watch. An SEC tag audit showed how the earlier selector could miss recent capital-spending values by choosing an older tag first. A separate reconstruction using a per-year fallback produced a pass under the documented rules. I kept the original snapshot and labeled the reconstructed version; because the original run wasn't preserved, I cannot claim to have recovered exactly what happened then.
 
 ## A rule can run and still need a challenge
 
-The 30% reserve floor sounds consequential, but in the default example the search selected the same 70% BIL and 30% VT allocation with either a 10% or a 30% minimum. The higher floor was not binding in that case. That finding does not prove it could never affect another portfolio. It does show why I should not claim that this particular rule changed the default allocation or proved protection.
+The 30% reserve floor sounds consequential, but in the default example the search selects the same 65% BIL and 35% VT allocation with either a 10% or a 30% minimum. The higher floor is not binding in that case. That finding does not prove it could never affect another portfolio. It does show why I should not claim that this rule changed the default allocation or proved protection.
 
-In a separate historical sensitivity, a hypothetical 10% return objective with a 10% floor produced a 20% BIL / 80% VT candidate, while the 30% floor left no feasible mix on the model's grid. That illustrates a tradeoff: the stricter constraint can make an objective infeasible. It does not make either allocation a recommendation, and it does not validate the floor as a hedge. The assumptions and other scenarios are recorded in `reserve-sensitivity.md`.
+In a separate historical sensitivity, a hypothetical 9% return objective with a 10% floor produced a 20% BIL / 80% VT candidate, while the 30% floor left no feasible mix on the model's grid. That illustrates a tradeoff: the stricter constraint can make an objective infeasible. It does not make either allocation a recommendation, and it does not validate the floor as a hedge. The assumptions and other scenarios are recorded in `reserve-sensitivity.md`.
 
-Vanguard's September 30, 2026 fact sheet listed NVIDIA as 4.6% of VT. Applying that dated weight to a 30% VT sleeve gives an illustrative 1.38% indirect exposure. Holdings and dates change, so a decision needs a risk budget and broader scenarios.
+Vanguard's September 30, 2026 fact sheet listed NVIDIA as 4.6% of VT. Applying that dated weight to a 35% VT sleeve gives an illustrative 1.61% indirect exposure. Holdings and dates change, so a decision needs a risk budget and broader scenarios.
 
 ## Where AI helps—and where I check it
 
-Purdue GenAI Studio can draft a committee explanation and suggest a possible contradiction or unsupported assumption. The review feature requires its response to quote both the corporate and portfolio evidence. A software guard checks the response structure and whether those quotations appear in the supplied evidence.
+Purdue GenAI Studio can draft an explanation and suggest a contradiction or unsupported assumption. The review workflow requires a guarded AI challenge, a human disposition and an independent-check note before a review record can be downloaded. The guard checks response structure and exact quotations from both evidence fields. The financial decision stays deferred, and changed inputs invalidate the prior session's review.
 
 That guard does not prove the interpretation. In one live response, the AI described the portfolio as assuming a stable 6% return. I rejected that claim: the system uses a historical-return objective, not a guarantee, and the quoted evidence did not support the AI's interpretation. The exact prompt, response and review are preserved in `validation-and-ai-use.md`. Whether this feature meets the course's load-bearing requirement remains a question for the instructor.
 

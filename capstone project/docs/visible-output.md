@@ -2,32 +2,29 @@
 
 **AI announcement:** Purdue GenAI Studio and OpenAI Codex assisted with explanations, code and documentation; the student owns the analysis and decision. **Education, not investment advice.**
 
-Executed December 3, 2026 from the capstone folder using Python and `capstone_engine.integrated_decision` with the default inputs. This is an executed engine result, not a screenshot of a recorded app session. The app displays the same default calculation; reproduce it with the README instructions.
+Executed December 4, 2026 from the capstone folder using Python and `capstone_engine.integrated_decision` with the default inputs. This is an executed engine result, not a screenshot. The current app displays the same calculation; follow the README to reproduce it.
 
-## Material inputs and dates
-
-| Input | Value |
+| Material input | Value |
 | --- | --- |
-| Corporate input | NVDA, reconstructed v2, information cutoff 2026-11-30 |
-| Screen verdicts | Buffett pass, Graham pass, Burry fail |
-| Historical prices | `Lab_15_prices.csv`, labels 2021-11-01 to 2026-10-20; final observation is partial-month per the source record |
+| Corporate input | NVIDIA, reconstructed v2, information cutoff November 30, 2026; Buffett pass, Graham pass, Burry fail |
+| Historical prices | Yahoo adjusted-close sample November 2021–November 2026; retrieved December 4, 2026; see `price-data-card.md` |
 | Net historical-return objective | 6.00% annualized |
 | Base / effective BIL floor | 10% / 30% |
-| Additional annual cost assumption | 0.00% |
-
-## Executed result
+| Additional annual cost assumption | 0.00%; fund-level expenses are reflected in fund prices |
 
 | Portfolio sleeve | Weight |
 | --- | ---: |
-| BIL | 70% |
+| BIL | 65% |
 | IEF | 0% |
 | LQD | 0% |
-| VT | 30% |
+| VT | 35% |
 
-Estimated annualized historical net return: **6.07%**. Estimated annualized volatility: **4.54%**. BIL reserve weight: **70%**.
+Estimated annualized historical net return: **6.10%**. Estimated annualized volatility: **5.28%**. BIL reserve weight: **65%**.
 
-**Portfolio action:** Hold any allocation at pilot status and resolve the corporate fail before capital deployment. **System recommendation:** defer decision use.
+**Portfolio action:** Hold any allocation at pilot status and resolve the corporate fail before capital deployment. **System recommendation:** defer decision use. The refreshed data changes the prior sample's 70% BIL / 30% VT, 6.07% return and 4.54% volatility; that earlier result is retained in the validation history and is not the current default.
 
-The corporate input is a reconstructed controlled snapshot, not a current screen. The 30% floor is an unvalidated classroom assumption; it was nonbinding in the examined default case and is not established as a hedge. Historical estimates are not forecasts. See `docs/step-2-evidence-and-interface.md` and `docs/validation-and-ai-use.md` for sources, tests and outstanding limitations.
+**Hypothetical static shocks:** equity selloff −10.50%; stocks and bonds declining together −7.00%; broad risk-off including a reserve loss −12.90%. These are assumed sleeve shocks, not forecasts or historical backtests; see `portfolio-stress.md` for inputs and limitations.
 
-For additional executed comparisons at other objectives and an illustrative stress, see `docs/reserve-sensitivity.md` and `data/reserve_sensitivity_results.json`. These do not replace the default result or the student's locked record.
+**Historical illustration:** the worst rolling 12-month return was −5.37% across 49 windows, using current weights retrospectively, monthly rebalancing and no costs. Because those weights were selected on the full sample, this is in-sample and has look-ahead; it is not an out-of-sample backtest.
+
+The corporate input is a reconstructed controlled snapshot, not a current screen. The 30% floor is an unvalidated classroom assumption, nonbinding in this default case and not established as a hedge. Historical estimates are not forecasts. See `step-2-evidence-and-interface.md`, `reserve-sensitivity.md` and `validation-and-ai-use.md` for source boundaries, tests and limitations.

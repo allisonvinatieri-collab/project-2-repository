@@ -1,0 +1,182 @@
+{
+  "price_file": "Lab_15_prices.csv",
+  "sha256": "fb54cc8acc9ee8af93603862221ac46f643e79a7394a0a7df82bfbff121ba80b",
+  "price_labels": "2021-11-01 to 2026-10-20, final record partial-month per source note",
+  "method": "long-only minimum-volatility allocation in 5 percentage point steps; historical monthly mean x 12 and sample standard deviation x sqrt(12)",
+  "cases": [
+    {
+      "objective_net": 0.06,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.1,
+      "result": {
+        "weights": {
+          "BIL": 0.7,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.3
+        },
+        "return": 0.060699596709372854,
+        "volatility": 0.045418135325902644,
+        "reserve_weight": 0.7,
+        "gross_return": 0.060699596709372854,
+        "net_return": 0.060699596709372854
+      }
+    },
+    {
+      "objective_net": 0.06,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.3,
+      "result": {
+        "weights": {
+          "BIL": 0.7,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.3
+        },
+        "return": 0.060699596709372854,
+        "volatility": 0.045418135325902644,
+        "reserve_weight": 0.7,
+        "gross_return": 0.060699596709372854,
+        "net_return": 0.060699596709372854
+      }
+    },
+    {
+      "objective_net": 0.08,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.1,
+      "result": {
+        "weights": {
+          "BIL": 0.45,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.55
+        },
+        "return": 0.08038128301393631,
+        "volatility": 0.08215909789377335,
+        "reserve_weight": 0.45,
+        "gross_return": 0.08038128301393631,
+        "net_return": 0.08038128301393631
+      }
+    },
+    {
+      "objective_net": 0.08,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.3,
+      "result": {
+        "weights": {
+          "BIL": 0.45,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.55
+        },
+        "return": 0.08038128301393631,
+        "volatility": 0.08215909789377335,
+        "reserve_weight": 0.45,
+        "gross_return": 0.08038128301393631,
+        "net_return": 0.08038128301393631
+      }
+    },
+    {
+      "objective_net": 0.09,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.1,
+      "result": {
+        "weights": {
+          "BIL": 0.3,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.7
+        },
+        "return": 0.09219029479667436,
+        "volatility": 0.10423896124926091,
+        "reserve_weight": 0.3,
+        "gross_return": 0.09219029479667436,
+        "net_return": 0.09219029479667436
+      }
+    },
+    {
+      "objective_net": 0.09,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.3,
+      "result": {
+        "weights": {
+          "BIL": 0.3,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.7
+        },
+        "return": 0.09219029479667436,
+        "volatility": 0.10423896124926091,
+        "reserve_weight": 0.3,
+        "gross_return": 0.09219029479667436,
+        "net_return": 0.09219029479667436
+      }
+    },
+    {
+      "objective_net": 0.1,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.1,
+      "result": {
+        "weights": {
+          "BIL": 0.2,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.8
+        },
+        "return": 0.10006296931849974,
+        "volatility": 0.11896447972681837,
+        "reserve_weight": 0.2,
+        "gross_return": 0.10006296931849974,
+        "net_return": 0.10006296931849974
+      }
+    },
+    {
+      "objective_net": 0.1,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.3,
+      "result": null
+    },
+    {
+      "objective_net": 0.06,
+      "additional_annual_cost": 0.005,
+      "minimum_bil": 0.1,
+      "result": {
+        "weights": {
+          "BIL": 0.6,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.4
+        },
+        "return": 0.06857227123119823,
+        "volatility": 0.06009922453917835,
+        "reserve_weight": 0.6,
+        "gross_return": 0.06857227123119823,
+        "net_return": 0.06357227123119823
+      }
+    },
+    {
+      "objective_net": 0.06,
+      "additional_annual_cost": 0.005,
+      "minimum_bil": 0.3,
+      "result": {
+        "weights": {
+          "BIL": 0.6,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "VT": 0.4
+        },
+        "return": 0.06857227123119823,
+        "volatility": 0.06009922453917835,
+        "reserve_weight": 0.6,
+        "gross_return": 0.06857227123119823,
+        "net_return": 0.06357227123119823
+      }
+    },
+    {
+      "objective_net": 0.06,
+      "additional_annual_cost": 0.0,
+      "minimum_bil": 0.75,
+      "result": null
+    }
+  ]
+}

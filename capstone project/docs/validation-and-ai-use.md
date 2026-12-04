@@ -7,6 +7,7 @@
 - Corporate component reused: `Lab_19_panel_workbook.md` and its SEC EDGAR panel evidence.
 - Investment component reused: `Lab_15_portfolio.py`, `Lab_15_prices.csv`, and the Project 2 constrained-search logic.
 - Integration: a corporate panel `fail` increases the BIL reserve constraint used by the investment search.
+- The active price sample was refreshed on December 4, 2026; see `docs/price-data-card.md` and `data/price_refresh/metadata.json`. Earlier records below preserve the actual previous sample, prompts and results and must not be rewritten as if they used the new data.
 
 ## Required AI component
 
@@ -16,7 +17,7 @@
 
 ### Cross-component challenge feature — live response and check
 
-`ai_evidence_review.py::generate_review` requests a possible contradiction or missing assumption across corporate and portfolio evidence. The app displays the exact prompt before sending it. The output must be a four-field JSON object and include exact quotations from both evidence fields; `validate_review` rejects malformed responses and mismatched or short quotations. These checks do not prove a concern is true, establish causation, or detect every unsupported claim. A person must compare the concern to sources, perform a relevant independent check, and record the outcome. The review does not alter the portfolio or approve deployment. Whether this feature satisfies the course's load-bearing requirement remains to be assessed with the instructor.
+`ai_evidence_review.py::generate_review` requests a possible contradiction or missing assumption across corporate and portfolio evidence. The app displays the exact prompt before sending it. The output must be a four-field JSON object and include exact quotations from both evidence fields; `validate_review` rejects malformed responses and mismatched or short quotations. `review_workflow.py` now requires a guard-passing challenge, human accept/qualify/reject disposition and written independent-check rationale before exporting a review-evidence record. A fingerprint ties the record to current evidence and changing the inputs invalidates the session's review. The underlying calculation remains visible and the system remains deferred. The manual fallback uses the same guard. These checks do not prove a concern is true, establish causation, or detect every unsupported claim. A new live review and human check for the refreshed data have not yet been recorded. Whether this feature satisfies the course's load-bearing requirement remains to be assessed with the instructor.
 
 ### API failure and fallback checks
 
@@ -24,11 +25,13 @@ Automated tests use simulated responses to check missing-key handling without an
 
 On December 3, 2026, Codex ran the 16-test local unit suite successfully and used Streamlit's `AppTest` to load the app: no app exceptions were reported and both AI buttons appeared. This is not a clean-environment or classmate cold run, nor an independent student verification of the code.
 
-On December 4, 2026, Codex reran the 16 unit tests successfully and loaded the current app with Streamlit AppTest. It reported no app exceptions and displayed DEFER, 6.07% historical net return, 4.54% annualized volatility and 70% BIL, consistent with the visible-output record. This is a simulated app session, not a new live API call or a separate classmate review.
+Before the December 4 price refresh, Codex reran the then-current 16 unit tests successfully and loaded the app with Streamlit AppTest. It reported no app exceptions and displayed DEFER, 6.07% historical net return, 4.54% annualized volatility and 70% BIL, consistent with the output record at that time. These are historical test results for the prior sample, not the current default, a new live API call or a separate classmate review.
 
 ### Classmate README cold run
 
 The student reports that on December 3, 2026, a classmate followed the README, installed dependencies in a clean environment, ran the tests, started the app, reached it and found the output. The classmate used Windows, VS Code and Python 3.14.7, and tested the AI feature with their own API key. The student reports that the local run took about two minutes to load and the PowerShell run took about 15 seconds. The precise timing boundaries were not supplied. The classmate used the README's local and PowerShell commands and needed no fixes; specific errors or confusing instructions were not discussed. This is the student's account of the review; no separate reviewer log was supplied. A separate executed engine result was later captured in `docs/visible-output.md`; this classmate review did not independently verify that later artifact.
+
+The classmate reviewed the version **before** the later refreshed prices, stress features and human-review workflow. A fresh cold run of the current version by a reviewer has not been reported.
 
 **Student ownership confirmation:** Allison confirmed that she can explain the calculations, experimental reserve rule, AI guard's limitations and reason the system recommends deferral. This is her self-report; it does not constitute a separate recorded demonstration.
 
@@ -119,7 +122,13 @@ The active `data/corporate_snapshot_v2.json` changes Buffett watch to pass follo
 
 The automated test `tests/test_capstone_engine.py::test_corporate_fail_changes_shared_investment_input` verifies the material linkage: a corporate `fail` changes the BIL floor from 10% to 30%. An interface review also identified that a missing verdict could previously be treated as normal. The new `test_missing_or_unknown_corporate_verdict_blocks_decision` tests the repair: incomplete or unknown panel data now stops the integrated decision. See `docs/step-2-evidence-and-interface.md` for source limitations, expected contract, failure consequence and remaining checks. This code test is not the Locked Changed-Input Record or proof that the corporate facts are correct.
 
-**Additional post-hoc sensitivity:** `reserve_sensitivity.py` compares 10% and 30% floors across 6%, 8%, 9% and 10% historical-return objectives, a 0.50% additional-cost case and a 75% minimum floor. At the 10% objective, the 10% floor yields a 20% BIL / 80% VT candidate and the 30% floor yields no feasible grid mix; at the default 6% objective both select 70% BIL / 30% VT. The full assumptions, stress illustration, input hash and unrounded results are in `docs/reserve-sensitivity.md` and `data/reserve_sensitivity_results.json`. This Codex-assisted test is not the AI-off locked record, a backtest or evidence of an effective hedge.
+**Additional post-hoc sensitivity on refreshed prices:** `reserve_sensitivity.py` compares 10% and 30% floors across 6%, 8%, 9% and 10% historical-return objectives, a 0.50% additional-cost case and a 75% minimum floor. At the 9% objective, the 10% floor yields a 20% BIL / 80% VT candidate and the 30% floor yields no feasible grid mix; at the default 6% objective both select 65% BIL / 35% VT. The full assumptions, input hash and unrounded results are in `docs/reserve-sensitivity.md` and `data/reserve_sensitivity_results.json`; the prior result file is preserved as `data/reserve_sensitivity_results_original.json`. This Codex-assisted test is not the AI-off locked record, a backtest or evidence of an effective hedge.
+
+**Static portfolio shocks:** `portfolio_stress.py` applies three explicit hypothetical sleeve-return scenarios to the active weights. At 65% BIL / 35% VT, the scenario impacts are −10.50%, −7.00% and −12.90%. The full inputs, arithmetic and limitations are in `docs/portfolio-stress.md`. These are assumptions, not forecasts or tested probabilities.
+
+**In-sample rolling window:** `historical_stress.py` applies the selected 65/35 weights retrospectively with monthly rebalancing and no costs, finding a worst rolling 12-month return of −5.37% across 49 windows. The same full sample selected those weights, so this has look-ahead; it is not an out-of-sample performance claim.
+
+**Refresh and workflow verification:** On December 4, Codex retrieved and saved four Yahoo chart responses and metadata, produced a 61-observation complete-month-period price file, and compared its values and hashes with the preserved responses. The refresh changed the default allocation and metrics, so prior student-reported output remains historical evidence, not the current default. The full 22-test suite passed, including a Streamlit test of manual AI review, mandatory human rationale, input-change invalidation, raw-price reconciliation, portfolio-shock arithmetic and rolling-return compounding. The saved sensitivity JSON matched a fresh run and AppTest displayed the refreshed default. These automated tests do not substitute for Allison's own independent review or a live current-input AI response.
 
 After adding the sensitivity, Codex ran the full suite: **17 tests passed**. A fresh call to `run_sensitivity()` matched the saved JSON exactly. These checks reproduce the implemented model on the saved file; they do not independently validate the data or the reserve rule's economic rationale.
 

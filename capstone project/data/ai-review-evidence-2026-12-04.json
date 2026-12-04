@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-04T20:35:14.558470+00:00",
+  "source": "api",
+  "model_reported": "gpt-oss:120b",
+  "evidence_sha256": "49a6225fbadf04dfb55f83350a4ff756a2d5def4c410c0382ba271789d801ba7",
+  "evidence": {
+    "corporate": "Company: NVIDIA Corporation (NVDA); snapshot version: v2-reconstructed; source: docs/step-2-evidence-and-interface.md; data/nvda_capex_tag_audit.json; as of: 2026-11-30; verdicts: {\"Buffett\": \"pass\", \"Burry\": \"fail\", \"Graham\": \"pass\"}; risk: heightened; limitation: Reconstructed from annual filing facts available by the cutoff; not the original historical run or current screening. The reserve rule is experimental and remains unvalidated.",
+    "portfolio": "Net objective: 0.06; additional annual cost: 0.0; price file SHA-256: 5b7b7047ff57435dd3b66e4d9f6111acbc7bf1bc1055888f181e17b768c2ae77; base BIL floor: 0.1; effective BIL floor: 0.3; result: {\"gross_return\": 0.061017255232323306, \"net_return\": 0.061017255232323306, \"reserve_weight\": 0.65, \"return\": 0.061017255232323306, \"volatility\": 0.052755908861791656, \"weights\": {\"BIL\": 0.65, \"IEF\": 0.0, \"LQD\": 0.0, \"VT\": 0.35}}",
+    "decision": "Action: Hold any allocation at pilot status and resolve the corporate fail before capital deployment. System decision: defer"
+  },
+  "prompt": "Review the corporate, portfolio and decision evidence for one potential cross-component contradiction or unsupported assumption. Do not claim that uncertainty is proven. Do not invent sources or recommend trades. Return ONLY a JSON object with exactly these keys: concern, corporate_quote, portfolio_quote, verification. The two quote fields must each be a short, exact substring copied from their named evidence field. The verification must describe a practical independent check.\nEvidence:\n{\n  \"corporate\": \"Company: NVIDIA Corporation (NVDA); snapshot version: v2-reconstructed; source: docs/step-2-evidence-and-interface.md; data/nvda_capex_tag_audit.json; as of: 2026-11-30; verdicts: {\\\"Buffett\\\": \\\"pass\\\", \\\"Burry\\\": \\\"fail\\\", \\\"Graham\\\": \\\"pass\\\"}; risk: heightened; limitation: Reconstructed from annual filing facts available by the cutoff; not the original historical run or current screening. The reserve rule is experimental and remains unvalidated.\",\n  \"portfolio\": \"Net objective: 0.06; additional annual cost: 0.0; price file SHA-256: 5b7b7047ff57435dd3b66e4d9f6111acbc7bf1bc1055888f181e17b768c2ae77; base BIL floor: 0.1; effective BIL floor: 0.3; result: {\\\"gross_return\\\": 0.061017255232323306, \\\"net_return\\\": 0.061017255232323306, \\\"reserve_weight\\\": 0.65, \\\"return\\\": 0.061017255232323306, \\\"volatility\\\": 0.052755908861791656, \\\"weights\\\": {\\\"BIL\\\": 0.65, \\\"IEF\\\": 0.0, \\\"LQD\\\": 0.0, \\\"VT\\\": 0.35}}\",\n  \"decision\": \"Action: Hold any allocation at pilot status and resolve the corporate fail before capital deployment. System decision: defer\"\n}",
+  "raw_response": "{\n  \"concern\": \"The portfolio relies on an experimental reserve rule (using a 65% reserve weight), yet corporate evidence flags that rule as unvalidated and a source of heightened risk, creating an unsupported assumption.\",\n  \"corporate_quote\": \"reserve rule is experimental and remains unvalidated\",\n  \"portfolio_quote\": \"\\\"reserve_weight\\\": 0.65\",\n  \"verification\": \"Back‑test the portfolio performance both with the 65% reserve weight and without it using historical market data, then compare risk‑adjusted returns to those from a standard, validated reserve methodology to assess whether the experimental rule adds value.\"\n}",
+  "guard": "format and exact quotes passed; meaning requires independent review",
+  "disposition": "qualify",
+  "human_check_and_reason": "I agree that the rule needs validation but the AI should distinguish the 30% from the 65% selected weight and should not say the rule itself caused the corporate-risk classification.",
+  "review": {
+    "concern": "The portfolio relies on an experimental reserve rule (using a 65% reserve weight), yet corporate evidence flags that rule as unvalidated and a source of heightened risk, creating an unsupported assumption.",
+    "corporate_quote": "reserve rule is experimental and remains unvalidated",
+    "portfolio_quote": "\"reserve_weight\": 0.65",
+    "verification": "Back‑test the portfolio performance both with the 65% reserve weight and without it using historical market data, then compare risk‑adjusted returns to those from a standard, validated reserve methodology to assess whether the experimental rule adds value."
+  },
+  "system_decision": "defer; a completed AI review is not an authorization"
+}

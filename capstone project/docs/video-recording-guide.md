@@ -6,7 +6,7 @@ These are speaking and demonstration prompts, not transcripts. Use your own word
 
 - Start the current app using the README, verify the displayed snapshot is `v2-reconstructed`, and use the default 6% objective, 10% base BIL floor and zero additional cost. The effective floor should be 30%. If the app says `original` or Buffett `watch`, stop the old server and restart from the updated capstone folder before recording.
 - Open the repository, `docs/visible-output.md`, `docs/validation-and-ai-use.md`, `docs/decision-memo.md`, and the source evidence. Make the text readable and test clear audio and the webcam.
-- Keep API keys off screen. Generate a challenge for the current inputs, check its evidence and provide your own disposition and independent-check explanation; download the review record. If the API fails, the app offers the documented manual route. A prior live response for the old sample is preserved in the validation record, but is not a completed review of the refreshed inputs.
+- Keep API keys off screen. The live current-input challenge and your qualified disposition are saved in `data/ai-review-evidence-2026-12-04.json` and the validation record. You can show that record; if demonstrating a new call, check the new output yourself and download the review evidence. If the API fails, the app offers the documented manual route.
 - Check the active app result against the visible output. Do not claim a live API call or a completed pre-run Git commit that cannot be shown.
 
 ## Video 1 — build and AI check, maximum 6:00

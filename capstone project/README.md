@@ -98,9 +98,9 @@ data sent, then select **Review the evidence**. The review record requires a
 guard-passing challenge, your accept/qualify/reject disposition and your own
 independent check; download the record to preserve it. Changing the financial
 inputs invalidates the session's prior review. The guard checks response format
-and exact quotations, not the truth of the concern. A student-reported live
-response and challenged claim for the prior sample are preserved in
-`docs/validation-and-ai-use.md`; the refreshed inputs need a new review.
+and exact quotations, not the truth of the concern. The current-input live
+response and Allison's qualified disposition are preserved in
+`data/ai-review-evidence-2026-12-04.json` and `docs/validation-and-ai-use.md`.
 
 If the API fails, the course brief permits a manual protocol: copy the exact
 displayed prompt into an available permitted AI tool, preserve the tool/model,

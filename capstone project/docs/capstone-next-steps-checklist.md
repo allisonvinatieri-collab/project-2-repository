@@ -28,7 +28,7 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 ## 4. Complete the AI evidence and usability work
 
 - [x] Configure Purdue GenAI Studio, run the explanation and cross-component challenge, preserve prompts, outputs, displayed model, guard outcomes and a challenged claim with the student's disposition in `docs/validation-and-ai-use.md`.
-- [ ] Generate or use the manual fallback for a challenge on the refreshed inputs, independently review it, record a disposition and evidence-based rationale, and preserve the downloaded review record; the old live challenge used the prior data.
+- [x] Generate a live challenge on refreshed inputs, record Allison's qualified disposition and rationale, and preserve `data/ai-review-evidence-2026-12-04.json`. Codex explained the distinction before her review; independently verify any remaining consequential claim before submission.
 - [ ] Allison confirmed she can explain the calculations, reserve rule, AI guard and deferral; complete any remaining independent verification and named-tool disclosure details before submission.
 - [ ] Determine with the instructional team whether the evidence-review call meets the brief's load-bearing requirement. Revise and revalidate if needed. Identify its file/function and validation location in the manifest.
 - [x] Test simulated missing-key, timeout, HTTP error, null and malformed-output behavior; document the permitted manual fallback. A live fallback has not been performed; if needed, preserve its exact prompt, output and validation. Avoid private or sensitive data in requests.

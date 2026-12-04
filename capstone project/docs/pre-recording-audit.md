@@ -5,7 +5,7 @@ Scope: [capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ma
 | Course requirement | Evidence / status |
 | --- | --- |
 | Runnable Python web app and reuse | Streamlit app, README, dependencies and corporate/portfolio files. Classmate cold run reported successful on Windows, including AI with their own key. |
-| Material integration | Corporate fail changes the BIL floor; default case has a 30% effective floor. This is a classroom assumption and nonbinding for the saved allocation, not a validated hedge. |
+| Material integration | Corporate fail changes the BIL floor; default case has a 30% effective floor. The floor is nonbinding in the default result but makes a hypothetical 10% objective infeasible on this model's grid; see `reserve-sensitivity.md`. It is an experimental assumption, not a validated hedge. |
 | Load-bearing generative AI, guard and challenge | `ai_evidence_review.py::generate_review`; live response, limited quote/structure guard and student's rejection are in the validation record. The function is optional to use, so whether it meets the load-bearing standard remains an instructor question. |
 | Locked Changed-Input Record | Student's prediction, reported results and explanation are preserved. The only located commit was at 3:50 p.m., after the reported 3:20 p.m. test; the course calls for a pre-run commit. Instructor review of the reported 3:16 p.m. chat evidence remains needed. No retroactive commit is claimed. |
 | Cross-component test | Missing or unknown verdict test blocks decision; expected interface and repair are recorded in `step-2-evidence-and-interface.md`. |
@@ -16,6 +16,8 @@ Scope: [capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ma
 ## Verification
 
 On December 4, the full 16-test unittest suite passed. Streamlit AppTest loaded `v2-reconstructed` without app exceptions and displayed the same return, volatility, BIL weight and system decision as the visible output. Simulated tests are not a live API or grader access check. The historical price file's original raw download and exact retrieval time are unavailable, and the original corporate run was not preserved.
+
+After the reserve sensitivity was added, the suite contained 17 passing tests and the saved sensitivity JSON matched a fresh run. The additional tests use the existing historical data and do not establish that the reserve is a validated hedge.
 
 ## Before recording
 

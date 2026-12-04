@@ -64,6 +64,7 @@ omissions. Independently review every response and retain a challenged case.
 | `data/corporate_snapshot.json` | Preserved original Lab 19 snapshot. |
 | `data/corporate_snapshot_v2.json` | Active reconstructed snapshot using date-bounded tag audit. |
 | `screen_reconciliation.py`, `data/nvda_capex_tag_audit.json` | Reproducible Buffett reconstruction and SEC tag evidence. |
+| `reserve_sensitivity.py`, `docs/reserve-sensitivity.md` | Reproducible post-hoc reserve and mandate comparisons; not the locked test. |
 | `data/locked-changed-input-record.md` | Fill in before the required AI-off run and commit. |
 | `tests/test_capstone_engine.py` | Cross-component and reproducibility tests. |
 | `docs/` | Required capstone evidence and video-planning files. |

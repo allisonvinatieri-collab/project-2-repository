@@ -119,6 +119,10 @@ The active `data/corporate_snapshot_v2.json` changes Buffett watch to pass follo
 
 The automated test `tests/test_capstone_engine.py::test_corporate_fail_changes_shared_investment_input` verifies the material linkage: a corporate `fail` changes the BIL floor from 10% to 30%. An interface review also identified that a missing verdict could previously be treated as normal. The new `test_missing_or_unknown_corporate_verdict_blocks_decision` tests the repair: incomplete or unknown panel data now stops the integrated decision. See `docs/step-2-evidence-and-interface.md` for source limitations, expected contract, failure consequence and remaining checks. This code test is not the Locked Changed-Input Record or proof that the corporate facts are correct.
 
+**Additional post-hoc sensitivity:** `reserve_sensitivity.py` compares 10% and 30% floors across 6%, 8%, 9% and 10% historical-return objectives, a 0.50% additional-cost case and a 75% minimum floor. At the 10% objective, the 10% floor yields a 20% BIL / 80% VT candidate and the 30% floor yields no feasible grid mix; at the default 6% objective both select 70% BIL / 30% VT. The full assumptions, stress illustration, input hash and unrounded results are in `docs/reserve-sensitivity.md` and `data/reserve_sensitivity_results.json`. This Codex-assisted test is not the AI-off locked record, a backtest or evidence of an effective hedge.
+
+After adding the sensitivity, Codex ran the full suite: **17 tests passed**. A fresh call to `run_sensitivity()` matched the saved JSON exactly. These checks reproduce the implemented model on the saved file; they do not independently validate the data or the reserve rule's economic rationale.
+
 ## Locked Changed-Input Record
 
 # Locked Changed-Input Record — in progress

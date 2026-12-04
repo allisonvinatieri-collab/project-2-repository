@@ -15,7 +15,7 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 - [ ] Document the price data source, dates, adjusted/total-return basis, frequency, annualization, currency, versions and assumptions; check for missing or misaligned values and point-in-time issues.
 - [ ] The student reports reviewing `docs/evidence-graph-and-failure-budget.md`; complete the remaining source, convention and test gaps and record independent verification.
 - [x] Document and test the missing/unknown verdict shared-input failure, its expected contract, decision consequence and repair in `docs/step-2-evidence-and-interface.md`. Student review and additional financial tests remain relevant.
-- [ ] Test material assumptions and sensitivity, including whether the reserve rule can change an allocation, and assess any protective-effect claim with appropriate scenarios and data. The observed 10% versus 30% floor case returned the same 70% BIL / 30% VT mix; it is not proof of protection.
+- [ ] Additional post-hoc objective, floor and cost sensitivities are documented in `docs/reserve-sensitivity.md`; at a 10% objective the 30% floor makes this grid search infeasible. The student should review and independently explain them; they do not calibrate the floor or prove protection.
 - [ ] The student reports reviewing the three failure-budget priorities in `docs/evidence-graph-and-failure-budget.md`; complete their tests and define final monitoring and reversal triggers.
 
 ## 3. Complete the required Locked Changed-Input Record

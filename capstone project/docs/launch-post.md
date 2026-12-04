@@ -28,6 +28,8 @@ The source work also changed how I interpret the corporate screen. The original 
 
 The 30% reserve floor sounds consequential, but in the default example the search selected the same 70% BIL and 30% VT allocation with either a 10% or a 30% minimum. The higher floor was not binding in that case. That finding does not prove it could never affect another portfolio. It does show why I should not claim that this particular rule changed the default allocation or proved protection.
 
+In a separate historical sensitivity, a hypothetical 10% return objective with a 10% floor produced a 20% BIL / 80% VT candidate, while the 30% floor left no feasible mix on the model's grid. That illustrates a tradeoff: the stricter constraint can make an objective infeasible. It does not make either allocation a recommendation, and it does not validate the floor as a hedge. The assumptions and other scenarios are recorded in `reserve-sensitivity.md`.
+
 Vanguard's September 30, 2026 fact sheet listed NVIDIA as 4.6% of VT. Applying that dated weight to a 30% VT sleeve gives an illustrative 1.38% indirect exposure. Holdings and dates change, so a decision needs a risk budget and broader scenarios.
 
 ## Where AI helps—and where I check it

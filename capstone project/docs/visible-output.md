@@ -29,3 +29,5 @@ Estimated annualized historical net return: **6.07%**. Estimated annualized vola
 **Portfolio action:** Hold any allocation at pilot status and resolve the corporate fail before capital deployment. **System recommendation:** defer decision use.
 
 The corporate input is a reconstructed controlled snapshot, not a current screen. The 30% floor is an unvalidated classroom assumption; it was nonbinding in the examined default case and is not established as a hedge. Historical estimates are not forecasts. See `docs/step-2-evidence-and-interface.md` and `docs/validation-and-ai-use.md` for sources, tests and outstanding limitations.
+
+For additional executed comparisons at other objectives and an illustrative stress, see `docs/reserve-sensitivity.md` and `data/reserve_sensitivity_results.json`. These do not replace the default result or the student's locked record.

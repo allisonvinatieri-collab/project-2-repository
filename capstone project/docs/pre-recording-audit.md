@@ -1,0 +1,22 @@
+# Pre-recording audit — December 4, 2026
+
+Scope: [capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/projects/capstone-integrated-financial-analysis-system.md), [submission architecture](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/PROJECT-SUBMISSION-ARCHITECTURE.md), local app and evidence. Brightspace's assignment details and rubric were not independently accessed. An A grade cannot be guaranteed.
+
+| Course requirement | Evidence / status |
+| --- | --- |
+| Runnable Python web app and reuse | Streamlit app, README, dependencies and corporate/portfolio files. Classmate cold run reported successful on Windows, including AI with their own key. |
+| Material integration | Corporate fail changes the BIL floor; default case has a 30% effective floor. This is a classroom assumption and nonbinding for the saved allocation, not a validated hedge. |
+| Load-bearing generative AI, guard and challenge | `ai_evidence_review.py::generate_review`; live response, limited quote/structure guard and student's rejection are in the validation record. The function is optional to use, so whether it meets the load-bearing standard remains an instructor question. |
+| Locked Changed-Input Record | Student's prediction, reported results and explanation are preserved. The only located commit was at 3:50 p.m., after the reported 3:20 p.m. test; the course calls for a pre-run commit. Instructor review of the reported 3:16 p.m. chat evidence remains needed. No retroactive commit is claimed. |
+| Cross-component test | Missing or unknown verdict test blocks decision; expected interface and repair are recorded in `step-2-evidence-and-interface.md`. |
+| Two-part decision / evidence | Memo and visible output recommend review/hold and defer system decision use; both show default 70% BIL / 30% VT, 6.07% historical net return and 4.54% volatility. Sources, assumptions and trigger conditions are stated. The rule and financial range are not validated for deployment. |
+| Recorded submission | Not yet recorded. Video 1 ≤6:00; Video 2 ≤10:00; Video 3 ≤8:00 and opens with the system running. Face-on-camera, three eligible links and corrected actual transcripts required. |
+| Written package | Memo, validation record, visible output and launch-post draft exist; student must review them. GitHub links and 14 actual Brightspace manifest rows need final checking. |
+
+## Verification
+
+On December 4, the full 16-test unittest suite passed. Streamlit AppTest loaded `v2-reconstructed` without app exceptions and displayed the same return, volatility, BIL weight and system decision as the visible output. Simulated tests are not a live API or grader access check. The historical price file's original raw download and exact retrieval time are unavailable, and the original corporate run was not preserved.
+
+## Before recording
+
+Read the memo and launch post and make sure they reflect your own analysis. Rehearse the tests and claims in `video-recording-guide.md`. If possible, ask the instructor about both unresolved requirements before final recordings so that any required repair can be demonstrated. Do not claim either issue is resolved until a ruling or valid evidence exists.

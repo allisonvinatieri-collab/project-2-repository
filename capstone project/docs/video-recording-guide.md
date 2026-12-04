@@ -4,7 +4,7 @@ These are speaking and demonstration prompts, not transcripts. Use your own word
 
 ## Before recording
 
-- Start the current app using the README, verify the displayed snapshot is `v2-reconstructed`, and use the default 6% objective, 10% base BIL floor and zero additional cost. The effective floor should be 30%.
+- Start the current app using the README, verify the displayed snapshot is `v2-reconstructed`, and use the default 6% objective, 10% base BIL floor and zero additional cost. The effective floor should be 30%. If the app says `original` or Buffett `watch`, stop the old server and restart from the updated capstone folder before recording.
 - Open the repository, `docs/visible-output.md`, `docs/validation-and-ai-use.md`, `docs/decision-memo.md`, and the source evidence. Make the text readable and test clear audio and the webcam.
 - Keep API keys off screen. The API review is available with your own key; the captured live prompt and challenged response are already in the validation record if the service is unavailable.
 - Check the active app result against the visible output. Do not claim a live API call or a completed pre-run Git commit that cannot be shown.
@@ -15,7 +15,7 @@ Explain the finance problem, how the reused corporate and portfolio components c
 
 ## Video 2 — technical walkthrough, maximum 10:00
 
-Open the repository and explain the data flow: `data/corporate_snapshot_v2.json`, `capstone_engine.py`, the experimental floor, the reused allocation engine and price file, and the output. Show `ai_evidence_review.py`, its prompt/quote guard and the guard's limits. Explain the SEC tag fallback reconstruction and show the missing-verdict test and its result. Discuss the 10% versus 30% floor sensitivity and why the 30% floor did not change this candidate. Explain limitations of the data and what a clean user runs. Describe the student's changed-input record accurately, including the unverified pre-run Git commit; do not portray the later comparison as that locked run.
+Open the repository and explain the data flow: `data/corporate_snapshot_v2.json`, `capstone_engine.py`, the experimental floor, the reused allocation engine and price file, and the output. Show `ai_evidence_review.py`, its prompt/quote guard and the guard's limits. Explain the SEC tag fallback reconstruction and show the missing-verdict test and its result by running `python -m unittest discover -s tests -v` from the capstone folder. Discuss the 10% versus 30% floor sensitivity and why the 30% floor did not change this candidate. Explain limitations of the data and what a clean user runs. Describe your changed-input record accurately: its prediction was preserved in chat before the reported test, while the located Git commit was after the test. Do not portray the later AI-assisted comparison as the locked run.
 
 ## Video 3 — committee presentation, maximum 8:00
 

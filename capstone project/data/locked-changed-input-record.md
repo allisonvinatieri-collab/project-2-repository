@@ -42,3 +42,10 @@ At a BIL floor of `0.75` (75%), the student reports that the app displayed: “N
 - **Comparison with preserved prediction:** The original prediction above expected the committee action to stay the same **and expected return to decrease**. The displayed action stayed the same, while displayed return stayed at 6.07%; the explanation's “nothing would change” does not capture the earlier return prediction. The student should reconcile that difference and explain the result in their own words.
 - **Actual committee decision effect:** The student states that the committee action stayed the same and supplied the explanation above.
 - **Source/assumption/interface checked and any failure diagnosis:** The captures show a 30% effective floor in both runs. Student to review the distinction between the base and effective floor and add any further diagnosis in their own words.
+
+
+## Student's prediction, as shared
+- **Name:** Allison Vinatieri
+- **Student-reported prediction time:** December 7th, 2026, America/Indianapolis.
+- **Input:** Base BIL reserve floor, `0.10` → `0.20` (10% → 20% of portfolio).
+- **Prediction, reproduced as shared:** “I expect a decrease in expected return because my portfolio is allocating more money to a lower return asset. I expect the committee action to stay the same because increasing the BIL to 0.20 would make my portfolio more conservative.”

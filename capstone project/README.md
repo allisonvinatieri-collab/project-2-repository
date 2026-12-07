@@ -56,6 +56,13 @@ floor comparison** to see both allocations under the same current objective,
 cost and price sample. A floor is a minimum, not the selected BIL weight. This
 comparison does not validate the rule or establish a hedge.
 
+The **Compare portfolio baselines** table evaluates equal-weight and
+inverse-volatility reference portfolios against the current objective and
+effective floor using the same price sample and cost assumption. The reference
+weights are unconstrained and are not rounded to the five-point search grid.
+The proposed monitoring schedule and triggers are classroom governance
+assumptions, not committee-approved limits or trading instructions.
+
 ## Repository map
 
 | Location | Purpose |

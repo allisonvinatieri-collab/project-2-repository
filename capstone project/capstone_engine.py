@@ -8,11 +8,30 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 from Lab_15_portfolio import estimates_from_prices, lowest_risk_mix
+from lab_14_portfolio import covariance_matrix, equal_weight_weights, inverse_volatility_weights, expected_return, portfolio_volatility
 
 
 BASE_RESERVE_FLOOR = 0.10
 HEIGHTENED_RESERVE_FLOOR = 0.30
 DEFAULT_OBJECTIVE = 0.06
+
+
+def baseline_comparison(prices_path: Path, objective: float, reserve_floor: float, annual_cost: float = 0.0) -> dict:
+    """Evaluate two unconstrained reference portfolios using the same sample and costs."""
+    sleeves, correlation = estimates_from_prices(prices_path)
+    if any(value['volatility'] <= 0 for value in sleeves.values()):
+        raise ValueError('Inverse-volatility baseline requires positive sleeve volatility.')
+    covariance = covariance_matrix(sleeves, correlation)
+    references = {'Equal weight': equal_weight_weights(sleeves), 'Inverse volatility': inverse_volatility_weights(sleeves)}
+    results = {}
+    for label, weights in references.items():
+        net = expected_return(weights, sleeves) - annual_cost
+        results[label] = {'weights': weights, 'net_return': net,
+                          'volatility': portfolio_volatility(weights, covariance),
+                          'reserve_weight': weights['BIL'],
+                          'meets_objective': net >= objective,
+                          'meets_reserve': weights['BIL'] >= reserve_floor}
+    return results
 
 
 def load_corporate_snapshot(path: Path | None = None) -> dict:

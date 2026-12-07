@@ -162,6 +162,10 @@ The automated test `tests/test_capstone_engine.py::test_corporate_fail_changes_s
 
 After adding the sensitivity, Codex ran the full suite: **17 tests passed**. A fresh call to `run_sensitivity()` matched the saved JSON exactly. These checks reproduce the implemented model on the saved file; they do not independently validate the data or the reserve rule's economic rationale.
 
+## Baseline comparison and monitoring — December 7
+
+Codex added `capstone_engine.py::baseline_comparison` using the same saved adjusted prices, arithmetic annualization, covariance convention and additional-cost assumption as the constrained search. It compares equal-weight and inverse-volatility reference portfolios with the current return objective and effective BIL floor; reference weights are not forced onto the five-percentage-point grid. With default inputs, equal weight produces 3.15% historical net return and 7.50% volatility and fails both constraints; inverse volatility produces 3.49% and 1.30%, meets the floor and fails the objective. The candidate produces 6.10% and 5.28% and meets both. These are in-sample comparisons, not forecasts or advice. The suite checks baseline weights, floor status, cost treatment and the app; they do not validate the reserve rule. A proposed month-end review, five-business-day response and 20-percentage-point window-change trigger are governance assumptions, not committee-approved limits. The December 7 classmate test occurred before these additions; the updated app has not been independently cold-run.
+
 ## Locked Changed-Input Record
 
 # Locked Changed-Input Record — December 7, 2026

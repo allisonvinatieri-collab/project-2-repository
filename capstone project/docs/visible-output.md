@@ -23,6 +23,8 @@ Estimated annualized historical net return: **6.10%**. Estimated annualized vola
 
 **Portfolio action:** Hold any allocation at pilot status and resolve the corporate fail before capital deployment. **System recommendation:** defer decision use. The refreshed data changes the prior sample's 70% BIL / 30% VT, 6.07% return and 4.54% volatility; that earlier result is retained in the validation history and is not the current default.
 
+**Reference comparison, executed December 7 with the same saved sample and zero additional cost:** Equal weight: 25% BIL / 25% IEF / 25% LQD / 25% VT; 3.15% historical net return, 7.50% volatility; fails the 6% objective and 30% floor. Inverse volatility: 87.87% BIL / 5.25% IEF / 4.14% LQD / 2.74% VT (rounded individually); 3.49% historical net return, 1.30% volatility; meets the 30% floor but fails the 6% objective. These are unconstrained references, not recommended allocations; rounding can affect the displayed weight total. The candidate uses the five-point grid, while reference weights do not.
+
 **Hypothetical static shocks:** equity selloff −10.50%; stocks and bonds declining together −7.00%; broad risk-off including a reserve loss −12.90%. These are assumed sleeve shocks, not forecasts or historical backtests; see `portfolio-stress.md` for inputs and limitations.
 
 **Historical illustration:** the worst rolling 12-month return was −5.37% across 49 windows, using current weights retrospectively, monthly rebalancing and no costs. Because those weights were selected on the full sample, this is in-sample and has look-ahead; it is not an out-of-sample backtest.

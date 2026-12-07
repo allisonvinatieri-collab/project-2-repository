@@ -16,6 +16,7 @@ from capstone_engine import (
     BASE_RESERVE_FLOOR,
     DEFAULT_OBJECTIVE,
     allocation_search,
+    baseline_comparison,
     integrated_decision,
     load_corporate_snapshot,
 )
@@ -99,8 +100,18 @@ def main() -> None:
             else:
                 st.info("At least one case has no feasible mix on the model's grid under these inputs.")
 
+    st.subheader("Compare portfolio baselines")
+    st.caption("Equal weight and inverse volatility are unconstrained references, not recommendations. All rows use the same historical prices, annualization and cost assumption; baselines are not rounded to the search grid.")
+    baseline_rows = []
+    comparisons = baseline_comparison(HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv", objective, decision['effective_reserve_floor'], annual_cost)
+    for label, item in comparisons.items():
+        baseline_rows.append({"Portfolio": label, **{name: f"{item['weights'][name]:.2%}" for name in ('BIL', 'IEF', 'LQD', 'VT')}, "Net historical return": f"{item['net_return']:.2%}", "Volatility": f"{item['volatility']:.2%}", "Return objective": "Pass" if item['meets_objective'] else "Fail", "BIL floor": "Pass" if item['meets_reserve'] else "Fail"})
+    if result:
+        baseline_rows.append({"Portfolio": "Constrained candidate", **{name: f"{result['weights'][name]:.2%}" for name in ('BIL', 'IEF', 'LQD', 'VT')}, "Net historical return": f"{result['net_return']:.2%}", "Volatility": f"{result['volatility']:.2%}", "Return objective": "Pass", "BIL floor": "Pass"})
+    st.dataframe(pd.DataFrame(baseline_rows), hide_index=True, width="stretch")
+
     st.subheader("Decision-use conditions and reversal triggers")
-    st.markdown("- Refresh and verify the corporate source as of the decision date.\n- Complete the guarded generative-AI component and a documented challenged output.\n- Complete and commit the Locked Changed-Input Record before its AI-off execution.\n- Defer/revise if the corporate fail remains, an approved stress is infeasible, or the integration changes the recommendation without an approved rule.")
+    st.markdown("- Proposed classroom governance: review at each month-end and within five business days of an identified trigger; these are proposed, not committee-approved, deadlines.\n- Trigger review for missing or stale source evidence, a changed corporate verdict or material holdings exposure, a changed objective or cost, no feasible grid allocation, or a BIL floor breach.\n- A change of at least 20 percentage points in any sleeve across pre-specified comparable windows is a proposed review threshold, not an automatic trading rule.\n- Keep decision use deferred until sources, mandate and reserve-rule rationale are independently supported. A rerun does not authorize deployment.")
 
     st.subheader("AI cross-component challenge")
     st.caption("Request a possible contradiction or missing assumption for human review. The guard checks quoted evidence and format, not whether the concern is true. This review cannot approve capital deployment.")

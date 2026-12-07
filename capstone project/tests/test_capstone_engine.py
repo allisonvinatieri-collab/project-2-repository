@@ -7,10 +7,22 @@ from capstone_engine import (
     integrated_decision,
     load_corporate_snapshot,
     reserve_floor_from_corporate_risk,
+    baseline_comparison,
 )
 
 
 class CapstoneIntegrationTests(unittest.TestCase):
+    def test_baselines_use_same_prices_cost_and_constraints(self):
+        prices = Path(__file__).resolve().parents[1] / 'data' / 'price_refresh' / 'monthly_adjusted_prices.csv'
+        cases = baseline_comparison(prices, .06, .30, .005)
+        equal = cases['Equal weight']
+        self.assertAlmostEqual(sum(equal['weights'].values()), 1.0)
+        self.assertAlmostEqual(equal['reserve_weight'], .25)
+        self.assertFalse(equal['meets_reserve'])
+        without_cost = baseline_comparison(prices, .06, .30, 0)
+        self.assertAlmostEqual(without_cost['Equal weight']['net_return'] - equal['net_return'], .005)
+        self.assertAlmostEqual(sum(cases['Inverse volatility']['weights'].values()), 1.0)
+
     def test_corporate_fail_changes_shared_investment_input(self):
         snapshot = load_corporate_snapshot()
         self.assertEqual(corporate_risk_status(snapshot), "heightened")

@@ -1,5 +1,7 @@
 # Capstone recording guide
 
+Detailed rehearsal scripts: [Video 1](video-1-speaking-draft.md), [Video 2](video-2-speaking-draft.md), and [Video 3](video-3-speaking-draft.md). They include screen cues and suggested wording. They are not the corrected transcripts of the recordings; replace each transcript placeholder with the actual spoken words after recording.
+
 ## Readiness check — December 7, 2026
 
 The outlines below are speaking aids, not completed transcripts or evidence of independent work. The current app tests passed (25 tests), and a fresh `reserve_sensitivity.py` run reproduced the documented default and 9% cases. Address the following items before final recordings:

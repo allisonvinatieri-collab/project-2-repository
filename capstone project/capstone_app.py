@@ -43,6 +43,9 @@ def main() -> None:
         objective = st.number_input("Net historical-return objective", 0.0, 0.20, DEFAULT_OBJECTIVE, 0.005, format="%.3f")
         base_floor = st.number_input("Base BIL reserve floor", 0.0, 1.0, BASE_RESERVE_FLOOR, 0.05, format="%.2f")
         annual_cost = st.number_input("Annual cost assumption", 0.0, 0.05, 0.0, 0.001, format="%.3f")
+        st.header("Purdue GenAI Studio")
+        api_key = st.text_input("API key", type="password", help="Enter your own Purdue GenAI Studio key to use the AI features. Clear the field when finished.")
+        st.caption("Optional for financial calculations. The entered key is used for this browser session and is not included in review downloads. Avoid showing it while recording.")
 
     try:
         decision = integrated_decision(snapshot, objective=objective, base_reserve_floor=base_floor, annual_cost=annual_cost)
@@ -128,7 +131,7 @@ def main() -> None:
     if st.button("Review the evidence"):
         try:
             with st.spinner("Requesting a challenge from Purdue GenAI Studio..."):
-                raw, review, issues, model = generate_review(review_prompt, evidence)
+                raw, review, issues, model = generate_review(review_prompt, evidence, api_key=api_key or None)
             st.caption(f"Model: {model}. AI-generated candidate; independent review required.")
             if issues:
                 st.error("Review guard failed: " + " ".join(issues))
@@ -186,7 +189,7 @@ def main() -> None:
     if st.button("Generate explanation"):
         try:
             with st.spinner("Contacting Purdue GenAI Studio..."):
-                explanation, issues, model = generate_explanation(prompt)
+                explanation, issues, model = generate_explanation(prompt, api_key=api_key or None)
             st.caption(f"Model: {model}. Generated draft; not an independent validation.")
             if issues:
                 st.error("Guard failed: " + " ".join(issues))

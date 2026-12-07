@@ -31,9 +31,15 @@ python -m unittest discover -s tests -v
 streamlit run capstone_app.py
 ```
 
-The financial calculations run without an API key. To use the optional AI explanation,
-create a key in Purdue GenAI Studio under Settings > Account > API Keys. In the same
-PowerShell window in which you start Streamlit, enter it without displaying it:
+The financial calculations run without an API key. To use either AI feature,
+create a key in Purdue GenAI Studio under Settings > Account > API Keys. Start
+the app and enter your key in the masked **API key** field under **Purdue GenAI
+Studio** in the sidebar. Clear the field when finished. The key is used for the
+browser session and is not included in downloaded review evidence; keep it off
+screen while recording. Use this field only when running the app on a computer
+and server you trust.
+
+Alternatively, set the key in the PowerShell window before starting Streamlit:
 
 ```powershell
 $key = Read-Host 'Purdue GenAI Studio API key' -AsSecureString
@@ -44,8 +50,9 @@ streamlit run capstone_app.py
 
 Choose a different `GENAI_MODEL` if that model is unavailable to your account; see
 [Purdue's API instructions](https://docs.rcac.purdue.edu/services/genai/api/).
-Restart Streamlit from that same window if it was already running. The key lasts only
-for that shell session. Do not commit or share it. `.env.example` lists variable names;
+Restart Streamlit from that same window if it was already running. The environment
+variable lasts only for that shell session. The sidebar key takes precedence if
+both are provided. Do not commit or share a key. `.env.example` lists variable names;
 the app does not automatically load `.env` files. The prompt sends the displayed
 snapshot and computed decision to Purdue when you click Generate; review it first.
 The guard rejects numerical claims, links and markup, but cannot verify meaning or

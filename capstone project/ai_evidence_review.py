@@ -44,7 +44,7 @@ def validate_review(raw, evidence):
     return (None if errors else obj), errors
 
 
-def generate_review(prompt, evidence):
-    raw, _, model = generate_explanation(prompt)
+def generate_review(prompt, evidence, api_key=None):
+    raw, _, model = generate_explanation(prompt, api_key=api_key)
     review, issues = validate_review(raw, evidence)
     return raw, review, issues, model

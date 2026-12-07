@@ -2,7 +2,7 @@
 
 ## Readiness check — December 7, 2026
 
-The outlines below are speaking aids, not completed transcripts or evidence of independent work. The current app tests passed (24 tests), and a fresh `reserve_sensitivity.py` run reproduced the documented default and 9% cases. Address the following items before final recordings:
+The outlines below are speaking aids, not completed transcripts or evidence of independent work. The current app tests passed (25 tests), and a fresh `reserve_sensitivity.py` run reproduced the documented default and 9% cases. Address the following items before final recordings:
 
 - **Locked changed-input record:** The December 7 prediction was committed at 12:06:12 p.m. and pushed before the student-reported run at 12:08 p.m. The student-reported output identifies the original snapshot and prior sample, not the current v2 default. Preserve the earlier December 3 run separately and distinguish the AI-assisted sensitivity below from the locked test.
 - **AI component:** Ask whether `ai_evidence_review.py::generate_review` and its guarded human-review workflow meet the load-bearing requirement. The current design generates a challenge and gates a review record; it does not autonomously change the allocation or approve the system. Revise and retest if required.

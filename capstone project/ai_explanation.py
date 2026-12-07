@@ -47,7 +47,7 @@ def generate_explanation(prompt, api_key=None, model=None):
     """Request a non-streaming explanation; never include a key in errors or logs."""
     key = api_key or os.environ.get("GENAI_API_KEY")
     if not key:
-        raise ValueError("Set GENAI_API_KEY before starting Streamlit.")
+        raise ValueError("Enter a Purdue GenAI Studio API key in the sidebar or set GENAI_API_KEY before starting Streamlit.")
     model = model or os.environ.get("GENAI_MODEL", DEFAULT_MODEL)
     try:
         response = requests.post(API_URL, headers={"Authorization": f"Bearer {key}"},

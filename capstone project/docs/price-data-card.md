@@ -1,4 +1,4 @@
-# Price Data Card — Project 2
+# Price Data Card — Capstone and Project 2 baseline
 
 ## Active refreshed sample — December 4, 2026
 
@@ -23,7 +23,7 @@ The saved field is Yahoo's `indicators.adjclose.adjclose`; Yahoo [describes its 
 | Adjustment method | [Yahoo's adjusted-close documentation](https://help.yahoo.com/kb/SLN28256.html) says applicable splits and dividend distributions are reflected through adjustment multipliers. This describes the provider's method; individual values and distributions in the saved CSV have not been reconciled against original raw responses or fund records. |
 | Decision limitation | The sample is adequate for the classroom prototype but not sufficient for capital deployment without source verification, an adjustment-method audit, additional history, and implementation-cost/liquidity review. |
 
-The price sample is deliberately separated from the point-in-time CPI monitoring input. The CPI data card and publication-date control are documented in `Lab_17.md`; CPI is not used to estimate returns or choose portfolio weights.
+The price sample is separate from the earlier Project 2 CPI monitoring input. CPI is not used to estimate returns or choose weights in this capstone; the separate `Lab_17.md` reference belongs to the earlier project and is not included in this capstone folder.
 
 ## File checks and remaining limits
 

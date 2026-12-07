@@ -4,7 +4,7 @@
 
 **To:** Investment committee  
 **From:** Allison Vinatieri, lead analyst  
-**Date:** December 4, 2026  
+**Date:** December 7, 2026
 **Status:** Classroom decision-support prototype; decision use deferred.
 
 ## Decision and committee ask
@@ -35,4 +35,4 @@ The 30% floor is a classroom design assumption, not a calibrated hedge. The refr
 
 Keep the decision at **defer** if the source data cannot be reproduced, a panel input is missing, an approved mandate is infeasible, or the reserve rule lacks a defensible connection to the committee's risk budget. Reconsider after refreshing the filings and holdings, auditing the price source and partial-month treatment, defining the mandate and testing relevant portfolio-level stresses. Any change in company verdicts, material holdings exposure, objectives, costs or constraints triggers a rerun and documented committee review; it does not automatically authorize capital deployment.
 
-AI-tool disclosures, the challenged output, tests and the in-progress Locked Changed-Input Record are in `validation-and-ai-use.md`. The instructor's ruling on the AI component's load-bearing status and the pre-run commit evidence remain to be confirmed.
+AI-tool disclosures, challenged output, tests and the December 7 changed-input record are in `validation-and-ai-use.md`. The prediction was committed before the student-reported run; the student reports the record is accepted. The December 3 test is preserved separately.

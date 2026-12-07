@@ -1,6 +1,6 @@
-# Step 2: Source and interface review — working evidence
+# Corporate sources and integration interface
 
-Reviewed December 3, 2026. This is preliminary work, not a verified investment recommendation.
+Source and interface analysis dated December 3, 2026. The documented source and reconstruction limits apply; this is not a verified investment recommendation.
 
 ## Corporate source boundary
 
@@ -68,7 +68,7 @@ The snapshot transmits categorical investor verdicts, not NVDA exposure, fund ho
 
 Expected contract: all three named investor verdicts must be present and explicitly `pass`, `watch`, or `fail` before a corporate status can reach the investment decision. Previously an empty verdict map could be classified as normal and allow an approval branch, despite missing evidence. The repaired `corporate_risk_status` rejects missing, extra or unrecognized verdicts; `capstone_app.py` displays decision unavailable and stops. `tests/test_capstone_engine.py::test_missing_or_unknown_corporate_verdict_blocks_decision` exercises a missing Burry verdict and an explicit `not known` verdict through the integrated decision. This protects the interface against those cases, but does not prove the recorded verdicts are accurate or establish portfolio protection.
 
-This test is not the student's Locked Changed-Input Record. That record still requires the student's AI-off prediction and committed snapshot before execution.
+This test is separate from the student's December 7 Locked Changed-Input Record, which is documented in `validation-and-ai-use.md`.
 
 ## Next evidence to assemble
 

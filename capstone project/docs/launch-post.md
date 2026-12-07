@@ -36,9 +36,9 @@ Vanguard's September 30, 2026 fact sheet listed NVIDIA as 4.6% of VT. Applying t
 
 Purdue GenAI Studio can draft an explanation and suggest a contradiction or unsupported assumption. The review workflow requires a guarded AI challenge, a human disposition and an independent-check note before a review record can be downloaded. The guard checks response structure and exact quotations from both evidence fields. The financial decision stays deferred, and changed inputs invalidate the prior session's review.
 
-That guard does not prove the interpretation. In one live response, the AI described the portfolio as assuming a stable 6% return. I rejected that claim: the system uses a historical-return objective, not a guarantee, and the quoted evidence did not support the AI's interpretation. The exact prompt, response and review are preserved in `validation-and-ai-use.md`. Whether this feature meets the course's load-bearing requirement remains a question for the instructor.
+That guard does not prove the interpretation. In one live response, the AI described the portfolio as assuming a stable 6% return. I rejected that claim: the system uses a historical-return objective, not a guarantee, and the quoted evidence did not support the AI's interpretation. The exact prompt, response and review are preserved in `validation-and-ai-use.md`. The AI challenge contributes to the evidence-review workflow; it cannot approve capital deployment or replace independent financial judgment.
 
-The app rejects missing or unknown verdicts rather than treating incomplete evidence as normal. A classmate ran the app and tested the AI feature in a clean environment; that usability check does not validate the investment rule.
+The app rejects missing or unknown verdicts rather than treating incomplete evidence as normal. A classmate ran the updated app, confirmed the floor comparison and tested the AI features; that usability check does not validate the investment rule.
 
 ## What comes next
 

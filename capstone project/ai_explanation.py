@@ -24,7 +24,9 @@ def build_prompt(snapshot, decision):
             "the connection between corporate risk and the reserve, and an uncertainty. "
             "Use only the facts provided. Do not make new investment recommendations, "
             "invent facts, or include any numbers, numeric words, or dates. "
-            "Historical results are not forecasts.\nFacts:\n" + json.dumps(facts, indent=2))
+            "A reserve floor is a minimum, not the selected allocation. Do not claim the floor "
+            "changed the allocation without a comparable counterfactual, or that a proposed action "
+            "has already been approved. Historical results are not forecasts.\nFacts:\n" + json.dumps(facts, indent=2))
 
 
 def validate_explanation(text):

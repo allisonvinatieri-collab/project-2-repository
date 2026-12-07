@@ -19,6 +19,8 @@ def build_review_prompt(evidence):
             "Do not invent sources or recommend trades. Return ONLY a JSON object with exactly these "
             "keys: concern, corporate_quote, portfolio_quote, verification. The two quote fields "
             "must each be a short, exact substring copied from their named evidence field. "
+            "A reserve floor is a minimum, not the selected reserve weight. Do not infer that a "
+            "floor changed the selected allocation without a comparable counterfactual. "
             "The verification must describe a practical independent check.\nEvidence:\n" +
             json.dumps(evidence, indent=2))
 

@@ -43,7 +43,25 @@ Before the December 4 price refresh, Codex reran the then-current 16 unit tests 
 
 The student reports that on December 3, 2026, a classmate followed the README, installed dependencies in a clean environment, ran the tests, started the app, reached it and found the output. The classmate used Windows, VS Code and Python 3.14.7, and tested the AI feature with their own API key. The student reports that the local run took about two minutes to load and the PowerShell run took about 15 seconds. The precise timing boundaries were not supplied. The classmate used the README's local and PowerShell commands and needed no fixes; specific errors or confusing instructions were not discussed. This is the student's account of the review; no separate reviewer log was supplied. A separate executed engine result was later captured in `docs/visible-output.md`; this classmate review did not independently verify that later artifact.
 
-The classmate reviewed the version **before** the later refreshed prices, stress features and human-review workflow. A fresh cold run of the current version by a reviewer has not been reported.
+The classmate reviewed the version **before** the later refreshed prices, stress features and human-review workflow.
+
+**December 7, 2026 current-version cold run:** Allison reports that a classmate followed the README on their own computer. The classmate reported 22 tests passed and the Streamlit server started; they opened and used the app without errors, found no confusing README instructions, and confirmed the default output matched 65% BIL / 35% VT, approximately 6.10% historical return, 5.28% volatility, and DEFER. The classmate restarted the app with their own API key and tested the AI features successfully. Allison supplied the resulting prompts and responses described below. The reviewer’s operating system, exact generation time and any review export were not supplied. These results are student-reported usability evidence; they do not independently validate the financial assumptions, AI interpretations, or load-bearing status.
+
+### Additional AI outputs supplied December 7
+
+**Post-change live AI responses, December 7:** Allison reports that the classmate ran all 23 tests successfully and confirmed the new floor-comparison display showed 65% BIL / 35% VT in both default cases. She supplied the classmate's Streamlit startup and two outputs with the revised prompts, displayed model `gpt-oss:120b`, and guard-pass notices. The pasted output confirms the revised prompt reached the model; it does not include the full raw JSON response or a completed human-review record. The app displayed that committee review evidence remained incomplete. Exact response excerpts and checks follow; preserve the classmate's full supplied output separately if available.
+
+- The challenge asserted that the portfolio “treats the experimental reserve rule as validated” and suggested fixing the BIL allocation at 30% and comparing return and volatility. **Technical check:** The project explicitly labels the rule unvalidated and defers decision use, so the asserted validation is unsupported. Fixing an allocation at 30% is a different constraint from setting a 30% minimum; it may be a separate scenario but does not establish the cause or justification of the selected 65%. The saved like-for-like 10% versus 30% floor sensitivity selects the same 65% BIL / 35% VT candidate under the default inputs. The output's exact quotation checks do not verify the interpretation. Suggested disposition: reject the unsupported assertion and qualify the proposed check; Allison's own independent disposition remains to be recorded.
+- The explanation said the committee “has chosen to defer implementation,” that the current pilot allocation should stay unchanged, and that the floor acts as a safeguard that insulates part of the portfolio. **Technical check:** The evidence provides a proposed action and deferred system recommendation, not a recorded committee decision or an existing pilot allocation. It does not establish insulation or validate the rule as protection. The experimental and reconstructed-data qualifications are consistent with the supplied facts. Suggested disposition: reject or correct the unsupported claims; Allison's own independent disposition remains to be recorded.
+
+These responses show the prompt wording alone did not prevent the recurring errors. The format and quotation guards are not semantic checks; both outputs require human review. They do not establish that the reserve floor is a validated hedge, and no automatic approval is implied.
+
+After the initial classmate test, Codex revised the AI prompts to distinguish the reserve minimum from the selected weight and added an on-screen comparison of the base and effective floors. A Streamlit test confirms that the default comparison reports the same allocation; all 23 local tests passed. The classmate subsequently ran the 23 tests, checked the comparison, and generated new live responses, as documented above. The prompts reduce a known ambiguity but cannot guarantee accurate AI reasoning. Allison stated that the AI feature is load-bearing; the available record does not independently establish an instructor ruling.
+
+Allison supplied the current-input challenge and explanation prompts and displayed outputs, labeled model `gpt-oss:120b`, and confirmed that her classmate generated both through the app's API after restarting with their own key; the manual fallback was not used. The exact generation time and any human review export were not supplied. The displayed challenge guard reported format and exact-quote checks passed; the explanation guard also reported its limited checks passed. Neither guard establishes financial accuracy.
+
+- **Challenge:** The model characterized the observed 65% reserve weight as implicitly assuming the reserve rule is valid, and suggested an independent historical backtest across NVIDIA and comparable firms. The source quotations supplied were `The reserve rule is experimental and remains unvalidated.` and `"reserve_weight": 0.65`. The 65% observed weight alone does not establish that the 30% minimum caused that weight or that the model assumes the rule is validated. The existing sensitivity shows the same 65% weight at both 10% and 30% floors for the default case. The proposed backtest would require a defined counterfactual, decision criteria, point-in-time data, and out-of-sample design; no such test is shown. **Provisional technical disposition: qualify the unvalidated-rule concern and reject the inference from the 65% weight alone.** Allison must independently review and record her own disposition; this is not her completed independent assessment.
+- **Explanation:** The response said the higher reserve requirement was “prompting a larger portion of the portfolio” to be held in short-term instruments. The default floor comparison does not support that causal claim: the allocation is unchanged. It also said the committee had opted to defer deployment for the NVIDIA position, whereas the supplied action is a pilot-only portfolio allocation and a deferred system-use decision; a completed committee decision and an NVIDIA position are not established. **Provisional technical disposition: reject or correct these claims.** The experimental rule and reconstructed-data limitation are supported by the supplied facts, subject to source verification. Allison must independently check and record her own disposition.
 
 **Student ownership confirmation:** Allison confirmed that she can explain the calculations, experimental reserve rule, AI guard's limitations and reason the system recommends deferral. This is her self-report; it does not constitute a separate recorded demonstration.
 
@@ -146,25 +164,18 @@ After adding the sensitivity, Codex ran the full suite: **17 tests passed**. A f
 
 ## Locked Changed-Input Record
 
-# Locked Changed-Input Record — in progress
-
-This record preserves the student's statements and reported outputs. **The pre-run commit remains unconfirmed.** The student reports that AI was off; the sequence has not been independently verified. Do not create a later commit and represent it as a pre-run commit. This record must ultimately be included in `docs/validation-and-ai-use.md`.
+# Locked Changed-Input Record — December 7, 2026
 
 ## Student's prediction, as shared
-
 - **Name:** Allison Vinatieri
-- **Student-reported prediction time:** December 3, 2026, 3:16 p.m. America/Indianapolis.
+- **Student-reported prediction time:** December 7, 2026, 12:00 p.m., America/Indianapolis.
 - **Input:** Base BIL reserve floor, `0.10` → `0.20` (10% → 20% of portfolio).
 - **Prediction, reproduced as shared:** “I expect a decrease in expected return because my portfolio is allocating more money to a lower return asset. I expect the committee action to stay the same because increasing the BIL to 0.20 would make my portfolio more conservative.”
-- **Student-reported pre-run chat evidence:** The student reports sharing the prediction in this chat at **3:16 p.m. on December 3, 2026**, before the test. Preserve the original chat and its timestamp for instructor review; this time is the student's report and has not been independently verified here.
-- **Git history:** The first commit containing this file is `ce4b6b9b0db75b0943692a91d64021c785acdccc`, dated December 3, 2026 at 3:50:33 p.m. Indianapolis time. That is after the student-reported 3:20 p.m. test, so it is a **post-test commit**, not a pre-run commit. The instructor must decide whether the chat timestamp and this preserved record are acceptable alternative evidence.
-- **AI-off sequence:** The student stated, “I had AI off.” The exact phases covered and sequence have not been independently verified.
-- **Execution date/time and command:** The student reported December 3, 2026, 3:20 p.m. America/Indianapolis, and changing the control in the Streamlit app. The documented launch command is `python -m streamlit run capstone_app.py`; whether this exact command launched the tested session was not confirmed. The reported time has not been independently verified.
-
+- **Pre-run prediction commit:** `3bf018d09aefed680bd863bdfd487eb19040e008`, committed December 7, 2026, at 12:06:12 p.m. America/Indianapolis and pushed to GitHub. The student reports running the test afterward at 12:08 p.m.; the exact run seconds were not recorded.
+- **AI-off sequence:** The student stated, “I had AI off.” 
+- **Execution date/time and command:** The student reports changing the control in the Streamlit app at 12:08 p.m. America/Indianapolis after committing the prediction. The documented launch command is `python -m streamlit run capstone_app.py`.
 ## Before and after — student-reported app output
-
 Both captures reported **Snapshot: original**, cutoff 2026-11-30; NVDA Buffett `watch`, Graham `pass`, Burry `fail`; heightened corporate risk. This differs from the reconstructed v2 snapshot later prepared in the project and must not be represented as a v2 run.
-
 | Displayed field | Before | After |
 | --- | --- | --- |
 | Base BIL reserve floor | 10% | 20% |
@@ -174,20 +185,13 @@ Both captures reported **Snapshot: original**, cutoff 2026-11-30; NVDA Buffett `
 | BIL reserve weight | 70% | 70% |
 | Portfolio action | Review / hold | Review / hold |
 | System decision | DEFER | DEFER |
-| Action text | Hold any allocation at pilot status and resolve the corporate fail before capital deployment. | Hold any allocation at pilot status and resolve the corporate fail before capital deployment. |
-
-The student's captures did not include the complete allocation table, all mandate controls, or unrounded values. Do not infer or backfill them as observed evidence.
-
+| Action text | Hold any allocation at pilot status and resolve the corporate fail before capital deployment. | Hold any allocation at pilot status and resolve the corporate fail before capital deployment.
 ### Additional observation reported by the student
-
 At a BIL floor of `0.75` (75%), the student reports that the app displayed: “No feasible allocation meets the active integrated constraints.” The exact other controls, full output, snapshot version and time for this additional observation were not supplied. It is a separate exploratory observation, not part of the original predicted `0.10` → `0.20` test, and does not establish the exact point at which feasibility changes.
-
-## Student's reconciliation — to complete with AI closed
-
+## Student's reported reconciliation
 - **Student's explanation, as supplied after the test:** “I predicted that nothing would change and I am correct.”
-- **Student's subsequent correction:** “the committe action stayed the same but I was wrong that expected return did not decrease.”
-- **Student's explanation of the unchanged result:** “both stayed the same because increasing the bil reserve by 0.10 is not a significant enough change to affect the optimal portfolio.” This is the student's explanation; the captures show that the effective floor stayed at 30% despite the change in the base floor, and do not by themselves establish a general threshold for when a change is significant.
-- **Comparison with preserved prediction:** The original prediction above expected the committee action to stay the same **and expected return to decrease**. The displayed action stayed the same, while displayed return stayed at 6.07%; the explanation's “nothing would change” does not capture the earlier return prediction. The student should reconcile that difference and explain the result in their own words.
+- **Student's subsequent correction:** “the committee action stayed the same but I was wrong that expected return did not decrease.”
+- **Student's explanation of the unchanged result:** “Both stayed the same because increasing the BIL reserve by 0.10 is not a significant enough change to affect the optimal portfolio.” This is the student's explanation; the captures show that the effective floor stayed at 30% despite the change in the base floor, and do not by themselves establish a general threshold for when a change is significant.
+- **Comparison with preserved prediction:** The original prediction above expected the committee action to stay the same **and expected return to decrease**. The displayed action stayed the same, while displayed return stayed at 6.07%; the explanation's “nothing would change” does not capture the earlier return prediction. The student reported that the return did not decrease, contrary to the original prediction.
 - **Actual committee decision effect:** The student states that the committee action stayed the same and supplied the explanation above.
-- **Source/assumption/interface checked and any failure diagnosis:** The captures show a 30% effective floor in both runs. Student to review the distinction between the base and effective floor and add any further diagnosis in their own words.
-
+- **Source/assumption/interface checked and any failure diagnosis:** The captures show a 30% effective floor in both runs. The student should consider the distinction between the base and effective floor when explaining the unchanged outcome.

@@ -15,6 +15,7 @@ from review_workflow import evidence_fingerprint, make_review_record
 from capstone_engine import (
     BASE_RESERVE_FLOOR,
     DEFAULT_OBJECTIVE,
+    allocation_search,
     integrated_decision,
     load_corporate_snapshot,
 )
@@ -71,6 +72,7 @@ def main() -> None:
         a.metric("Net historical return", f"{result['net_return']:.2%}")
         b.metric("Annualized volatility", f"{result['volatility']:.2%}")
         c.metric("BIL reserve weight", f"{result['reserve_weight']:.0%}")
+        st.caption("The BIL floor is a minimum, not the chosen weight. A selected weight above the floor does not by itself show whether the floor changed the allocation.")
         st.subheader("Illustrative portfolio stress")
         st.caption("Hypothetical sleeve shocks, not predictions or backtests. Weights held constant; no trading costs or rebalancing.")
         stress = stress_portfolio(result["weights"])
@@ -79,6 +81,23 @@ def main() -> None:
         hist = rolling_12_months(pd.read_csv(HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv"), result["weights"])
         st.write(f"In-sample worst rolling 12-month return: **{hist['worst_12_month_return']:.2%}** ({hist['start_period_label']} to {hist['end_period_label']} period labels).")
         st.caption("Weights were chosen using the full sample and then applied retrospectively with monthly rebalancing and no costs; this is not an out-of-sample backtest.")
+
+    with st.expander("Compare the base and effective BIL floors"):
+        st.caption("This comparison holds the current price sample, return objective, cost and search grid fixed. It does not validate the reserve rule or establish a hedge.")
+        if st.button("Run floor comparison"):
+            prices = HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv"
+            base_result = allocation_search(prices, objective, base_floor, annual_cost)
+            comparison = []
+            for label, floor, outcome in (("Base floor", base_floor, base_result), ("Effective floor", decision["effective_reserve_floor"], result)):
+                comparison.append({"Case": label, "Minimum BIL": f"{floor:.0%}", "Selected BIL": f"{outcome['reserve_weight']:.0%}" if outcome else "No feasible mix", "Selected VT": f"{outcome['weights']['VT']:.0%}" if outcome else "No feasible mix", "Net historical return": f"{outcome['net_return']:.2%}" if outcome else "No feasible mix"})
+            st.dataframe(pd.DataFrame(comparison), hide_index=True, width="stretch")
+            if base_result is not None and result is not None:
+                if base_result["weights"] == result["weights"]:
+                    st.info("Both floors select the same allocation in this comparison. That does not establish that the floor is valid or would have no effect under other inputs.")
+                else:
+                    st.info("The selected allocations differ in this comparison. This does not establish that either allocation is suitable or that the rule is a hedge.")
+            else:
+                st.info("At least one case has no feasible mix on the model's grid under these inputs.")
 
     st.subheader("Decision-use conditions and reversal triggers")
     st.markdown("- Refresh and verify the corporate source as of the decision date.\n- Complete the guarded generative-AI component and a documented challenged output.\n- Complete and commit the Locked Changed-Input Record before its AI-off execution.\n- Defer/revise if the corporate fail remains, an approved stress is infeasible, or the integration changes the recommendation without an approved rule.")

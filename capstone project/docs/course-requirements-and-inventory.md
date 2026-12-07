@@ -16,7 +16,7 @@ Reviewed 2026-11-30 against the course [capstone brief](https://github.com/Cinde
 
 ## Current status and priorities
 
-This project is not yet submission-ready. API explanation and cross-component challenge features, live output, guard checks and student disposition are documented; the instructor's load-bearing ruling remains unresolved. The missing-verdict shared-input failure has a repair and test. The student-reported changed-input record is preserved, but the required pre-run Git commit is unverified. A visible output, memo and launch-post draft are prepared for student review; the videos are not recorded and transcript placeholders are not transcripts. The corporate snapshot is reconstructed and not current. The reserve floor remains an experimental assumption rather than a validated hedge; price-source and timing limitations remain documented.
+API explanation and cross-component challenge features, live output, guard checks and student disposition are documented. The missing-verdict shared-input failure has a repair and test. The December 7 prediction was committed before the student-reported run; the student reports the record is accepted. A visible output, memo and launch-post draft are prepared. The videos are not recorded and transcript placeholders are not transcripts. The corporate snapshot is reconstructed and not current. The reserve floor remains an experimental assumption rather than a validated hedge; price-source and timing limitations remain documented.
 
 ## Files gathered
 

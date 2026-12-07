@@ -1,5 +1,31 @@
 # Capstone recording guide
 
+## Readiness check — December 7, 2026
+
+The outlines below are speaking aids, not completed transcripts or evidence of independent work. The current app tests passed (23 tests), and a fresh `reserve_sensitivity.py` run reproduced the documented default and 9% cases. Address the following items before final recordings:
+
+- **Locked changed-input record:** The December 7 prediction was committed at 12:06:12 p.m. and pushed before the student-reported run at 12:08 p.m. The student-reported output identifies the original snapshot and prior sample, not the current v2 default. Preserve the earlier December 3 run separately and distinguish the AI-assisted sensitivity below from the locked test.
+- **AI component:** Ask whether `ai_evidence_review.py::generate_review` and its guarded human-review workflow meet the load-bearing requirement. The current design generates a challenge and gates a review record; it does not autonomously change the allocation or approve the system. Revise and retest if required.
+- **Personal review:** Independently check the corporate source facts, the price-data limitations, the reserve-rule rationale, the AI response and disposition, the memo, and your proposed committee ask. Be ready to explain them in your own words.
+- **Current-version cold run:** Allison reports that on December 7 a classmate followed the README, opened the app, confirmed the default results and found no confusing instructions. After the floor comparison and AI prompts changed, the classmate passed 23 tests, confirmed both default floor cases showed 65% BIL / 35% VT, and tested the AI through the API using `gpt-oss:120b`. The operating system was not supplied; see `docs/validation-and-ai-use.md` for the responses and limitations.
+- **Course logistics:** Check the current Brightspace deadline, submission template, required attachments, and access instructions. The capstone brief and student checklist say Editions A and B are not submitted; the older AI Boundary Card contains conflicting checkpoint language, so ask the instructor if your assignment says otherwise. Week 16 says the manifest has 14 rows; use the actual Brightspace template rather than assuming its row labels.
+
+### Questions to bring to the instructor
+
+1. Does `ai_evidence_review.py::generate_review`, together with the output guard and required human disposition before exporting the review record, satisfy the capstone's load-bearing generative-AI requirement? The live response and validation are in `docs/validation-and-ai-use.md` and `data/ai-review-evidence-2026-12-04.json`.
+
+## Suggested recording sequence and time budget
+
+These are targets, not required timestamps. Speak from your own understanding; record the actual timestamps afterward for the manifest. Leave a margin under each maximum.
+
+| Video | Suggested sequence | Target |
+| --- | --- | --- |
+| 1 | AI/ownership announcement; finance problem and reused components; how your understanding developed; show one actual AI output, your check and disposition; remaining uncertainty. | 4–5 minutes; maximum 6:00 |
+| 2 | Announcement; show repository and startup; trace snapshot → integration rule → portfolio search → output; show AI function and its guard; demonstrate a high-risk validation and its limitation; show how to reproduce. | 7–9 minutes; maximum 10:00 |
+| 3 | Open with the app running and announcement; state both decisions; show the current result and assumptions; defend sensitivity, limitations and reversal triggers; end with a concrete committee ask. | 6–7 minutes; maximum 8:00 |
+
+Before recording, verify that app results still match `docs/visible-output.md` and the memo. If the project changes after any recording, reassess whether the recording still represents the submitted version. Never show API keys or private information.
+
 These are speaking and demonstration prompts, not transcripts. Use your own words, verify every statement, and stop within the capstone time limits. Start each recording on camera with: “OpenAI Codex assisted with code, research and documentation. Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and decision. This is education, not investment advice.”
 
 ## Before recording
@@ -15,7 +41,7 @@ Explain the finance problem, how the reused corporate and portfolio components c
 
 ## Video 2 — technical walkthrough, maximum 10:00
 
-Open the repository and explain the data flow: `data/corporate_snapshot_v2.json`, `capstone_engine.py`, the experimental floor, the refreshed price file and output. Show `ai_evidence_review.py` and `review_workflow.py`: the prompt/quote guard, human disposition, input fingerprint and guard's limits. Explain the SEC tag fallback reconstruction and show the missing-verdict test by running `python -m unittest discover -s tests -v`. Run `python reserve_sensitivity.py` and explain the default nonbinding floor and hypothetical 9% objective, where a 10% floor is feasible but a 30% floor is not. Show `python portfolio_stress.py` and explain that the shocks are assumptions, not forecasts. Distinguish these AI-assisted tests from the locked record. Explain the clean run and state that the located prediction-file Git commit was after the reported test.
+Open the repository and explain the data flow: `data/corporate_snapshot_v2.json`, `capstone_engine.py`, the experimental floor, the refreshed price file and output. Show `ai_evidence_review.py` and `review_workflow.py`: the prompt/quote guard, human disposition, input fingerprint and guard's limits. Explain the SEC tag fallback reconstruction and show the missing-verdict test by running `python -m unittest discover -s tests -v`. In the app, open **Compare the base and effective BIL floors** and run the comparison; explain the default unchanged allocation. Use `python reserve_sensitivity.py` to show the hypothetical 9% objective, where a 10% floor is feasible but a 30% floor is not. Show `python portfolio_stress.py` and explain that the shocks are assumptions, not forecasts. Distinguish these AI-assisted tests from the locked record. Explain the clean run and state that the located prediction-file Git commit was after the reported test.
 
 ## Video 3 — committee presentation, maximum 8:00
 
@@ -25,4 +51,4 @@ Open with the app running live. Lead with the action: paper review / hold, no ca
 
 - Use three separately titled YouTube links, Unlisted or Public and never Private. Record each URL, title, duration and timestamps for the evidence required above.
 - Review and correct captions for names, tickers, numbers and financial terms; replace each `docs/transcript-video-*.txt` placeholder with the corresponding actual corrected transcript.
-- Complete the Brightspace manifest and test access logged out. Check with the instructor about the AI component and missing pre-run commit before final submission; reconcile the memo, output, validation and videos.
+- Complete the Brightspace manifest and test access logged out. Reconcile the memo, output, validation and videos before final submission.

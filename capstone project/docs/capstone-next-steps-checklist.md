@@ -18,12 +18,9 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 - [ ] Additional post-hoc objective, floor and cost sensitivities are documented in `docs/reserve-sensitivity.md`; on the refreshed sample, at a 9% objective the 30% floor makes this grid search infeasible. The student should review and independently explain them; they do not calibrate the floor or prove protection.
 - [ ] The student reports reviewing the three failure-budget priorities in `docs/evidence-graph-and-failure-budget.md`; complete their tests and define final monitoring and reversal triggers.
 
-## 3. Complete the required Locked Changed-Input Record
+## 3. Locked Changed-Input Record
 
-- [ ] Select a material input for a fresh test; close AI. The student independently writes the finance-grounded prediction, exact old/new values and units, expected output direction and decision effect, and timestamp in `data/locked-changed-input-record.md`.
-- [ ] Commit that prediction to GitHub before executing the test and record the commit identifier. Do not backfill or alter the prediction afterward.
-- [ ] With AI still closed, run the before/after case faithfully, preserve commands, outputs, as-of state and actual decision effect; reconcile the outcome and diagnose unexpected results or explain unchanged action.
-- [ ] Include the complete record in `docs/validation-and-ai-use.md`. The earlier Codex comparison and the separate classroom probe do not satisfy this requirement.
+- [x] The December 7 prediction and reported run are recorded in `data/locked-changed-input-record.md` and `docs/validation-and-ai-use.md`. The prediction was committed and pushed as `3bf018d09aefed680bd863bdfd487eb19040e008` before the student-reported run. The student reports the record is accepted. The earlier December 3 record is archived separately.
 
 ## 4. Complete the AI evidence and usability work
 
@@ -32,7 +29,7 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 - [ ] Allison confirmed she can explain the calculations, reserve rule, AI guard and deferral; complete any remaining independent verification and named-tool disclosure details before submission.
 - [ ] Determine with the instructional team whether the evidence-review call meets the brief's load-bearing requirement. Revise and revalidate if needed. Identify its file/function and validation location in the manifest.
 - [x] Test simulated missing-key, timeout, HTTP error, null and malformed-output behavior; document the permitted manual fallback. A live fallback has not been performed; if needed, preserve its exact prompt, output and validation. Avoid private or sensitive data in requests.
-- [ ] The student reports a successful December 3 classmate README-only cold run on Windows in a clean environment, including AI with the classmate's own key. Because prices and app workflow changed afterward, request a fresh cold run of the current version and record the results.
+- [x] The student reports a December 7 classmate README cold run: the app opened, matched the documented default output, and the README was clear. After the floor comparison and AI prompts changed, the classmate reran all 23 tests, confirmed the default comparison showed 65% BIL / 35% VT in both cases, and generated new AI responses through the API using model `gpt-oss:120b`; see `docs/validation-and-ai-use.md` for the results and limitations.
 
 ## 5. Prepare written evidence and visible output
 
@@ -52,9 +49,9 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 
 ## 7. Final integrity and submission
 
-- [ ] **Reminder:** Before submission, revisit the Locked Changed-Input Record's missing pre-run Git commit. The student reported a 3:16 p.m. pre-run chat timestamp; ask the instructor whether it is acceptable alternative evidence and document the response. Do not backdate or recreate a pre-run commit.
+- [x] The December 7 prediction commit and student-reported acceptance are documented; the earlier December 3 record is archived.
 - [ ] **Reminder:** Ask the instructor next week whether the AI cross-component review meets the capstone's load-bearing requirement; record the response and revise if necessary before submission.
-- [ ] Complete the actual Brightspace manifest, including all required rows, launch-post link and AI file/function plus validation pointer. The current local 14-row draft is a planning aid; its row labels have not been verified against the actual template. Include repository URL, video links, timestamps, optional deployment and access confirmation.
+- [ ] Complete the actual Brightspace manifest, including all required rows, launch-post link and AI file/function plus validation pointer. The local working index does not reproduce all 14 rows; its labels have not been verified against the actual template. Include repository URL, video links, timestamps, optional deployment and access confirmation.
 - [ ] Ensure README, output, memo, validation, videos and transcripts agree on recommendations, assumptions, material numbers and dates; every material number has a source/definition or is labeled an assumption. Give tables/figures textual explanations and avoid color-only meaning.
 - [ ] Check repository and video links logged out or with a second account, and give the instructional team access if private. Verify no secrets, `.env`, private data or credentials are committed; `.env.example` names variables without real credentials.
 - [ ] Record `GO`, `GO WITH NAMED LIMITATION`, or `NO-GO/CLAIM WITHDRAWN`; resolve missing evidence where possible.

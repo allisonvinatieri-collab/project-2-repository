@@ -51,6 +51,11 @@ snapshot and computed decision to Purdue when you click Generate; review it firs
 The guard rejects numerical claims, links and markup, but cannot verify meaning or
 omissions. Independently review every response and retain a challenged case.
 
+In the app, open **Compare the base and effective BIL floors** and select **Run
+floor comparison** to see both allocations under the same current objective,
+cost and price sample. A floor is a minimum, not the selected BIL weight. This
+comparison does not validate the rule or establish a hedge.
+
 ## Repository map
 
 | Location | Purpose |

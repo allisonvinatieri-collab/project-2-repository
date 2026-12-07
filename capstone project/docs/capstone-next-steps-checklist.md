@@ -29,7 +29,7 @@ Prepared December 3, 2026 using the [capstone brief](https://github.com/CinderZh
 - [ ] Allison confirmed she can explain the calculations, reserve rule, AI guard and deferral; complete any remaining independent verification and named-tool disclosure details before submission.
 - [ ] Determine with the instructional team whether the evidence-review call meets the brief's load-bearing requirement. Revise and revalidate if needed. Identify its file/function and validation location in the manifest.
 - [x] Test simulated missing-key, timeout, HTTP error, null and malformed-output behavior; document the permitted manual fallback. A live fallback has not been performed; if needed, preserve its exact prompt, output and validation. Avoid private or sensitive data in requests.
-- [ ] The student reports a December 7 classmate README cold run: the app opened, matched the documented default output, and the README was clear. After the floor comparison and AI prompts changed, the classmate reran all 23 tests, confirmed the default comparison showed 65% BIL / 35% VT in both cases, and generated new AI responses through the API using model `gpt-oss:120b`. Baseline comparison and monitoring were added afterward; obtain a fresh check of the updated app. See `docs/validation-and-ai-use.md`.
+- [ ] The student reports classmate testing of the updated app on December 7: all 25 tests passed, Streamlit started, the floor comparison showed the same allocation, and both AI features returned output using model `gpt-oss:120b`. The provided evidence does not show the baseline table or establish which API-key entry method was used. See `docs/validation-and-ai-use.md`.
 
 ## 5. Prepare written evidence and visible output
 

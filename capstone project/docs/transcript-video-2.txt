@@ -1,1 +1,36 @@
-TODO — corrected transcript for Video 2 (technical walkthrough; maximum 10:00).
+Video 2 — Capstone technical walkthrough
+Speaker: Allison Macie Vinatieri
+
+Hello and welcome back to Video 2 of my capstone project.
+
+I want to start off by saying OpenAI Codex assisted with code, research, and documentation. Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and the decision, and this project is for education and not investment advice. I will explain the data flow, the financial logic, the AI guard, and the tests that support the app.
+
+The README contains the setup instructions and repository map. A new user creates a Python environment, installs the requirements, runs the unit tests, and starts Streamlit. The financial calculations do not require an API key. For the AI features, a user can enter their own Purdue GenAI Studio key in the masked sidebar field on a trusted server. I will not display the key. So here is the code needed, and I will copy and paste it and run it in the new terminal.
+
+The current suite has 25 tests. A classmate ran the current app, saw the baseline table and floor comparison, and tested the AI features with their own key.
+
+Now we will move on to the capstone app. We are looking for main. The Streamlit entry point is the capstone app. It gathers the mandate controls, calls the integration engine, and displays the recommendation, allocation, scenarios, and AI review. Moving forward to capstone_engine.py, it controls the corporate risk classification, the BIL minimum, and the portfolio search.
+
+The active input is the reconstructed NVIDIA snapshot with the November 13th information cutoff. Its Buffett and Graham rules pass and its Burry rule fails. The annual-filing reconstruction and source limits are documented in the step-2-evidence-and-interface.md file. The original snapshot is retained separately and it has Buffett on watch.
+
+Now, if we go back to the capstone engine, the engine requires the three named verdicts to contain recognized values. If a verdict is missing or unknown, it raises an error rather than treating incomplete information as normal. The test named test_missing_or_unknown_corporate_verdict_blocks_decision exercises that shared-input failure. A false normal classification could otherwise affect the reserve requirement and committee interpretation.
+
+Now moving back to the capstone engine, the default base BIL minimum is 10%. If the corporate panel contains a fail, the function uses the greater of the base floor and 30%. It passes that minimum, the return objective, and the additional-cost assumption to the investment search.
+
+The portfolio code estimates each sleeve's historical return and volatility and its correlations from the saved monthly adjusted prices. It then searches long-only weights in five-percentage-point steps and selects the lowest-volatility feasible mix on that grid. The default uses a 6% annualized historical net-return objective and zero additional annual cost.
+
+The result is 65% BIL, 35% VT, a 6.1% historical net-return estimate, and 5.28% volatility. Those are historical estimates, not forecasts. The snapshot is reconstructed. The price labels identify monthly periods, and vendor adjustments may not be strictly point-in-time.
+
+If we switch back to the running app and down to the portfolio baselines: for context, equal weight and inverse volatility use the same sample and cost assumption. Equal weight has a 3.15% historical net return and fails both the default objective and BIL minimum. Inverse volatility has a 3.49% return and meets the BIL minimum but misses the return objective. These are unconstrained references that are not rounded to the candidate's five-point grid. These comparisons explain the model tradeoff, not which portfolio will perform best in the future.
+
+The most consequential design is the link between an individual company screen and a diversified portfolio's BIL minimum. The app shows the same 65–35 allocation with either the 10% base floor or the 30% effective floor at the default objective. This comparison holds the sample, objective, cost, and grid fixed. The higher floor changes the constraint, but does not change the selected allocation.
+
+Now moving back to the reserve sensitivity MD file: at a hypothetical 9% objective, the 10% floor permits a 20% BIL and 80% VT candidate, whereas the 30% floor leaves no feasible grid mix. This is evidence that the constraint can change feasibility under another input. It is not a calibrated risk limit or proof that 30% hedges NVIDIA.
+
+Now we'll be moving on to the locked changed-input record, MD. Here is the pre-run prediction commit. Separately, my December 7 locked record changed the base floor from 10% to 20%. My prediction expected the return to fall and the committee action to stay the same. The record says the effective floor stayed at 30%, and the reported return and action stayed unchanged. Thus, the action matched my prediction, but the expected return decrease did not occur.
+
+Moving forward to the AI evidence review: the challenge function sends the displayed evidence and asks the model to identify a possible cross-component concern. The guard checks the response structure and exact evidence quotations. The review workflow requires a human disposition and written check before a review can be downloaded, and a fingerprint ties that review to the current inputs. The guard does not establish that the model's reasoning is true. The system remains deferred even if review is completed. When the API is unavailable, the documented manual route uses the same prompt and guard.
+
+The app also includes hypothetical sleeve shocks and an in-sample rolling-window illustration. The shocks are assumed and not forecasts, and the rolling result uses weights selected on the full sample and therefore has look-ahead. It is not an out-of-sample backtest. This walkthrough shows how the system connects a corporate-screen result to a portfolio constraint, calculates and compares allocations, and checks both financial inputs and AI-generated output.
+
+The tests demonstrate that the system handles the specified inputs and stops when a corporate verdict is missing or unknown. For the current example, the analysis supports keeping the candidate for paper review. I recommend deferring approval for actual decision use until the committee establishes a risk budget and evaluates whether the reserve rule is appropriate for the portfolio. Thank you.

@@ -10,49 +10,49 @@
 
 OpenAI Codex assisted with code, research, and documentation. Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and the decision. This project is for education, not investment advice.
 
-My recommendation is to keep the portfolio candidate for paper review only and not deploy capital. My second recommendation is to defer approving the system for decision use. I ask the committee to authorize further research, source verification, and mandate development—not capital deployment.
+My recommendation is to keep the portfolio candidate for paper review only and not deploy capital. My 2nd recommendation is to defer approving the system for decision use. I ask the committee to authorize further research, source verification, and mandate development—not capital deployment.
 
 [Stay in the app. Scroll to `Cross-component integration` and show the NVIDIA verdicts and the base and effective BIL floors.]
 
-The app combines a corporate screen with a portfolio search. The current NVIDIA panel reports Buffett pass, Graham pass, and Burry fail under the documented classroom rules. A fail raises the default minimum BIL reserve from ten percent to thirty percent. This classroom decision rule gives the committee a direct way to see how a corporate finding affects the portfolio's investment constraints.
+The app combines a corporate screen with a portfolio search. The current NVIDIA panel reports Buffett pass, Graham pass, and Burry fail under the documented classroom rules. A fail raises the default minimum BIL reserve from 10% to 30%. This classroom decision rule gives the committee a direct way to see how a corporate finding affects the portfolio's investment constraints.
 
 ## Current result and evidence
 
 [Stay in the app. Show `Investment mandate` in the left sidebar: the net historical-return objective is 0.06, the base BIL floor is 0.10, and the annual cost is 0. Scroll to `Integrated allocation result` and show the weights and return and volatility metrics.]
 
-With the default six-percent historical-return objective and no additional annual cost, the candidate is sixty-five percent BIL and thirty-five percent VT, with no IEF or LQD. Its historical net-return estimate is six-point-one-zero percent and estimated annualized volatility is five-point-two-eight percent. This is one candidate from a constrained search, not an approved allocation range. The estimates are historical and do not promise future returns.
+With the default 6% historical-return objective and no additional annual cost, the candidate is 65% BIL and 35% VT, with no IEF or LQD. Its historical net-return estimate is 6.10% and estimated annualized volatility is 5.28%. This is 1 candidate from a constrained search, not an approved allocation range. The estimates are historical and do not promise future returns.
 
 [Open `docs/decision-memo.md`. Press Ctrl + F and search for `Evidence and integration`. Show the paragraph with the NVIDIA filing figures.]
 
-The corporate snapshot is a reconstruction with an information cutoff of November thirtieth, twenty twenty-six. The Burry cash-flow rule requires operating cash flow to be at least net income in each tested year. In fiscal twenty twenty-six, NVIDIA's reported operating cash flow was about one hundred two-point-seven billion dollars, below net income of about one hundred twenty-point-one billion dollars. That fails this rule; it does not prove financial distress.
+The corporate snapshot is a reconstruction with an information cutoff of November 30, 2026. The Burry cash-flow rule requires operating cash flow to be at least net income in each tested year. In fiscal 2026, NVIDIA's reported operating cash flow was about $102.7 billion, below net income of about $120.1 billion. That fails this rule; it does not prove financial distress.
 
-The price sample contains monthly adjusted-price observations through November twenty twenty-six and was retrieved in December. The labels identify months rather than independently verified trading dates, and later vendor adjustments may be present. These limits matter because the estimated return and volatility depend on the sample.
+The price sample contains monthly adjusted-price observations through November 2026 and was retrieved in December. The labels identify months rather than independently verified trading dates, and later vendor adjustments may be present. These limits matter because the estimated return and volatility depend on the sample.
 
 ## Alternatives and what changes the result
 
 [Return to the running app. Scroll to `Compare portfolio baselines` and show the equal-weight, inverse-volatility, and constrained-candidate rows.]
 
-The equal-weight reference produces a three-point-one-five percent historical net-return estimate and seven-point-five percent volatility. With twenty-five percent BIL, it misses both the six-percent objective and the thirty-percent effective floor. The inverse-volatility reference produces a three-point-four-nine percent return and one-point-three percent volatility. It meets the reserve floor but misses the return objective. These are unconstrained reference portfolios, not recommendations. The constrained candidate meets both modeled conditions but has higher volatility than the inverse-volatility reference.
+The equal-weight reference produces a 3.15% historical net-return estimate and 7.5% volatility. With 25% BIL, it misses both the 6% objective and the 30% effective floor. The inverse-volatility reference produces a 3.49% return and 1.3% volatility. It meets the reserve floor but misses the return objective. These are unconstrained reference portfolios, not recommendations. The constrained candidate meets both modeled conditions but has higher volatility than the inverse-volatility reference.
 
 [Stay in the app. Scroll to `Compare the base and effective BIL floors`, expand it, and click `Run floor comparison`. Show the two rows. Then open `docs/reserve-sensitivity.md`, press Ctrl + F, and search for `9%` to show the separate hypothetical case in the table.]
 
-The higher minimum does not change the default candidate: both the ten-percent and thirty-percent floors select the same sixty-five–thirty-five mix. At a hypothetical nine-percent objective, the lower floor permits a twenty-percent BIL and eighty-percent VT candidate, while the thirty-percent floor leaves no feasible mix on the five-point grid. These results give the committee a clear view of the tradeoff between the reserve constraint and feasibility under different objectives.
+The higher minimum does not change the default candidate: both the 10% and 30% floors select the same 65% BIL / 35% VT mix. At a hypothetical 9% objective, the lower floor permits a 20% BIL and 80% VT candidate, while the 30% floor leaves no feasible mix on the 5-point grid. These results give the committee a clear view of the tradeoff between the reserve constraint and feasibility under different objectives.
 
 ## Risks and conditions for reconsideration
 
 [Open `docs/decision-memo.md`. Press Ctrl + F and search for `Vanguard` to show the dated holdings example.]
 
-The corporate screen gives the committee a company-specific view alongside the diversified portfolio. A dated Vanguard fact sheet listed NVIDIA at four-point-six percent of VT. Applying that dated weight to the thirty-five-percent VT sleeve gives an illustrative one-point-six-one percent indirect exposure. Because holdings and dates change, this is exposure context rather than a forecast of loss.
+The corporate screen gives the committee a company-specific view alongside the diversified portfolio. A dated Vanguard fact sheet listed NVIDIA at 4.6% of VT. Applying that dated weight to the 35% VT sleeve gives an illustrative 1.61% indirect exposure. Because holdings and dates change, this is exposure context rather than a forecast of loss.
 
 [Return to the app and scroll to `Illustrative portfolio stress`. Show the `Equity selloff` row and the in-sample rolling-window note below it.]
 
-Under a hypothetical thirty-percent decline in VT with BIL flat, the current candidate has an illustrative ten-point-five-percent decline. The app also shows other hypothetical shocks. These are assumed scenarios, not probability estimates or forecasts. A retrospective rolling-window illustration uses weights chosen on the full sample, so it has look-ahead and is not an out-of-sample backtest.
+Under a hypothetical 30% decline in VT with BIL flat, the current candidate has an illustrative 10.5% decline. The app also shows other hypothetical shocks. These are assumed scenarios, not probability estimates or forecasts. A retrospective rolling-window illustration uses weights chosen on the full sample, so it has look-ahead and is not an out-of-sample backtest.
 
-The decision rests on two important boundaries. First, the thirty-percent reserve floor is a classroom assumption; the analysis shows its effects in the model but does not establish it as a calibrated hedge. Second, the portfolio estimates use historical prices and are not forecasts. A missing or unknown corporate verdict blocks the decision rather than passing incomplete evidence as normal.
+The decision rests on 2 important boundaries. First, the 30% reserve floor is a classroom assumption; the analysis shows its effects in the model but does not establish it as a calibrated hedge. Second, the portfolio estimates use historical prices and are not forecasts. A missing or unknown corporate verdict blocks the decision rather than passing incomplete evidence as normal.
 
 [Open `docs/decision-memo.md`. Search for `Proposed monitoring` to show the review schedule and triggers.]
 
-I propose reviewing the paper system at each month-end and within five business days after a trigger. Triggers include a changed verdict or material exposure, missing source evidence, an infeasible mandate, or a change of at least twenty percentage points in a sleeve across pre-specified comparable windows. These are proposed governance assumptions subject to committee approval, not established trading limits. A rerun alone would not authorize deployment.
+I propose reviewing the paper system at each month-end and within 5 business days after a trigger. Triggers include a changed verdict or material exposure, missing source evidence, an infeasible mandate, or a change of at least 20 percentage points in a sleeve across pre-specified comparable windows. These are proposed governance assumptions subject to committee approval, not established trading limits. A rerun alone would not authorize deployment.
 
 ## Committee ask
 

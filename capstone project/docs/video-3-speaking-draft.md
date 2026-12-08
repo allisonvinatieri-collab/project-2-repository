@@ -14,7 +14,7 @@ My recommendation is to keep the portfolio candidate for paper review only and n
 
 [Stay in the app. Scroll to `Cross-component integration` and show the NVIDIA verdicts and the base and effective BIL floors.]
 
-The app combines a corporate screen with a portfolio search. The current NVIDIA panel reports Buffett pass, Graham pass, and Burry fail under the documented classroom rules. A fail raises the default minimum BIL reserve from ten percent to thirty percent. This is a classroom decision rule that connects the corporate screen to the portfolio. My analysis shows how it affects the model, but it does not establish the thirty-percent floor as a calibrated hedge.
+The app combines a corporate screen with a portfolio search. The current NVIDIA panel reports Buffett pass, Graham pass, and Burry fail under the documented classroom rules. A fail raises the default minimum BIL reserve from ten percent to thirty percent. This classroom decision rule gives the committee a direct way to see how a corporate finding affects the portfolio's investment constraints.
 
 ## Current result and evidence
 
@@ -36,19 +36,19 @@ The equal-weight reference produces a three-point-one-five percent historical ne
 
 [Stay in the app. Scroll to `Compare the base and effective BIL floors`, expand it, and click `Run floor comparison`. Show the two rows. Then open `docs/reserve-sensitivity.md`, press Ctrl + F, and search for `9%` to show the separate hypothetical case in the table.]
 
-The higher minimum does not change the default candidate: both the ten-percent and thirty-percent floors select the same sixty-five–thirty-five mix. At a hypothetical nine-percent objective, the lower floor permits a twenty-percent BIL and eighty-percent VT candidate, while the thirty-percent floor leaves no feasible mix on the five-point grid. These outcomes illustrate a possible tradeoff between a reserve constraint and feasibility; neither proves the reserve is an effective hedge.
+The higher minimum does not change the default candidate: both the ten-percent and thirty-percent floors select the same sixty-five–thirty-five mix. At a hypothetical nine-percent objective, the lower floor permits a twenty-percent BIL and eighty-percent VT candidate, while the thirty-percent floor leaves no feasible mix on the five-point grid. These results give the committee a clear view of the tradeoff between the reserve constraint and feasibility under different objectives.
 
 ## Risks and conditions for reconsideration
 
 [Open `docs/decision-memo.md`. Press Ctrl + F and search for `Vanguard` to show the dated holdings example.]
 
-The main risk is that the system connects one company's screen to a broad portfolio without a calibrated risk budget. A dated Vanguard fact sheet listed NVIDIA at four-point-six percent of VT. Applying that dated weight to the thirty-five-percent VT sleeve gives an illustrative one-point-six-one percent indirect exposure, but holdings and dates change. That calculation is context, not a loss forecast or proof of protection.
+The corporate screen gives the committee a company-specific view alongside the diversified portfolio. A dated Vanguard fact sheet listed NVIDIA at four-point-six percent of VT. Applying that dated weight to the thirty-five-percent VT sleeve gives an illustrative one-point-six-one percent indirect exposure. Because holdings and dates change, this is exposure context rather than a forecast of loss.
 
 [Return to the app and scroll to `Illustrative portfolio stress`. Show the `Equity selloff` row and the in-sample rolling-window note below it.]
 
 Under a hypothetical thirty-percent decline in VT with BIL flat, the current candidate has an illustrative ten-point-five-percent decline. The app also shows other hypothetical shocks. These are assumed scenarios, not probability estimates or forecasts. A retrospective rolling-window illustration uses weights chosen on the full sample, so it has look-ahead and is not an out-of-sample backtest.
 
-Before reconsidering system approval, I would refresh and verify the company filings and holdings, audit the price source and adjustments, agree on the committee's objective and risk budget, and test a defensible portfolio-level rationale for the reserve rule. A missing or unknown corporate verdict blocks the decision rather than passing incomplete evidence as normal.
+The decision rests on two important boundaries. First, the thirty-percent reserve floor is a classroom assumption; the analysis shows its effects in the model but does not establish it as a calibrated hedge. Second, the portfolio estimates use historical prices and are not forecasts. A missing or unknown corporate verdict blocks the decision rather than passing incomplete evidence as normal.
 
 [Open `docs/decision-memo.md`. Search for `Proposed monitoring` to show the review schedule and triggers.]
 
@@ -58,6 +58,6 @@ I propose reviewing the paper system at each month-end and within five business 
 
 [Return to the running app and show `Two-part committee recommendation`. Keep your face visible for the final ask.]
 
-The system gives the committee a reproducible portfolio candidate, clear comparisons, and a direct view of how the corporate screen changes the investment constraint. The results support retaining the candidate for paper review while the committee establishes a risk budget and evaluates the reserve rule.
+The system gives the committee a reproducible portfolio candidate, clear comparisons, and a direct view of how the corporate screen changes the investment constraint. The baseline and sensitivity results support retaining the candidate for paper review while the committee establishes a risk budget and evaluates the reserve rule.
 
-My ask is to authorize the source verification, mandate development, and portfolio-level risk testing needed for a later decision. Until that work supports approval, I recommend no capital deployment and a defer decision for the system. Thank you.
+My ask is to authorize the mandate and portfolio-level risk work needed for a later decision. I recommend no capital deployment and a defer decision for the system until that work supports approval. Thank you.

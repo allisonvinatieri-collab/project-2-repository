@@ -10,7 +10,7 @@ OpenAI Codex assisted with my code, research, and documentation. Purdue GenAI St
 
 My capstone is a decision-support system for an investment committee. It combines a corporate-finance screen with an investment portfolio search. The committee needs two judgments: what action to take with the portfolio candidate, and whether the system is ready to support an actual investment decision.
 
-My recommendation is to keep the allocation for paper review and defer approving the system for decision use. The app produces calculations, but its experimental rule and data limitations still require attention.
+My recommendation is to use the allocation for paper review and defer approving the system for actual investment decisions. The system brings the corporate screen and portfolio analysis together, and my testing shows both how the connection affects the model and where its limits are. In particular, the reserve rule is a documented classroom assumption, and the portfolio estimates are based on historical data.
 
 ## How I built and changed the system
 

@@ -1,7 +1,7 @@
 Video 1 — Capstone: Building an Integrated Financial Analysis System and Checking AI
 Speaker: Allison Macie Vinatieri
 
-Of my capstone project.
+Hello and welcome to Video 1 of my capstone project.
 
 I want to start by saying OpenAI Codex assisted with my code, research, and documentation. Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and the decision. This project is for education and not investment advice.
 

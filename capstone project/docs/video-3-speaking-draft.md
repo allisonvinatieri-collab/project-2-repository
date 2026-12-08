@@ -14,7 +14,7 @@ My recommendation is to keep the portfolio candidate for paper review only and n
 
 [Stay in the app. Scroll to `Cross-component integration` and show the NVIDIA verdicts and the base and effective BIL floors.]
 
-The app combines a corporate screen with a portfolio search. The current NVIDIA panel reports Buffett pass, Graham pass, and Burry fail under the documented classroom rules. A fail raises the default minimum BIL reserve from ten percent to thirty percent. That is an experimental integration rule, not a validated hedge.
+The app combines a corporate screen with a portfolio search. The current NVIDIA panel reports Buffett pass, Graham pass, and Burry fail under the documented classroom rules. A fail raises the default minimum BIL reserve from ten percent to thirty percent. This is a classroom decision rule that connects the corporate screen to the portfolio. My analysis shows how it affects the model, but it does not establish the thirty-percent floor as a calibrated hedge.
 
 ## Current result and evidence
 

@@ -10,7 +10,7 @@ OpenAI Codex assisted with my code, research, and documentation. Purdue GenAI St
 
 My capstone is a decision-support system for an investment committee. It combines a corporate-finance screen with an investment portfolio search. The committee needs two judgments: what action to take with the portfolio candidate, and whether the system is ready to support an actual investment decision.
 
-My recommendation is to use the allocation for paper review and defer approving the system for actual investment decisions. The system brings the corporate screen and portfolio analysis together, and my testing shows both how the connection affects the model and where its limits are. In particular, the reserve rule is a documented classroom assumption, and the portfolio estimates are based on historical data.
+My recommendation is to use the allocation for paper review and defer approving the system for actual investment decisions. The system brings the corporate screen and portfolio analysis together, and my testing shows how that connection affects the model. The reserve rule is a documented classroom assumption, and the portfolio estimates are based on historical data.
 
 ## How I built and changed the system
 
@@ -20,11 +20,11 @@ I reused my investor-style corporate-screen work and portfolio-search work from 
 
 The investment component estimates returns, volatility, and correlations for BIL, IEF, LQD, and VT from a saved historical price sample. It searches long-only combinations in five-percentage-point increments. The default objective is a six-percent historical-return estimate, not a promise about the future.
 
-The connection is the reserve floor. If any corporate verdict is a fail, the experimental rule raises the default minimum BIL weight from ten percent to thirty percent. The app then runs the allocation search using that minimum. The thirty-percent floor is a design assumption; I have not established that it is a calibrated hedge for NVIDIA risk.
+The connection is the reserve floor. If any corporate verdict is a fail, the rule raises the default minimum BIL weight from ten percent to thirty percent. The app then runs the allocation search using that minimum. This makes the corporate finding an input to the investment analysis.
 
 [Show the floor comparison.]
 
-This comparison changed how I explain the result. With the default objective, both a ten-percent floor and a thirty-percent floor select sixty-five percent BIL and thirty-five percent VT. The minimum changed, but the selected allocation did not. The higher floor is not binding in this example. In a separate sensitivity with a hypothetical nine-percent objective, the lower floor produced a feasible candidate and the higher floor did not produce a feasible mix on this grid. The connection can therefore matter under another mandate, but that does not prove it is financially justified.
+This comparison shows when the connection matters. With the default objective, both a ten-percent floor and a thirty-percent floor select sixty-five percent BIL and thirty-five percent VT. The minimum changed, but the selected allocation did not. In a separate sensitivity with a hypothetical nine-percent objective, the lower floor produced a feasible candidate and the higher floor did not produce a feasible mix on the search grid. That gives the committee a clear view of how a constraint can affect feasibility under another mandate.
 
 ## AI contribution and a checked error
 
@@ -34,8 +34,10 @@ The AI challenge reviews corporate, portfolio, and decision evidence and propose
 
 In this recorded response, the model raised a valid general concern: the reserve rule is experimental and needs validation. But it also described the rule using the selected sixty-five-percent reserve weight and implied that the rule itself was a source of heightened corporate risk. I qualified the response. The thirty-percent minimum is different from the sixty-five-percent allocation selected by the search, and the corporate verdict determines the risk classification; the reserve rule does not itself create that classification.
 
-The guard passed the response's format and quotations, but that did not establish its interpretation. Codex helped explain this distinction before I recorded my disposition, and that assistance is disclosed in the validation record. I also use the floor comparison to check whether a change in the constraint changes the default result. The comparison supports the narrower finding that the default allocation stays the same; it does not establish protection or validate the floor.
+The guard passed the response's format and quotations, but that did not establish its interpretation. Codex helped explain this distinction before I recorded my disposition, and that assistance is disclosed in the validation record. I also use the floor comparison to check whether changing the constraint changes the default result. It shows that the default allocation stays the same.
 
 ## Closing
 
-My understanding changed from treating a higher reserve as automatically protective to treating the rule as an assumption that needs a portfolio-level rationale and appropriate testing. The current corporate data are reconstructed, historical price results are not forecasts, and the reserve rule is not calibrated. Those limitations are why I recommend further research and paper review while deferring decision use.
+This capstone brings corporate financial analysis and portfolio construction into one decision process. My testing shows when the reserve rule changes the model's constraints and when it affects feasibility. I also built an AI review step that requires me to evaluate the model's claims against the evidence.
+
+My understanding changed from treating a higher reserve as automatically protective to recognizing that the thirty-percent floor needs a portfolio-level rationale before it can be used as a calibrated hedge. The corporate screen is reconstructed, and historical returns are not forecasts. For this example, I recommend paper review while the committee establishes a risk budget and evaluates the reserve rule before approving the system for actual investment decisions.

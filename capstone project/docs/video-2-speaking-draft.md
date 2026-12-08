@@ -70,4 +70,6 @@ The challenge function sends the displayed evidence and asks the model to identi
 
 The app also includes hypothetical sleeve shocks and an in-sample rolling-window illustration. The shocks are assumed, not forecasts. The rolling result uses weights selected on the full sample and therefore has look-ahead; it is not an out-of-sample backtest.
 
-The system can reproduce the stated calculations and prevent some incomplete inputs, but it cannot establish that the experimental reserve rule is an appropriate hedge. That limitation is central to my decision to defer system use.
+This walkthrough shows how the system connects a corporate-screen result to a portfolio constraint, calculates and compares allocations, and checks both financial inputs and AI-generated output. The tests demonstrate that the system handles the specified inputs and stops when a corporate verdict is missing or unknown.
+
+For the current example, the analysis supports keeping the candidate for paper review. I recommend deferring approval for actual decision use until the committee establishes a risk budget and evaluates whether the reserve rule is appropriate for the portfolio.

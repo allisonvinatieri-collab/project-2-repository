@@ -92,6 +92,7 @@ assumptions, not committee-approved limits or trading instructions.
 | `docs/` | Required capstone evidence and video-planning files. |
 | `docs/course-requirements-and-inventory.md` | Course requirements, remaining work, and source-file inventory. |
 | `docs/video-recording-guide.md` | Recording outlines, demonstrations and post-recording checks. |
+| `docs/recording-workspace/00-start-here.md` | Numbered recording pages with links to each file in presentation order. |
 | `docs/pre-recording-audit.md` | Course-requirement review, verification and remaining instructor questions. |
 
 ## Data and known limitations

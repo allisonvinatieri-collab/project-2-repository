@@ -11,7 +11,7 @@ The current suite has 25 tests. A classmate ran the current app, saw the baselin
 
 Now we will move on to the capstone app. We are looking for main. The Streamlit entry point is the capstone app. It gathers the mandate controls, calls the integration engine, and displays the recommendation, allocation, scenarios, and AI review. Moving forward to capstone_engine.py, it controls the corporate risk classification, the BIL minimum, and the portfolio search.
 
-The active input is the reconstructed NVIDIA snapshot with the November 13th information cutoff. Its Buffett and Graham rules pass and its Burry rule fails. The annual-filing reconstruction and source limits are documented in the step-2-evidence-and-interface.md file. The original snapshot is retained separately and it has Buffett on watch.
+The active input is the reconstructed NVIDIA snapshot with the November 30th information cutoff. Its Buffett and Graham rules pass and its Burry rule fails. The annual-filing reconstruction and source limits are documented in the step-2-evidence-and-interface.md file. The original snapshot is retained separately and it has Buffett on watch.
 
 Now, if we go back to the capstone engine, the engine requires the three named verdicts to contain recognized values. If a verdict is missing or unknown, it raises an error rather than treating incomplete information as normal. The test named test_missing_or_unknown_corporate_verdict_blocks_decision exercises that shared-input failure. A false normal classification could otherwise affect the reserve requirement and committee interpretation.
 

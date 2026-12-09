@@ -11,11 +11,14 @@ from ai_evidence_review import evidence_for_review, build_review_prompt, generat
 from portfolio_stress import SCENARIOS, stress_portfolio
 from historical_stress import rolling_12_months
 from review_workflow import evidence_fingerprint, make_review_record
+from forward_sensitivity import run as forward_sensitivity
+from ai_scenario import build_scenario_prompt, validate_scenario, generate_scenario, make_scenario_record, LIMITS
 
 from capstone_engine import (
     BASE_RESERVE_FLOOR,
     DEFAULT_OBJECTIVE,
     allocation_search,
+    allocation_change_triggers_review,
     baseline_comparison,
     integrated_decision,
     load_corporate_snapshot,
@@ -113,8 +116,28 @@ def main() -> None:
         baseline_rows.append({"Portfolio": "Constrained candidate", **{name: f"{result['weights'][name]:.2%}" for name in ('BIL', 'IEF', 'LQD', 'VT')}, "Net historical return": f"{result['net_return']:.2%}", "Volatility": f"{result['volatility']:.2%}", "Return objective": "Pass", "BIL floor": "Pass"})
     st.dataframe(pd.DataFrame(baseline_rows), hide_index=True, width="stretch")
 
+    st.subheader("Forward-looking mandate check")
+    st.caption("A separate 10-year hypothetical case uses PGIM asset-class proxies, not forecasts for these funds. The historical result above is unchanged. This check applies to the fixed default mandate, not the sidebar inputs.")
+    if st.button("Run forward-looking check"):
+        outlook = forward_sensitivity()
+        st.write(f"Historical candidate: {outlook['candidate_proxy_arithmetic_net']:.2%} estimated annual proxy return after hypothetical all-in expenses, versus a 6.00% objective.")
+        if outlook["base_30_floor"] is None:
+            st.warning("No allocation meets the 6% target with a 30% BIL minimum under these forward-looking proxy assumptions and the five-point grid.")
+        else:
+            st.write("30% floor case:", outlook["base_30_floor"])
+        st.caption("Forecasts are uncertain; asset-class proxies differ from fund returns. Cash uses a geometric proxy. The separate downside test mixes marginal geometric forecast percentiles and is not a portfolio percentile. See docs/forward-mandate.md.")
+
     st.subheader("Decision-use conditions and reversal triggers")
     st.markdown("- Proposed classroom governance: review at each month-end and within five business days of an identified trigger; these are proposed, not committee-approved, deadlines.\n- Trigger review for missing or stale source evidence, a changed corporate verdict or material holdings exposure, a changed objective or cost, no feasible grid allocation, or a BIL floor breach.\n- A change of at least 20 percentage points in any sleeve across pre-specified comparable windows is a proposed review threshold, not an automatic trading rule.\n- Keep decision use deferred until sources, mandate and reserve-rule rationale are independently supported. A rerun does not authorize deployment.")
+
+    with st.expander("Check a proposed window-change trigger"):
+        st.caption("Compare two allocations from pre-specified comparable windows. This checks the proposed threshold only; it does not calculate or approve the allocations.")
+        previous_vt = st.number_input("Earlier VT weight (%)", 0.0, 100.0, 35.0, 1.0)
+        current_vt = st.number_input("Later VT weight (%)", 0.0, 100.0, 15.0, 1.0)
+        if allocation_change_triggers_review({"VT": previous_vt / 100}, {"VT": current_vt / 100}):
+            st.warning("VT change meets the proposed 20-percentage-point committee-review threshold.")
+        else:
+            st.info("VT change is below the proposed 20-percentage-point threshold. Review other sleeves and triggers separately.")
 
     st.subheader("AI cross-component challenge")
     st.caption("Request a possible contradiction or missing assumption for human review. The guard checks quoted evidence and format, not whether the concern is true. This review cannot approve capital deployment.")
@@ -123,7 +146,7 @@ def main() -> None:
     review_prompt = build_review_prompt(evidence)
     fingerprint = evidence_fingerprint(evidence)
     if st.session_state.get("review_fingerprint") != fingerprint:
-        for key in ("review_raw", "review_model", "review_source", "review_record", "manual_response", "manual_model", "review_reason"):
+        for key in ("review_raw", "review_model", "review_source", "review_record", "manual_response", "manual_model", "review_reason", "scenario_raw", "scenario_model", "scenario_source", "scenario_record", "scenario_manual_raw", "scenario_manual_model", "scenario_reason", "scenario_chosen", "scenario_disposition"):
             st.session_state.pop(key, None)
         st.session_state["review_fingerprint"] = fingerprint
     with st.expander("View exact challenge prompt and evidence"):
@@ -180,6 +203,68 @@ def main() -> None:
         st.download_button("Download review evidence", json.dumps(st.session_state["review_record"], indent=2, ensure_ascii=False), file_name="ai-review-evidence.json", mime="application/json")
     else:
         st.info("Committee review evidence is incomplete until an AI challenge passes its guard and you record your disposition and independent check. The calculation remains visible; decision use remains deferred.")
+
+    st.subheader("AI-proposed scenario for human review")
+    st.caption("The AI proposes one change to the historical search. You decide whether to accept, modify, or reject it; only an accepted or modified proposal runs the deterministic engine. This is not an investment order.")
+    scenario_inputs = {"objective": objective, "base_reserve_floor": base_floor, "annual_cost": annual_cost}
+    scenario_prompt = build_scenario_prompt(evidence)
+    with st.expander("View scenario prompt and evidence"):
+        st.code(scenario_prompt)
+    if st.button("Generate scenario proposal"):
+        for key in ("scenario_raw", "scenario_model", "scenario_source", "scenario_record", "scenario_chosen", "scenario_reason", "scenario_disposition"):
+            st.session_state.pop(key, None)
+        try:
+            raw, proposed, issues, model = generate_scenario(scenario_prompt, evidence, scenario_inputs, api_key=api_key or None)
+            if issues:
+                st.error("Scenario guard failed: " + " ".join(issues))
+                st.text(raw)
+            else:
+                st.session_state.update(scenario_raw=raw, scenario_model=model, scenario_source="api")
+                st.session_state.pop("scenario_record", None)
+                st.session_state.pop("scenario_chosen", None)
+        except (ValueError, RuntimeError) as exc:
+            st.error(str(exc))
+    with st.expander("Manual scenario fallback"):
+        st.caption("Use the exact scenario prompt in a permitted AI tool; paste the exact response and model. The same guard applies.")
+        manual_scenario_model = st.text_input("Scenario manual tool and model", key="scenario_manual_model")
+        manual_scenario_raw = st.text_area("Paste exact scenario response", key="scenario_manual_raw")
+        if st.button("Use manual scenario"):
+            for key in ("scenario_raw", "scenario_model", "scenario_source", "scenario_record", "scenario_chosen", "scenario_reason", "scenario_disposition"):
+                st.session_state.pop(key, None)
+            proposed, issues = validate_scenario(manual_scenario_raw, evidence, scenario_inputs)
+            if issues or not manual_scenario_model.strip():
+                st.error(" ".join(issues) if issues else "Enter the tool and model.")
+            else:
+                st.session_state.update(scenario_raw=manual_scenario_raw, scenario_model=manual_scenario_model, scenario_source="manual")
+                st.session_state.pop("scenario_record", None)
+                st.session_state.pop("scenario_chosen", None)
+    if st.session_state.get("scenario_raw"):
+        proposed, issues = validate_scenario(st.session_state["scenario_raw"], evidence, scenario_inputs)
+        if proposed:
+            st.warning("Proposal passed format, range, and quotation checks. Its rationale still requires independent review.")
+            st.json(proposed)
+            param = proposed["parameter"]
+            low, high = LIMITS[param]
+            with st.form("scenario_human_review"):
+                action = st.selectbox("Scenario disposition", ["Select", "accept", "modify", "reject"], key="scenario_disposition")
+                value = st.number_input("Modified value (decimal fraction)", min_value=low, max_value=high, value=float(proposed["proposed_value"]), step=0.005, format="%.4f", key="scenario_chosen")
+                reason = st.text_area("Scenario independent check and reasoning", key="scenario_reason")
+                submit = st.form_submit_button("Complete scenario review")
+            if submit:
+                try:
+                    st.session_state["scenario_record"] = make_scenario_record(snapshot, evidence, scenario_inputs, scenario_prompt, st.session_state["scenario_raw"], st.session_state["scenario_model"], st.session_state["scenario_source"], action, reason, value)
+                except ValueError as exc:
+                    st.session_state.pop("scenario_record", None)
+                    st.error(str(exc))
+    if st.session_state.get("scenario_record"):
+        record = st.session_state["scenario_record"]
+        if record["after"] is None:
+            st.info("Proposal rejected. No alternate scenario was run; the original decision remains deferred.")
+        else:
+            st.write("Before inputs and decision", {"inputs": record["before_inputs"], **record["before"]})
+            st.write("After inputs and decision", {"inputs": record["after_inputs"], **record["after"]})
+            st.caption("The historical scenario is hypothetical. The forward-looking mandate check is separate. Neither scenario authorizes deployment.")
+        st.download_button("Download scenario evidence", json.dumps(record, indent=2, ensure_ascii=False), file_name="ai-scenario-evidence.json", mime="application/json")
 
     st.subheader("AI-assisted committee explanation")
     st.caption("Optional: sends the displayed decision inputs to Purdue GenAI Studio. Review the meaning and every claim yourself; the guard cannot establish factual accuracy. No private client data should be sent.")

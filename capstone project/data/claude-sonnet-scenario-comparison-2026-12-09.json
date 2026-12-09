@@ -1,0 +1,17 @@
+{
+  "source": "Claude, user-reported",
+  "provider": "Anthropic, user-reported",
+  "model": "Sonnet 5.5 Medium, user-reported",
+  "reported_time": "2026-12-09 11:15 America/Indianapolis",
+  "prompt": "Propose one specific change to test a potential cross-component assumption. This is a hypothetical sensitivity test, not investment advice. Return ONLY JSON with exactly these keys: concern, corporate_quote, portfolio_quote, parameter, proposed_value, rationale. Quotes must be exact substrings of the corresponding evidence. Parameter must be exactly objective, base_reserve_floor, or annual_cost. proposed_value must be a JSON number expressed as a decimal fraction: objective 0 to 0.20, base_reserve_floor 0 to 1, annual_cost 0 to 0.05. Propose a value different from the current parameter. Do not claim the test proves a hedge.\nEvidence:\n{\n  \"corporate\": \"Company: NVIDIA Corporation (NVDA); snapshot version: v2-reconstructed; source: docs/step-2-evidence-and-interface.md; data/nvda_capex_tag_audit.json; as of: 2026-11-30; verdicts: {\\\"Buffett\\\": \\\"pass\\\", \\\"Burry\\\": \\\"fail\\\", \\\"Graham\\\": \\\"pass\\\"}; risk: heightened; limitation: Reconstructed from annual filing facts available by the cutoff; not the original historical run or current screening. The reserve rule is experimental and remains unvalidated.\",\n  \"portfolio\": \"Net objective: 0.06; additional annual cost: 0.0; price file SHA-256: 5b7b7047ff57435dd3b66e4d9f6111acbc7bf1bc1055888f181e17b768c2ae77; base BIL floor: 0.1; effective BIL floor: 0.3; result: {\\\"gross_return\\\": 0.061017255232323306, \\\"net_return\\\": 0.061017255232323306, \\\"reserve_weight\\\": 0.65, \\\"return\\\": 0.061017255232323306, \\\"volatility\\\": 0.052755908861791656, \\\"weights\\\": {\\\"BIL\\\": 0.65, \\\"IEF\\\": 0.0, \\\"LQD\\\": 0.0, \\\"VT\\\": 0.35}}\",\n  \"decision\": \"Action: Hold any allocation at pilot status and resolve the corporate fail before capital deployment. System decision: defer\"\n}",
+  "prompt_note": "User reports using the same prompt as the saved Purdue scenario record.",
+  "response_note": "Response supplied by user and stored as fields, not a provider export.",
+  "response": {
+    "concern": "The corporate evidence flags a Burry fail and heightened risk, yet the portfolio's effective BIL floor (0.3) is three times the base floor (0.1) and the realized reserve weight is 0.65. This assumes the corporate-to-portfolio escalation is calibrated, even though the reserve rule is experimental and unvalidated. If the 0.1 base floor is already too high or too low for a single fail among three verdicts, the result may reflect the uplift rule rather than real risk.",
+    "corporate_quote": "The reserve rule is experimental and remains unvalidated.",
+    "portfolio_quote": "base BIL floor: 0.1; effective BIL floor: 0.3",
+    "parameter": "base_reserve_floor",
+    "proposed_value": 0.2,
+    "rationale": "Hypothetical sensitivity test only, not investment advice. Raising the base floor from 0.1 to 0.2 shows how much the reserve weight and the net return (currently about 0.061 with volatility about 0.053) depend on the starting floor versus the corporate-fail escalation. If the allocation barely moves, the 0.65 reserve is driven by other constraints. If it moves materially, the escalation assumption is sensitive. This does not prove a hedge."
+  }
+}

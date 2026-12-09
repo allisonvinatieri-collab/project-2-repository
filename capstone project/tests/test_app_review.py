@@ -1,4 +1,4 @@
-import json
+﻿import json
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -30,6 +30,48 @@ class AppReviewTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(any("Both floors select the same allocation" in item.value for item in app.info))
 
+    def test_forward_check_reports_infeasibility(self):
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "capstone_app.py"), default_timeout=30).run()
+        next(button for button in app.button if button.label == "Run forward-looking check").click().run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("No allocation meets the 6% target" in item.value for item in app.warning))
+
+    def test_manual_scenario_requires_review_and_invalidates_on_change(self):
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "capstone_app.py"), default_timeout=30).run()
+        raw = json.dumps({"concern": "The hurdle may change feasibility.", "corporate_quote": "risk: heightened", "portfolio_quote": "effective BIL floor: 0.3", "parameter": "objective", "proposed_value": .09, "rationale": "Compare a higher hurdle."})
+        next(x for x in app.text_input if x.label == "Scenario manual tool and model").set_value("Manual test model")
+        next(x for x in app.text_area if x.label == "Paste exact scenario response").set_value(raw)
+        next(x for x in app.button if x.label == "Use manual scenario").click().run()
+        self.assertFalse(app.exception)
+        with self.assertRaises(KeyError):
+            app.session_state["scenario_record"]
+
+        next(x for x in app.selectbox if x.label == "Scenario disposition").select("accept")
+        next(x for x in app.text_area if x.label == "Scenario independent check and reasoning").set_value("Compared the objective with the mandate.")
+        next(x for x in app.button if x.label == "Complete scenario review").click().run()
+        self.assertFalse(app.exception)
+        self.assertIsNone(app.session_state["scenario_record"]["after"]["portfolio_result"])
+        next(x for x in app.number_input if x.label == "Net historical-return objective").set_value(.061).run()
+        self.assertFalse(app.exception)
+        with self.assertRaises(KeyError):
+            app.session_state["scenario_record"]
+
+    @patch('ai_explanation.requests.post')
+    def test_scenario_api_uses_key_and_does_not_export_it(self, post):
+        raw = json.dumps({"concern": "The hurdle may change feasibility.", "corporate_quote": "risk: heightened", "portfolio_quote": "effective BIL floor: 0.3", "parameter": "objective", "proposed_value": .09, "rationale": "Compare a higher hurdle."})
+        post.return_value = Mock(ok=True, json=lambda: {'choices': [{'message': {'content': raw}}]})
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'capstone_app.py'), default_timeout=30).run()
+        next(x for x in app.text_input if x.label == 'API key').set_value('private-scenario-key')
+        next(x for x in app.button if x.label == 'Generate scenario proposal').click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(post.call_args.kwargs['headers']['Authorization'], 'Bearer private-scenario-key')
+        next(x for x in app.selectbox if x.label == 'Scenario disposition').select('reject')
+        next(x for x in app.text_area if x.label == 'Scenario independent check and reasoning').set_value('The proposed hurdle is not justified.')
+        next(x for x in app.button if x.label == 'Complete scenario review').click().run()
+        self.assertFalse(app.exception)
+        self.assertIsNone(app.session_state['scenario_record']['after'])
+        self.assertNotIn('private-scenario-key', json.dumps(app.session_state['scenario_record']))
+
     def test_manual_review_can_be_saved_and_invalidates_on_input_change(self):
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "capstone_app.py"), default_timeout=30).run()
         self.assertFalse(app.exception)
@@ -45,7 +87,7 @@ class AppReviewTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(any("Human review recorded" in x.value for x in app.success))
         # Both objectives select the same allocation; the review must still reset.
-        app.number_input[0].set_value(0.061).run()
+        next(field for field in app.number_input if field.label == "Net historical-return objective").set_value(0.061).run()
         self.assertFalse(app.exception)
         self.assertFalse(any("Human review recorded" in x.value for x in app.success))
         self.assertTrue(any("review evidence is incomplete" in x.value for x in app.info))

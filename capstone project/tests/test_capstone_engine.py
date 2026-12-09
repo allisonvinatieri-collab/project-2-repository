@@ -8,6 +8,7 @@ from capstone_engine import (
     load_corporate_snapshot,
     reserve_floor_from_corporate_risk,
     baseline_comparison,
+    allocation_change_triggers_review,
 )
 
 
@@ -22,6 +23,41 @@ class CapstoneIntegrationTests(unittest.TestCase):
         without_cost = baseline_comparison(prices, .06, .30, 0)
         self.assertAlmostEqual(without_cost['Equal weight']['net_return'] - equal['net_return'], .005)
         self.assertAlmostEqual(sum(cases['Inverse volatility']['weights'].values()), 1.0)
+
+    def test_twenty_point_review_boundary(self):
+        self.assertTrue(allocation_change_triggers_review({"VT": .30}, {"VT": .10}))
+        self.assertFalse(allocation_change_triggers_review({"VT": .30}, {"VT": .1001}))
+        with self.assertRaises(ValueError):
+            allocation_change_triggers_review({"VT": .30}, {"BIL": .10})
+
+    def test_multiple_windows_and_review_trigger(self):
+        import pandas as pd
+        from window_sensitivity import window_results
+        prices = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "price_refresh" / "monthly_adjusted_prices.csv")
+        results = window_results(prices)
+        self.assertEqual(set(results), {24, 36, 48, 60})
+        self.assertEqual(results[60]["weights"]["VT"], .35)
+        self.assertEqual(results[36]["weights"]["VT"], .15)
+        self.assertTrue(allocation_change_triggers_review(results[60]["weights"], results[36]["weights"]))
+        self.assertFalse(allocation_change_triggers_review(results[60]["weights"], results[24]["weights"]))
+
+    def test_no_feasible_mix_blocks_allocation(self):
+        decision = integrated_decision(load_corporate_snapshot(), objective=0.50)
+        self.assertIsNone(decision["portfolio_result"])
+        self.assertEqual(decision["system_recommendation"], "defer")
+        self.assertIn("no mix", decision["action_recommendation"])
+
+    def test_reported_return_matches_independent_price_arithmetic(self):
+        import csv
+        prices = Path(__file__).resolve().parents[1] / "data" / "price_refresh" / "monthly_adjusted_prices.csv"
+        with prices.open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        result = integrated_decision(load_corporate_snapshot())["portfolio_result"]
+        total = 0.0
+        for ticker, weight in result["weights"].items():
+            monthly = [float(b[ticker]) / float(a[ticker]) - 1 for a, b in zip(rows, rows[1:])]
+            total += weight * sum(monthly) / len(monthly) * 12
+        self.assertAlmostEqual(result["net_return"], total, places=12)
 
     def test_corporate_fail_changes_shared_investment_input(self):
         snapshot = load_corporate_snapshot()

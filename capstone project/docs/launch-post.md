@@ -16,6 +16,10 @@ The investment component reuses a portfolio search across BIL, IEF, LQD and VT. 
 
 The connection between the two is deliberately visible. If the corporate panel contains a fail, an experimental rule raises the minimum BIL reserve floor from a default 10% to 30%. The portfolio search then applies that constraint. That rule lets me trace a corporate signal into an investment input. It is also a choice that needs support: a company-specific screen does not automatically tell us how much of a diversified portfolio belongs in Treasury bills.
 
+## A forward-looking challenge
+
+I also constructed a fictional ten-year endowment case with a 4% initial distribution rate, a 2% nominal capital-growth goal and a 10% initial Treasury-bill reserve. Under dated PGIM asset-class proxies and an assumed 0.20% total annual expense, the historical candidate estimates to 4.36% average annual return, and no allocation meets the 6% hurdle with the 30% reserve floor. These are imperfect asset-class proxies, not fund-specific compound-return forecasts. A lower-floor case clears the hurdle narrowly but has high corporate-credit concentration. These findings strengthen my recommendation to defer capital deployment; the full assumptions and checks are in `forward-mandate.md`.
+
 ## What the current example shows
 
 The reconstructed NVIDIA snapshot, with an information cutoff of November 30, 2026, reports Buffett pass, Graham pass and Burry fail. One reason for the Burry-rule failure is that NVIDIA's fiscal 2026 operating cash flow was below net income. That is a finding about the screen's specified condition, not proof that the company is in financial distress.

@@ -19,6 +19,10 @@ whether to approve, revise, defer, or reject this system for decision use.
 The system defaults to **defer decision use** until the outstanding capstone
 evidence in `docs/validation-and-ai-use.md` is completed.
 
+The classroom mandate uses a one-year measurement horizon and a 6% annualized historical-return threshold, with a 10% minimum BIL floor that rises to 30% when a corporate screen fails. The 6% and 10% figures are inherited illustrative inputs; their original selection was not documented and neither is calibrated to a client's liabilities or liquidity needs. The measurement horizon is not an approved investment holding period. The committee must approve the horizon, target, liquidity requirements and risk budget before deployment; see the decision memo.
+
+A separate fictional ten-year endowment mandate now gives the 6% hurdle and 10% starting floor an explicit prospective rationale. Under dated PGIM forward-looking asset-class proxies, the historical candidate estimates to 4.36% after assumed expenses and no allocation reaches 6% with a 30% floor. These are approximate scenario results, not validated investor inputs or compound-return forecasts. See `docs/forward-mandate.md`; the app keeps the historical calculation and forward check distinct.
+
 ## Run locally
 
 From this folder, using Python 3.14.7 (the version used in the recorded Windows cold run):
@@ -28,8 +32,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python window_sensitivity.py
+python forward_sensitivity.py
 streamlit run capstone_app.py
 ```
+
+On macOS or Linux, use `python3 -m venv .venv`, then `source .venv/bin/activate`; install and run with the same pip, unittest and Streamlit commands above.
 
 The financial calculations run without an API key. To use either AI feature,
 create a key in Purdue GenAI Studio under Settings > Account > API Keys. Start
@@ -78,6 +86,7 @@ assumptions, not committee-approved limits or trading instructions.
 | `capstone_engine.py` | Cross-component rule and portfolio search. |
 | `ai_explanation.py` | Purdue API request, prompt, and limited output guard. |
 | `ai_evidence_review.py` | AI cross-component challenge and exact-quote/format guard. |
+| `ai_scenario.py` | Bounded AI-proposed input change, human disposition, deterministic rerun and evidence export. |
 | `Lab_15_portfolio.py`, `lab_14_portfolio.py`, `Lab_15_prices.csv` | Reused investment engine, calculation dependency and preserved original price sample. |
 | `refresh_prices.py`, `data/price_refresh/` | Refreshed complete-month-period sample, raw Yahoo responses and retrieval metadata. |
 | `Lab_19_panel_workbook.md` | Copied corporate screen evidence. |
@@ -85,14 +94,23 @@ assumptions, not committee-approved limits or trading instructions.
 | `data/corporate_snapshot_v2.json` | Active reconstructed snapshot using date-bounded tag audit. |
 | `screen_reconciliation.py`, `data/nvda_capex_tag_audit.json` | Reproducible Buffett reconstruction and SEC tag evidence. |
 | `reserve_sensitivity.py`, `docs/reserve-sensitivity.md` | Reproducible post-hoc reserve and mandate comparisons; not the locked test. |
+| `forward_sensitivity.py`, `docs/forward-mandate.md` | Hypothetical endowment mandate and dated forward-return scenario. |
+| `window_sensitivity.py` | Reproduce the overlapping 24-, 36-, 48- and 60-month searches and review trigger. |
 | `portfolio_stress.py`, `historical_stress.py`, `docs/portfolio-stress.md` | Hypothetical sleeve shocks and a clearly labeled in-sample rolling-window illustration. |
 | `review_workflow.py` | Input-bound AI challenge, human disposition and evidence export. |
-| `data/locked-changed-input-record.md` | Fill in before the required AI-off run and commit. |
+| `docs/validation-and-ai-use.md` | Main first-person Locked Changed-Input Record and validation evidence. |
+| `data/locked-changed-input-record.md` | Original historical record, preserved for traceability. |
 | `tests/test_capstone_engine.py` | Cross-component and reproducibility tests. |
 | `docs/` | Required capstone evidence and video-planning files. |
 | `docs/course-requirements-and-inventory.md` | Course requirements, remaining work, and source-file inventory. |
-| `docs/video-recording-guide.md` | Recording outlines, demonstrations and post-recording checks. |
+| `docs/transcript-video-1.txt`, `docs/transcript-video-2.txt`, `docs/transcript-video-3.txt` | Transcripts for the recorded videos. |
 | `docs/pre-recording-audit.md` | Course-requirement review, verification and remaining instructor questions. |
+
+## AI-proposed sensitivity scenario
+
+In the app, open **AI-proposed scenario for human review** and inspect the exact prompt and evidence. Generate a proposal or use the manual fallback with an identified tool and the exact response. The guard accepts only one supported parameter (objective, base BIL floor, or annual cost), a changed finite value within the displayed range, and exact quotations from both evidence fields. A passing guard does not prove that the concern or value is financially sound.
+
+Select accept, modify, or reject and enter your independent reasoning. Accept or modify runs the deterministic historical engine with the approved input and shows the before and after inputs, allocations and actions, including no feasible mix. Reject records the disposition without an alternate run. Download the evidence record; it contains the exact prompt, response, model, inputs, disposition and results but no API key. Changing financial inputs invalidates the review. The original result, forward-looking case and deferred decision remain distinct. This feature is designed to make an AI-generated scenario material to the analysis; instructor acceptance of the course's load-bearing requirement remains unconfirmed. No live scenario output or human review is claimed until actually generated and saved.
 
 ## Data and known limitations
 
@@ -106,9 +124,9 @@ LQD and VT, retrieved December 4, 2026, with the current month excluded. Raw
 provider responses and limitations are documented in `docs/price-data-card.md`.
 Historical estimates are not forecasts.
 
-The student supplied a GenAI Studio prompt, displayed model and response;
+I supplied a GenAI Studio prompt, displayed model and response;
 these and a preliminary challenge are preserved in `docs/validation-and-ai-use.md`.
-The record also includes the student's reported time and explanation; the
+The record also includes my reported time and explanation; the
 protective effect of the reserve rule still needs independent validation.
 
 The **AI cross-component challenge** asks for a potential contradiction or
@@ -118,7 +136,7 @@ guard-passing challenge, your accept/qualify/reject disposition and your own
 independent check; download the record to preserve it. Changing the financial
 inputs invalidates the session's prior review. The guard checks response format
 and exact quotations, not the truth of the concern. The current-input live
-response and Allison's qualified disposition are preserved in
+response and my qualified disposition are preserved in
 `data/ai-review-evidence-2026-12-04.json` and `docs/validation-and-ai-use.md`.
 
 If the API fails, the course brief permits a manual protocol: copy the exact
@@ -127,6 +145,4 @@ date, exact prompt and pasted response, and independently validate its claims
 and source quotations. Record the failure, checks and your disposition in the
 validation record. The manual result remains unverified until reviewed.
 
-Before submission, resolve the instructor questions in the final checklist,
-record and link the videos, replace transcript placeholders with corrected
-transcripts, and reconcile the final submission package.
+The recorded videos and supplied transcripts are indexed in `docs/brightspace-manifest.md`. Verify their content and accessibility against the final submission version.

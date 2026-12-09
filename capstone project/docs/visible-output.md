@@ -1,6 +1,6 @@
 # Visible executed output — classroom prototype
 
-**AI announcement:** Purdue GenAI Studio and OpenAI Codex assisted with explanations, code and documentation; the student owns the analysis and decision. **Education, not investment advice.**
+**AI announcement:** Purdue GenAI Studio and OpenAI Codex assisted with explanations, code and documentation; I own the analysis and decision. **Education, not investment advice.**
 
 Executed December 4, 2026 from the capstone folder using Python and `capstone_engine.integrated_decision` with the default inputs. This is an executed engine result, not a screenshot. The current app displays the same calculation; follow the README to reproduce it.
 
@@ -30,3 +30,5 @@ Estimated annualized historical net return: **6.10%**. Estimated annualized vola
 **Historical illustration:** the worst rolling 12-month return was −5.37% across 49 windows, using current weights retrospectively, monthly rebalancing and no costs. Because those weights were selected on the full sample, this is in-sample and has look-ahead; it is not an out-of-sample backtest.
 
 The corporate input is a reconstructed controlled snapshot, not a current screen. The 30% floor is an unvalidated classroom assumption, nonbinding in this default case and not established as a hedge. Historical estimates are not forecasts. See `step-2-evidence-and-interface.md`, `reserve-sensitivity.md` and `validation-and-ai-use.md` for source boundaries, tests and limitations.
+
+**Forward-looking check, executed December 9:** With the fixed hypothetical ten-year mandate and dated PGIM asset-class proxies in `forward-mandate.md`, the historical candidate has a 4.36% estimated average annual return after a hypothetical 0.20% total annual cost; the 30% floor case is infeasible at 6%. With a 10% floor, the case selects 10% BIL / 15% IEF / 70% LQD / 5% VT, with 6.01% estimated return and 8.59% historical-covariance volatility. This is a separate approximate scenario; it is not the December 4 historical run or an approved allocation. Reproduce with `python forward_sensitivity.py`.

@@ -1,22 +1,77 @@
-Video 1 — Capstone: Building an Integrated Financial Analysis System and Checking AI
-Speaker: Allison Macie Vinatieri
+VIDEO 1 - TRANSCRIPT: BUILDING THE CAPSTONE SYSTEM AND CHECKING AI Speaker:
+Allison Macie Vinatieri Duration reported: 5:01 Transcript based on the
+supplied text; audio and captions have not been independently checked.
 
-Hello and welcome to Video 1 of my capstone project.
+The Capstone Project.
 
-I want to start by saying OpenAI Codex assisted with my code, research, and documentation. Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and the decision. This project is for education and not investment advice.
+I just want to preface that OpenAI Codex assisted with my code, research, and
+documentation. Purdue GenAI Studio generated explanations and an evidence
+challenge. I own the analysis and the decision. This project is for education
+only and not investment advice.
 
-My capstone is a decision-support system for an investment committee. It combines a corporate-finance screen with an investment portfolio search. The committee needs two judgments: what action to take with the portfolio candidate and whether the system is ready to support an actual investment decision. My recommendation is to use the allocation for paper review and defer approving the system for actual investment decisions.
+My capstone is a decision-support system for an investment committee. It
+combines a corporate finance screen with the portfolio search. The committee
+must decide what to do with the portfolio candidate and whether to approve the
+system for decision use. I recommend paper review only and deferring capital
+deployment and system approval. I reused my earlier corporate screen and
+portfolio search work. The NVIDIA screen applies documented classroom rules
+associated with Buffett, Graham, and Burry.
 
-The system brings a corporate screen and portfolio analysis together, and my test shows how that connection affects the model. The reserve rule is a documented classroom assumption, and the portfolio estimates are based on historical data. So I reused my investor-style corporate screening work and portfolio search from earlier coursework.
+These are coded rules, not predictions of what those investors would decide.
+If any screen fails, the system raises the minimum BIL reserve from a base of
+10% to 30% before running the portfolio search. That rule is experimental and
+it's not a validated hedge.
 
-The corporate component checks NVIDIA against specific classroom rules associated with Buffett, Graham, and Burry. These are coded screening rules and they do not predict what those investors would personally decide. The investment component estimates returns, volatility, and correlations for BIL, IEF, LQD, and VT from a saved historical price sample. It searches long-only combinations in five-percentage-point increments. The default objective is a 6% historical-return estimate, not a promise about the future. The connection is the reserve floor. If any corporate verdict is a fail, the rule raises the default minimum BIL weight from 10% to 30%. The app then runs the allocation search using the minimum. This makes the corporate finding an input to the investment analysis.
+With the 6%?with the 6% historical return hurdle, the reconstructed panel
+leads to 65% BIL and 35% VT. Estimated historical return is 6.10% and
+volatility is 5.28%. These are not forecasts.
 
-Now, moving forward, the comparison shows when the connection matters. With the default objective, both the 10% floor and the 30% floor select 65% BIL and 35% VT. The minimum changed, but the selected allocation did not. In a separate sensitivity with the hypothetical 9% objective, the lower floor produced a feasible candidate and the higher floor did not produce a feasible mix on the search grid. That gives the committee a clear view of how a constraint can affect feasibility under another mandate.
+Both reserve floors select the same allocation under the default historical
+input, so the higher floor is not binding in that case. At a 9% historical
+hurdle, the 10% floor permits a mix, while the 30% floor leaves no feasible
+mix. Neither result proves protection. My thinking changed during this
+project. I initially treated a higher reserve as automatically protective.
 
-The AI challenge reviews corporate, portfolio, and decision evidence and proposes a possible contradiction or unsupported assumption. The app checks that the response has the requested structure and includes exact quotations from the corporate and portfolio evidence. I must then choose a disposition and enter reasoning before downloading the review record. If inputs change, the app invalidates the prior session review.
+Comparing the floors helped me see that a minimum can be non-binding, can
+change feasibility in another case, and needs a portfolio-level rationale
+before I can call it a hedge.
 
-In this recorded response, the model raised a valid general concern: the reserve rule is experimental and needs validation. But it also described the rule using the selected 65% reserve weight, and it implied that the rule itself was a source of heightened corporate risk. I qualified the response. The 30% minimum is different from the 65% allocation selected by the search, and the corporate verdict determines the risk classification. The reserve rule does not itself create that classification. The guard passed the response's format and quotations, but that did not establish its interpretation. Codex helped explain the distinction before I recorded my disposition, and that assistance is disclosed in the validation record. I also use the floor comparison to check whether changing the constraint changes the default result. It shows that the default allocation stays the same.
+I created a fictional 10-year, $10 million endowment. Its initial 4%
+distribution rate and 2% nominal growth goal gives a simple 6% hurdle. At $1
+billion?excuse me, $1 million?BIL reserve covers 2.5 years of initial
+distributions. This is hypothetical and not a real mandate or a spending
+simulation.
 
-This capstone brings corporate financial analysis and portfolio construction into one decision process. My testing shows when the reserve rule changes the model's constraints and when it affects feasibility. I also built an AI review step that requires me to evaluate the model's claims against the evidence. My understanding changed from treating a higher reserve as automatically protective to recognizing that the 30% floor needs a portfolio-level rationale before it can be used as a calibrated hedge. The corporate screen is reconstructed and the historical returns are not forecasts.
+Using dated PGIM asset-class assumptions as imperfect fund proxies, the
+historical candidate has an estimated average annual proxy return of about
+4.36% after a hypothetical total cost of 0.20%. No allocation on the model's
+grid reaches 6% with a 30% BIL floor.
 
-For this example, I recommend paper review while the committee establishes a risk budget and evaluates the reserve rule before approving the system for an actual investment decision. Thank you.
+These inputs are uncertain and use a geometric cash proxy alongside arithmetic
+returns for the other sleeves and do not predict a compound portfolio return.
+
+Now moving forward.
+
+One Purdue AI challenge raised a reasonable concern that the reserve rule
+needs evidence, but it also conflated the 30% minimum with a 65% selected
+weight and implied that the rule caused the corporate risk classification. I
+qualified that response. The corporate verdict determines the risk
+classification, and the floor and the selected weight are different. Codex
+helped explain those distinctions before my disposition as disclosed in the
+validation record. The guard checks response format and exact quotations. It
+does not establish that the reasoning is correct.
+
+I also added an AI-proposed scenario. The AI proposes one bounded change to
+the historical return hurdle, base reserve floor, or annual cost. I inspect
+the quoted evidence and choose to accept, modify, or reject the proposal with
+my reasoning. If I accept or modify it, the deterministic engine reruns the
+historical model and shows the before and after results.
+
+If I reject it, no alternative run is performed. The guard checks the
+structure and bounds, not whether the proposed assumption is financially
+appropriate. This is a sensitivity exercise and does not authorize a trade.
+
+The historical and forward-looking results lead me to the same action: retain
+the candidate for paper review and defer capital deployment while the
+committee develops the mandate, checks the sources, and evaluates the reserve
+rule. Thank you.

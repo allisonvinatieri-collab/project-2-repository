@@ -1,0 +1,63 @@
+{
+  "timestamp_utc": "2026-12-09T16:02:30.164602+00:00",
+  "source": "api",
+  "model_reported": "gpt-oss:120b",
+  "evidence_sha256": "49a6225fbadf04dfb55f83350a4ff756a2d5def4c410c0382ba271789d801ba7",
+  "evidence": {
+    "corporate": "Company: NVIDIA Corporation (NVDA); snapshot version: v2-reconstructed; source: docs/step-2-evidence-and-interface.md; data/nvda_capex_tag_audit.json; as of: 2026-11-30; verdicts: {\"Buffett\": \"pass\", \"Burry\": \"fail\", \"Graham\": \"pass\"}; risk: heightened; limitation: Reconstructed from annual filing facts available by the cutoff; not the original historical run or current screening. The reserve rule is experimental and remains unvalidated.",
+    "portfolio": "Net objective: 0.06; additional annual cost: 0.0; price file SHA-256: 5b7b7047ff57435dd3b66e4d9f6111acbc7bf1bc1055888f181e17b768c2ae77; base BIL floor: 0.1; effective BIL floor: 0.3; result: {\"gross_return\": 0.061017255232323306, \"net_return\": 0.061017255232323306, \"reserve_weight\": 0.65, \"return\": 0.061017255232323306, \"volatility\": 0.052755908861791656, \"weights\": {\"BIL\": 0.65, \"IEF\": 0.0, \"LQD\": 0.0, \"VT\": 0.35}}",
+    "decision": "Action: Hold any allocation at pilot status and resolve the corporate fail before capital deployment. System decision: defer"
+  },
+  "prompt": "Propose one specific change to test a potential cross-component assumption. This is a hypothetical sensitivity test, not investment advice. Return ONLY JSON with exactly these keys: concern, corporate_quote, portfolio_quote, parameter, proposed_value, rationale. Quotes must be exact substrings of the corresponding evidence. Parameter must be exactly objective, base_reserve_floor, or annual_cost. proposed_value must be a JSON number expressed as a decimal fraction: objective 0 to 0.20, base_reserve_floor 0 to 1, annual_cost 0 to 0.05. Propose a value different from the current parameter. Do not claim the test proves a hedge.\nEvidence:\n{\n  \"corporate\": \"Company: NVIDIA Corporation (NVDA); snapshot version: v2-reconstructed; source: docs/step-2-evidence-and-interface.md; data/nvda_capex_tag_audit.json; as of: 2026-11-30; verdicts: {\\\"Buffett\\\": \\\"pass\\\", \\\"Burry\\\": \\\"fail\\\", \\\"Graham\\\": \\\"pass\\\"}; risk: heightened; limitation: Reconstructed from annual filing facts available by the cutoff; not the original historical run or current screening. The reserve rule is experimental and remains unvalidated.\",\n  \"portfolio\": \"Net objective: 0.06; additional annual cost: 0.0; price file SHA-256: 5b7b7047ff57435dd3b66e4d9f6111acbc7bf1bc1055888f181e17b768c2ae77; base BIL floor: 0.1; effective BIL floor: 0.3; result: {\\\"gross_return\\\": 0.061017255232323306, \\\"net_return\\\": 0.061017255232323306, \\\"reserve_weight\\\": 0.65, \\\"return\\\": 0.061017255232323306, \\\"volatility\\\": 0.052755908861791656, \\\"weights\\\": {\\\"BIL\\\": 0.65, \\\"IEF\\\": 0.0, \\\"LQD\\\": 0.0, \\\"VT\\\": 0.35}}\",\n  \"decision\": \"Action: Hold any allocation at pilot status and resolve the corporate fail before capital deployment. System decision: defer\"\n}",
+  "raw_response": "{\n  \"concern\": \"Cross-component assumption that the experimental reserve rule's floor aligns with portfolio base reserve floor\",\n  \"corporate_quote\": \"The reserve rule is experimental and remains unvalidated.\",\n  \"portfolio_quote\": \"base BIL floor: 0.1\",\n  \"parameter\": \"base_reserve_floor\",\n  \"proposed_value\": 0.2,\n  \"rationale\": \"Increasing the base reserve floor from 0.1 to 0.2 tests whether the unvalidated, experimental reserve rule in the corporate component materially affects portfolio outcomes when the floor is tightened, exposing sensitivity to the cross‑component interaction.\"\n}",
+  "proposal": {
+    "concern": "Cross-component assumption that the experimental reserve rule's floor aligns with portfolio base reserve floor",
+    "corporate_quote": "The reserve rule is experimental and remains unvalidated.",
+    "portfolio_quote": "base BIL floor: 0.1",
+    "parameter": "base_reserve_floor",
+    "proposed_value": 0.2,
+    "rationale": "Increasing the base reserve floor from 0.1 to 0.2 tests whether the unvalidated, experimental reserve rule in the corporate component materially affects portfolio outcomes when the floor is tightened, exposing sensitivity to the cross‑component interaction."
+  },
+  "guard": "structure, range, changed value and exact quotes only; meaning requires human review",
+  "disposition": "modify",
+  "human_reason": "The proposal identifies a valid concern: the reserve rule has not been validated. However, increasing the base BIL floor from 10% to 20% leaves the effective floor at 30% because the corporate screen has a fail. I chose 75% to test a change that raises the effective floor. This tests model feasibility; it does not show that the reserve protects the portfolio.",
+  "before_inputs": {
+    "objective": 0.06,
+    "base_reserve_floor": 0.1,
+    "annual_cost": 0.0
+  },
+  "after_inputs": {
+    "objective": 0.06,
+    "base_reserve_floor": 0.75,
+    "annual_cost": 0.0
+  },
+  "before": {
+    "corporate_risk": "heightened",
+    "base_reserve_floor": 0.1,
+    "effective_reserve_floor": 0.3,
+    "portfolio_result": {
+      "weights": {
+        "BIL": 0.65,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "VT": 0.35
+      },
+      "return": 0.061017255232323306,
+      "volatility": 0.052755908861791656,
+      "reserve_weight": 0.65,
+      "gross_return": 0.061017255232323306,
+      "net_return": 0.061017255232323306
+    },
+    "action_recommendation": "Hold any allocation at pilot status and resolve the corporate fail before capital deployment.",
+    "system_recommendation": "defer"
+  },
+  "after": {
+    "corporate_risk": "heightened",
+    "base_reserve_floor": 0.75,
+    "effective_reserve_floor": 0.75,
+    "portfolio_result": null,
+    "action_recommendation": "Do not authorize an allocation; no mix meets the integrated mandate.",
+    "system_recommendation": "defer"
+  },
+  "limitation": "Hypothetical historical sensitivity only; no authorization for capital deployment."
+}

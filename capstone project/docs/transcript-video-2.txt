@@ -1,36 +1,140 @@
-Video 2 — Capstone technical walkthrough
-Speaker: Allison Macie Vinatieri
+VIDEO 2 - TRANSCRIPT: TECHNICAL WALKTHROUGH AND VALIDATION OF MY FINANCIAL
+ANALYSIS SYSTEM Speaker: Allison Macie Vinatieri Duration reported: 8:49 Based
+on the transcript supplied by Allison. Audio and captions have not been
+independently checked; bracketed text identifies a passage needing an audio
+check.
 
-Hello and welcome back to Video 2 of my capstone project.
+[Beginning supplied as:] Two of my capstone project.
 
-I want to start off by saying OpenAI Codex assisted with code, research, and documentation. Purdue GenAI Studio generated explanations and an evidence challenge. I own the analysis and the decision, and this project is for education and not investment advice. I will explain the data flow, the financial logic, the AI guard, and the tests that support the app.
+Okay, so I want to start off by saying OpenAI Codex assisted with my code,
+research, and documentation. Purdue GenAI Studio generated explanations and an
+evidence challenge. I own the analysis and the decision. This project is for
+education and not investment advice. I will walk through the architecture, the
+historical calculation, the forward-looking scenario, and the checks that
+support the recommendation.
 
-The README contains the setup instructions and repository map. A new user creates a Python environment, installs the requirements, runs the unit tests, and starts Streamlit. The financial calculations do not require an API key. For the AI features, a user can enter their own Purdue GenAI Studio key in the masked sidebar field on a trusted server. I will not display the key. So here is the code needed, and I will copy and paste it and run it in the new terminal.
+The README shows how to create a Python environment, install dependencies, run
+the tests, and start the app. Financial calculations do not need an API key.
+The optional Purdue AI features use a masked key field on a trusted server. I
+will keep the key off screen. So now I'm going to copy and paste this into my
+terminal and open my app.
 
-The current suite has 25 tests. A classmate ran the current app, saw the baseline table and floor comparison, and tested the AI features with their own key.
+As you can see, we ran 37 tests. And here is my app.
 
-Now we will move on to the capstone app. We are looking for main. The Streamlit entry point is the capstone app. It gathers the mandate controls, calls the integration engine, and displays the recommendation, allocation, scenarios, and AI review. Moving forward to capstone_engine.py, it controls the corporate risk classification, the BIL minimum, and the portfolio search.
+So the test suite checks the integration rule, missing verdicts, no feasible
+mix, price response hashes, the return calculation, window comparisons, the
+20-percentage-point review boundary, forward scenario feasibility, and AI
+review handling. One test independently calculates the weighted return from
+the saved prices, and another checks that an infeasible mandate produces no
+allocation and a deferred decision. The test count and results shown here are
+from this run.
 
-The active input is the reconstructed NVIDIA snapshot with the November 30th information cutoff. Its Buffett and Graham rules pass and its Burry rule fails. The annual-filing reconstruction and source limits are documented in the step-2-evidence-and-interface.md file. The original snapshot is retained separately and it has Buffett on watch.
+Now moving on.
 
-Now, if we go back to the capstone engine, the engine requires the three named verdicts to contain recognized values. If a verdict is missing or unknown, it raises an error rather than treating incomplete information as normal. The test named test_missing_or_unknown_corporate_verdict_blocks_decision exercises that shared-input failure. A false normal classification could otherwise affect the reserve requirement and committee interpretation.
+The Streamlit app collects the historical mandate inputs, calls the
+integration engine, and displays the result. The corporate snapshot has a
+November 30, 2026 cutoff. It is a reconstruction: Buffett and Graham pass and
+Burry fails.
 
-Now moving back to the capstone engine, the default base BIL minimum is 10%. If the corporate panel contains a fail, the function uses the greater of the base floor and 30%. It passes that minimum, the return objective, and the additional-cost assumption to the investment search.
+The original snapshot is retained separately. If a required verdict is missing
+or unknown, the engine raises an error rather than treating the information as
+a pass. A fail sets the effective BIL minimum to at least 30%. The portfolio
+engine estimates returns and covariance from the saved monthly prices. It
+annualizes the arithmetic mean monthly return by multiplying by 12 and monthly
+volatility by the square root of 12.
 
-The portfolio code estimates each sleeve's historical return and volatility and its correlations from the saved monthly adjusted prices. It then searches long-only weights in five-percentage-point steps and selects the lowest-volatility feasible mix on that grid. The default uses a 6% annualized historical net-return objective and zero additional annual cost.
+It searches long-only allocation in 5-percentage-point steps for the lowest
+historical volatility that meets the return hurdle and BIL floor. For the default historical case, the result is 65% BIL
+and 35% VT with 6.10% estimated return and 5.28% volatility.
 
-The result is 65% BIL, 35% VT, a 6.1% historical net-return estimate, and 5.28% volatility. Those are historical estimates, not forecasts. The snapshot is reconstructed. The price labels identify monthly periods, and vendor adjustments may not be strictly point-in-time.
+Now moving forward.
 
-If we switch back to the running app and down to the portfolio baselines: for context, equal weight and inverse volatility use the same sample and cost assumption. Equal weight has a 3.15% historical net return and fails both the default objective and BIL minimum. Inverse volatility has a 3.49% return and meets the BIL minimum but misses the return objective. These are unconstrained references that are not rounded to the candidate's five-point grid. These comparisons explain the model tradeoff, not which portfolio will perform best in the future.
+The active price sample was retrieved in December and ends with November 2026.
+The provider responses, retrieval metadata, and hashes are saved. The
+month-end dates in the CSV are period labels, not independently verified
+trading dates. The original Project 2 file had a partial October observation
+and did not preserve its original response or request time. The new sample
+replaces it for the active capstone calculations, while the original remains
+historical evidence. Now moving back to the app.
 
-The most consequential design is the link between an individual company screen and a diversified portfolio's BIL minimum. The app shows the same 65–35 allocation with either the 10% base floor or the 30% effective floor at the default objective. This comparison holds the sample, objective, cost, and grid fixed. The higher floor changes the constraint, but does not change the selected allocation.
+At the default historical objective, both the 10% and 30% floors select the
+same mix. In a 9% historical sensitivity, the 10% floor permits a mix, but the
+30% floor makes the grid infeasible.
 
-Now moving back to the reserve sensitivity MD file: at a hypothetical 9% objective, the 10% floor permits a 20% BIL and 80% VT candidate, whereas the 30% floor leaves no feasible grid mix. This is evidence that the constraint can change feasibility under another input. It is not a calibrated risk limit or proof that 30% hedges NVIDIA.
+The window sensitivity script compares 24, 36, 48, and 60 months. The 36- and
+48-month allocations differ from the full sample by 20 percentage points in
+BIL and VT, meeting the proposed review threshold. Those windows overlap. They
+are not independent out-of-sample tests. The app's VT threshold check accounts
+for floating-point rounding, and its output only checks the values entered for
+VT.
 
-Now we'll be moving on to the locked changed-input record, MD. Here is the pre-run prediction commit. Separately, my December 7 locked record changed the base floor from 10% to 20%. My prediction expected the return to fall and the committee action to stay the same. The record says the effective floor stayed at 30%, and the reported return and action stayed unchanged. Thus, the action matched my prediction, but the expected return decrease did not occur.
+The forward case uses a fictional 10-year endowment. Its initial 4%
+distribution rate plus a 2% nominal growth goal gives a simple 6% annual
+hurdle. The 10% starting BIL floor represents 2.5 years of the initial
+distribution. This does not model withdrawals, compounding, or a real client's
+requirements.
 
-Moving forward to the AI evidence review: the challenge function sends the displayed evidence and asks the model to identify a possible cross-component concern. The guard checks the response structure and exact evidence quotations. The review workflow requires a human disposition and written check before a review can be downloaded, and a fingerprint ties that review to the current inputs. The guard does not establish that the model's reasoning is true. The system remains deferred even if review is completed. When the API is unavailable, the documented manual route uses the same prompt and guard.
+The forward check maps PGIM's September 2026 asset-class forecasts to the
+funds as approximations. It uses arithmetic returns for Treasury bonds,
+investment-grade bonds, and global equities. PGIM's geometric cash forecast is
+an approximate BIL proxy. It subtracts a hypothetical 0.20 percentage point
+total annual expense and uses the historical covariance matrix. It estimates
+an average annual return, not a 10-year compound portfolio return.
 
-The app also includes hypothetical sleeve shocks and an in-sample rolling-window illustration. The shocks are assumed and not forecasts, and the rolling result uses weights selected on the full sample and therefore has look-ahead. It is not an out-of-sample backtest. This walkthrough shows how the system connects a corporate-screen result to a portfolio constraint, calculates and compares allocations, and checks both financial inputs and AI-generated output.
+The historical candidate has a 4.36% proxy return after the assumed cost. At
+the 30% floor, no mix meets the 6% hurdle. An independent upper bound for that
+case is about 5.88%, even before imposing the grid. At the 10% floor, the
+model finds a mix with 70% LQD and a roughly 6.01% estimated return. That
+concentration and narrow margin require review. A uniform
+half-percentage-point reduction and a separate adverse composite of lower
+marginal geometric scenarios also leave the 30% case infeasible. The latter is
+not a joint portfolio percentile.
 
-The tests demonstrate that the system handles the specified inputs and stops when a corporate verdict is missing or unknown. For the current example, the analysis supports keeping the candidate for paper review. I recommend deferring approval for actual decision use until the committee establishes a risk budget and evaluates whether the reserve rule is appropriate for the portfolio. Thank you.
+Now moving forward.
+
+In my December 7 locked record, I predicted that changing the base BIL floor
+from 10% to 20% would reduce the return while leaving the action unchanged.
+The effective floor stayed at 30% and the reported return and action stayed
+unchanged. The action matched my prediction. The predicted return decrease did
+not occur.
+
+The AI challenge requests a possible concern about the corporate and portfolio
+evidence. Its guard checks response structure and exact evidence quotations,
+not the truth of the reasoning. The review workflow requires a human
+disposition and written rationale before an evidence record can be downloaded.
+Changes to the financial inputs invalidate the prior session review.
+
+I also sent the same scenario prompt to Claude Sonnet 5.5 Medium. Both Claude
+and Purdue proposed a 20% base floor. Under the current corporate fail, that
+leaves the effective floor at 30% and does not change the allocation. Codex
+checked the calculations. The AI was useful for raising a concern, but both
+proposals missed that the effective floor would stay unchanged. The unchanged
+result does not establish that the floor protects the portfolio or isolates
+every constraint.
+
+The second AI workflow proposes one specific change to the historical search
+inputs: the return objective, the base BIL floor, or annual cost. Its guard
+checks the exact evidence quotations, response structure, finite numeric
+range, and that the proposed value differs from the current input. I must
+either accept, modify, or reject the proposal and provide my reasoning.
+Accepting or modifying it runs the deterministic engine and displays the
+before-and-after inputs, allocations, and actions.
+
+Rejection does not run an alternative case. I can download the prompt, raw
+response, model, my disposition, and the results as an evidence record. A
+change to the financial inputs invalidates that record. The scenario is
+separate from the forward-looking check and cannot authorize deployment.
+
+In my saved scenario, Purdue proposed raising the base BIL floor from 10% to
+20%. Since the corporate fail already sets the effective floor at 30%, that
+proposal did not change the constraint. With help from Codex, I modified the
+scenario to a 75% base floor. The effective floor rose to 75%, and the
+historical search found no feasible allocation. The action changed to do not
+authorize an allocation, while the system recommendation remained defer. This
+is a feasibility test, not proof that the reserve protects the portfolio.
+
+The historical and forward-looking checks use different inputs. They show how
+the reserve rule affects the model under different assumptions, but they do
+not establish that the 30% minimum is the right level or that it reliably
+protects the portfolio. I recommend retaining the candidate for paper review
+and deferring system approval and capital deployment. Thank you.

@@ -76,6 +76,16 @@ def allocation_search(prices_path: Path, objective: float, reserve_floor: float,
     return {**result, "gross_return": result["return"], "net_return": result["return"] - annual_cost}
 
 
+def allocation_change_triggers_review(first: dict, second: dict, threshold: float = 0.20) -> bool:
+    """Apply the proposed sleeve-change rule with tolerance for floating-point rounding."""
+    import math
+    if set(first) != set(second):
+        raise ValueError("Allocation sleeves must match.")
+    return any(abs(first[name] - second[name]) > threshold or
+               math.isclose(abs(first[name] - second[name]), threshold, rel_tol=0, abs_tol=1e-10)
+               for name in first)
+
+
 def integrated_decision(
     snapshot: dict,
     prices_path: Path = HERE / "data" / "price_refresh" / "monthly_adjusted_prices.csv",
